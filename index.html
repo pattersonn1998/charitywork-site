@@ -172,6 +172,7 @@ function lk(kind,id,name,extra){return '<a href="https://www.wowhead.com/forever
 function specLabel(s){return s.label===s.cls?s.cls:s.label}
 function buildNav(){
  var h='<div class="nsec"><div class="nhead">Gear and consumables</div><a class="pg" href="#home" data-p="home">Enchants and consumables by class</a><a class="pg" href="#shared-kits" data-p="shared-kits">Shared kits and prices</a><a class="pg" href="#raid-utility" data-p="raid-utility">Raid utility consumables</a><a class="pg" href="#enchant-costs" data-p="enchant-costs">Enchant costs</a></div>';
+ h+='<div class="nsec"><div class="nhead">Gold making</div><a class="pg" href="#gold-flipping" data-p="gold-flipping">Gold flipping</a></div>';
  h+='<div class="nsec"><div class="nhead">Raid Boss Guides</div><a class="pg" href="#raid-guides" data-p="raid-guides">All raids</a>'+D.rg.raids.map(function(r){return '<details class="rgn2" data-r="'+r.id+'"><summary><a href="#'+r.id+'" data-p="'+r.id+'">'+esc(rn(r))+'</a></summary>'+r.bosses.map(function(b){return '<a class="rgn3" href="#'+r.id+'--'+b.slug+'" data-p="'+r.id+'--'+b.slug+'">'+esc(b.n)+'</a>'}).join('')+'</details>'}).join('')+'<a class="pg" href="#boss-plan" data-p="boss-plan">Plan by boss</a></div><div class="nsec"><div class="nhead">Professions</div><a class="pg" href="#materials" data-p="materials">Top 15 gathering materials by price</a><a class="pg" href="#top-crafts" data-p="top-crafts">Top crafts by profession</a><a class="pg" href="#leveling" data-p="leveling">Profession leveling</a></div><hr><div class="nhead">Classes</div>';
  CLS.forEach(function(c){
   h+='<details class="cls" data-c="'+c.n+'" style="--cc:'+CC[c.n]+'"><summary>'+ic('class_'+c.n.toLowerCase(),'cic')+''+c.n+'</summary><div class="specs">';
@@ -340,8 +341,8 @@ document.addEventListener('mouseover',tipShow);document.addEventListener('mousem
 function route(){
  var hs=(location.hash||'#home').slice(1).split('~'),id=hs[0],shr=hs[1];cur=id;
  var m=$('main'),h;
- if(id==='home')h=home();else if(id==='shared-kits')h=kitsPage();else if(id==='raid-utility')h=raidPage();else if(id==='enchant-costs')h=costPage();else if(id==='materials')h=matPage();else if(id==='top-crafts')h=craftsPage();else if(id==='raid-guides')h=rgHub();else if(id.indexOf('--')>0&&id.indexOf('rg-')===0)h=rgBoss(id);else if(id.indexOf('rg-')===0)h=rgPage(id);else if(id==='leveling')h=lvIndex();else if(id.indexOf('leveling-')===0)h=lvPage(id.slice(9));else if(id==='sources')h=srcPage();else if(id==='boss-plan')h=bossPage();else if(id==='changelog')h=logPage();else if(byId[id])h=spec(byId[id]);else{h=home();cur='home'}
- m.innerHTML=fresh()+h;
+ if(id==='home')h=home();else if(id==='shared-kits')h=kitsPage();else if(id==='raid-utility')h=raidPage();else if(id==='enchant-costs')h=costPage();else if(id==='materials')h=matPage();else if(id==='top-crafts')h=craftsPage();else if(id==='raid-guides')h=rgHub();else if(id.indexOf('--')>0&&id.indexOf('rg-')===0)h=rgBoss(id);else if(id.indexOf('rg-')===0)h=rgPage(id);else if(id==='leveling')h=lvIndex();else if(id.indexOf('leveling-')===0)h=lvPage(id.slice(9));else if(id==='sources')h=srcPage();else if(id==='boss-plan')h=bossPage();else if(id==='gold-flipping')h=window.flipPage?flipPage():'<p class="lead">This page loads from charitywork-wow.com.</p>';else if(id==='changelog')h=logPage();else if(byId[id])h=spec(byId[id]);else{h=home();cur='home'}
+ m.innerHTML=(id==='gold-flipping'?'':fresh())+h;if(id==='gold-flipping'&&window.flipInit)flipInit();
  var els=document.querySelectorAll('#nav a[data-p]');for(var i=0;i<els.length;i++)els[i].classList.toggle('on',els[i].getAttribute('data-p')===(cur.indexOf('leveling-')===0?'leveling':cur));
  var det=document.querySelectorAll('#nav details.cls');for(var j=0;j<det.length;j++){if(byId[cur]&&det[j].getAttribute('data-c')===byId[cur].cls)det[j].open=true;}var rr=document.querySelectorAll('#nav details.rgn2');for(var q=0;q<rr.length;q++){var rid=rr[q].getAttribute('data-r');if(cur===rid||cur.indexOf(rid+'--')===0)rr[q].open=true}
  if(cur==='materials'){var mf=$('mf');mf.addEventListener('input',function(e){$('mt').innerHTML=matRows(e.target.value)})}
@@ -364,5 +365,6 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function done(ok){if(ok){b.classList.add('ok');setTimeout(function(){b.classList.remove('ok')},1200);toast('Copied. In game: Auctionator, Shopping tab, Import, paste.')}else{window.prompt('Copy this, then in game: Auctionator, Shopping tab, Import, paste.',s)}}
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(function(){done(true)},function(){done(fallback(s))})}else done(fallback(s))},true)})();
 </script>
+<script src="flip.js" defer></script>
 </body>
 </html>
