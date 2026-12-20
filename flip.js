@@ -1,32 +1,29 @@
 /* Gold flipping page for charitywork-wow.com
    Self-contained: data + styles + renderer. Loaded by index.html (defer).
-   Snapshot: US PvP Horde auction house, 19 Dec 2026 evening ET. Source: wowauctions.net.
-   Not part of the 6-hour price refresh. */
+   Source: api.wowauctions.net, US PvP Horde. The block between DATA-START and DATA-END is rewritten
+   every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
-var SNAP='19 Dec 2026';
-/* Average price of an item by hour of day (Eastern), relative to its own 24-hour average, x1000.
-   43 items, 9 days of hourly prices. Index 0 = 12 AM. */
-var HR=[1004,994,982,976,981,983,983,983,978,978,987,978,983,987,1002,983,980,989,1020,1030,1053,1060,1029,1010].map(function(v){return v/1000});
-/* i=id n=name ic=icon g=group(s steady,m margin,v volume) b=buy s=sell p=profit each d=sold/day t=sell-through% w=7-day change% h=hourly shape x1000 */
+/*DATA-START*/
+var SNAP="19 Dec 2026, 8:45 PM ET";
+var N_SCANNED=1655,N_HOURLY=41;
+var HR=[1007, 996, 981, 974, 980, 981, 981, 983, 980, 978, 989, 978, 985, 991, 992, 985, 978, 987, 1006, 1024, 1053, 1064, 1033, 1013].map(function(v){return v/1000});
 var D=[
-{i:279264,n:"Heavy Thorium Gauntlets",ic:"inv_gauntlets_28",g:"s",b:220,s:300.22,p:65.2,d:6,t:63,w:-19},
-{i:274273,n:"Flask of Natural Accuracy",ic:"inv_potionc_5",g:"s",b:28.98,s:36.8,p:5.98,d:286,t:41,w:8},
-{i:274276,n:"Flask of Natural Swiftness",ic:"inv_potionc_4",g:"s",b:31.8,s:41.43,p:7.56,d:185,t:57,w:27},
-{i:287020,n:"Defias Enforcer's Chest",ic:"inv_chest_leather_08",g:"s",b:40.96,s:50.72,p:7.22,d:29,t:57,w:1},
-{i:273120,n:"Blueprint: Seed Hybridizer",ic:"inv_garrison_blueprints3",g:"s",b:16,s:21.65,p:4.57,d:18,t:42,w:-6},
-{i:287040,n:"Dinosaur Hide Belt",ic:"inv_belt_09",g:"m",b:100.12,s:190.35,p:80.71,d:13,t:46,w:null},
-{i:279248,n:"Libram of Infusion",ic:"inv_misc_book_13",g:"m",b:169.99,s:248.63,p:66.21,d:26,t:62,w:-42},
-{i:279251,n:"Idol of the Ursine Twins",ic:"inv_misc_idol_04",g:"m",b:175,s:256.34,p:68.52,d:18,t:60,w:-51},
-{i:14554,n:"Cloudkeeper Legplates",ic:"inv_pants_04",g:"m",b:110.59,s:168.48,p:49.47,d:13,t:45,w:-20},
-{i:18518,n:"Pattern: Hide of the Wild",ic:"inv_scroll_04",g:"m",b:140.9,s:195.85,p:45.16,d:13,t:66,w:-32},
-{i:287033,n:"Furbolg Berserker's Boots",ic:"inv_boots_chain_08",g:"m",b:160.01,s:205.2,p:34.93,d:21,t:57,w:-43},
-{i:13512,n:"Flask of Supreme Power",ic:"inv_potion_41",g:"v",b:18.2,s:28.95,p:9.31,d:1552,t:53,w:-37,h:[995,969,972,968,975,972,964,975,971,970,975,992,988,993,985,1014,991,999,1017,1077,1105,1056,1033,996]},
-{i:13511,n:"Flask of Distilled Wisdom",ic:"inv_potion_97",g:"v",b:19.35,s:29.75,p:8.91,d:944,t:48,w:-37,h:[984,971,960,956,958,958,954,985,974,981,980,986,994,979,986,993,1002,998,1032,1084,1130,1072,1050,1004]},
-{i:13510,n:"Flask of the Titans",ic:"inv_potion_62",g:"v",b:17.62,s:27.56,p:8.56,d:940,t:43,w:-39,h:[1007,989,979,976,968,964,964,966,969,973,970,979,982,990,991,996,979,986,1011,1077,1097,1079,1057,1020]},
-{i:13468,n:"Black Lotus",ic:"inv_misc_herb_blacklotus",g:"v",b:7.76,s:12.47,p:4.09,d:3415,t:68,w:-29,h:[974,955,954,948,964,965,970,980,991,1003,998,1000,1017,1026,1024,1011,1006,1059,1031,1057,1001,1018,1019,975]},
-{i:250337,n:"Elixir of the Owl",ic:"inv_potion_164",g:"v",b:1.55,s:2.52,p:0.84,d:2675,t:50,w:-44,h:[1043,958,947,959,963,968,968,962,962,970,964,932,956,963,962,1014,992,948,1024,1078,1141,1147,1081,1062]},
-{i:13444,n:"Major Mana Potion",ic:"inv_potion_76",g:"v",b:1.12,s:1.63,p:0.43,d:9315,t:57,w:-40,h:[978,963,941,955,973,970,953,959,964,964,957,971,980,981,979,988,966,982,1028,1112,1136,1140,1070,1029]}
+{"i":14554,"n":"Cloudkeeper Legplates","ic":"inv_pants_04","g":"s","b":110.59,"s":152.54,"p":34.32,"d":12,"t":44,"w":-17},
+{"i":274276,"n":"Flask of Natural Swiftness","ic":"inv_potionc_4","g":"s","b":31.8,"s":39.03,"p":5.28,"d":162,"t":58,"w":3},
+{"i":273112,"n":"Blueprint: Alchemy Laboratory","ic":"inv_garrison_blueprints3","g":"s","b":47.01,"s":56.65,"p":6.81,"d":38,"t":51,"w":-25},
+{"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"s","b":220.0,"s":275.96,"p":42.17,"d":6,"t":60,"w":-29},
+{"i":274273,"n":"Flask of Natural Accuracy","ic":"inv_potionc_5","g":"s","b":28.99,"s":34.46,"p":3.75,"d":245,"t":40,"w":-15},
+{"i":252487,"n":"Mystic Rugged Armor Kit","ic":"inv_misc_armorkit_09","g":"s","b":7.7,"s":9.03,"p":0.88,"d":1485,"t":67,"w":-24},
+{"i":279248,"n":"Libram of Infusion","ic":"inv_misc_book_13","g":"m","b":169.98,"s":226.04,"p":44.75,"d":22,"t":59,"w":-44},
+{"i":287040,"n":"Dinosaur Hide Belt","ic":"inv_belt_09","g":"m","b":100.12,"s":163.15,"p":54.87,"d":12,"t":46,"w":-43},
+{"i":279251,"n":"Idol of the Ursine Twins","ic":"inv_misc_idol_04","g":"m","b":190.0,"s":236.45,"p":34.63,"d":16,"t":62,"w":-34},
+{"i":18518,"n":"Pattern: Hide of the Wild","ic":"inv_scroll_04","g":"m","b":140.9,"s":179.68,"p":29.79,"d":10,"t":64,"w":-6},
+{"i":13512,"n":"Flask of Supreme Power","ic":"inv_potion_41","g":"v","b":18.19,"s":25.78,"p":6.3,"d":1355,"t":52,"w":-48,"h":[992,966,972,965,971,969,960,965,968,963,968,989,985,994,989,1017,992,1002,1023,1089,1106,1061,1036,994]},
+{"i":13511,"n":"Flask of Distilled Wisdom","ic":"inv_potion_97","g":"v","b":19.11,"s":26.67,"p":6.23,"d":798,"t":47,"w":-45,"h":[982,971,960,955,955,952,948,976,964,974,973,981,993,981,989,997,1007,999,1038,1086,1132,1073,1047,1004]},
+{"i":13510,"n":"Flask of the Titans","ic":"inv_potion_62","g":"v","b":17.62,"s":24.62,"p":5.77,"d":821,"t":41,"w":-45,"h":[1005,984,979,970,962,962,961,957,962,969,965,977,980,993,994,1000,984,992,1001,1080,1101,1082,1056,1018]},
+{"i":13468,"n":"Black Lotus","ic":"inv_misc_herb_blacklotus","g":"v","b":7.68,"s":11.07,"p":2.84,"d":3004,"t":67,"w":-44,"h":[972,951,954,937,955,958,963,975,986,997,992,995,1013,1025,1026,1015,1006,1069,1039,1069,1006,1023,1025,975]}
 ];
+/*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
 var GD={s:'Prices hold within a few percent of normal. Safest.',m:'Gear and patterns. Few sales a day, but each flip pays 35 to 80 gold.',v:'Flasks, elixirs and herbs. Small profit each, thousands sold a day.'};
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -167,7 +164,7 @@ function roiChart(){
  return h+'</div>'}
 window.flipPage=function(){
  ensureCss();
- var h='<div class="fl" style="--cc:#e8c677"><div class="page-h"><div class="k">Auction house &middot; Gold making</div><h1>Gold flipping</h1><div class="r">Buy low, sell high. US PvP Horde auction house, snapshot '+SNAP+'</div></div>';
+ var h='<div class="fl" style="--cc:#e8c677"><div class="page-h"><div class="k">Auction house &middot; Gold making</div><h1>Gold flipping</h1><div class="r">Buy low, sell high. US PvP Horde auction house. Updated '+SNAP+', then every 4 hours</div></div>';
  h+='<p class="lead">Flipping means buying an item cheap and relisting it dearer. These are the items that moved best in the last 7 days, and the times of day when they are cheapest and priciest. All profits already include the 5% auction house cut.</p>';
  h+='<div class="fl-steps"><div class="fl-step" style="--c:#6cc57a"><div class="n">Step 1</div><b>Buy by day</b><p>Anything listed <span class="big">under its buy price</span> before about 5 PM Eastern.</p></div>'+
  '<div class="fl-step" style="--c:#c9a24a"><div class="n">Step 2</div><b>Hold it</b><p>Do not list at the daytime price. Wait for the evening raid-prep rush.</p></div>'+
@@ -180,7 +177,7 @@ window.flipPage=function(){
  h+='<h2 class="sec">Before you spend</h2><div class="fl-warn"><div class="fl-w"><b>Prices are falling</b><p>Herb and potion prices dropped after the 14 and 17 to 18 Dec hotfixes that cut recipe reagent counts. Do not stockpile more than a day or two.</p></div>'+
  '<div class="fl-w"><b>Thin markets</b><p>Gear often has only 3 to 10 listed. Sales per day are the site\'s estimate, and we only see the lowest listing, not how many are behind it.</p></div>'+
  '<div class="fl-w"><b>Short history</b><p>Forever launched on 4 Nov and only about 9 days of hourly prices exist. The evening peak showed up on every flask and potion tested, but treat the exact hours as a guide.</p></div></div>';
- h+='<p class="fl-foot">Snapshot taken '+SNAP+' in the evening, Eastern time, from WoWAuctions (US PvP Horde, 7,118 items scanned, 43 checked hour by hour). Unlike the other pages, these figures are not refreshed every 6 hours, so check the live price in the auction house before you buy. Buy at or under = the cheapest listing when scanned. Sell at = the lower of the current market value and the 30-day median.</p></div>';
+ h+='<p class="fl-foot">Updated '+SNAP+' from WoWAuctions (US PvP Horde), and again every 4 hours. This update checked '+N_SCANNED.toLocaleString('en-US')+' items and '+N_HOURLY+' of them hour by hour. The picks change as the market moves, so an item may drop off the list between visits. Prices can still move within the 4 hours, so check the live price in the auction house before you buy. Buy at or under = the cheapest listing when scanned. Sell at = the lower of the current market value and the 30-day median.</p></div>';
  return h};
 window.flipInit=function(){
  var t=document.getElementById('fl-tabs');if(!t)return;
