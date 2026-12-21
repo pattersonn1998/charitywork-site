@@ -4,20 +4,18 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="21 Dec 2026, 1:55 PM ET";
-var N_SCANNED=1419,N_HOURLY=50;
-var HR=[1002, 994, 979, 979, 983, 983, 983, 985, 990, 987, 990, 987, 985, 991, 989, 984, 979, 988, 998, 1024, 1033, 1039, 1024, 1010].map(function(v){return v/1000});
+var SNAP="21 Dec 2026, 5:56 PM ET";
+var N_SCANNED=1420,N_HOURLY=48;
+var HR=[1003, 996, 984, 982, 985, 986, 982, 982, 987, 986, 988, 985, 984, 990, 987, 983, 977, 987, 996, 1028, 1039, 1042, 1025, 1012].map(function(v){return v/1000});
 var D=[
-{"i":279261,"n":"Greenhammer","ic":"inv_mace_1h_raidhyjalc60_d_01","g":"s","b":270.0,"s":326.88,"p":40.54,"d":24,"t":48,"w":-24},
-{"i":279974,"n":"Expert Campfire Kit","ic":"inv_camelot_camping_welcomingcampfire","g":"s","b":12.9,"s":16.88,"p":3.14,"d":99,"t":66,"w":-10},
-{"i":273106,"n":"Blueprint: Greenhouse","ic":"inv_garrison_blueprints3","g":"s","b":15.99,"s":19.88,"p":2.89,"d":31,"t":54,"w":-22},
-{"i":279269,"n":"Fel Cape","ic":"inv_misc_cape_01","g":"m","b":150.0,"s":186.49,"p":27.16,"d":27,"t":46,"w":-47},
-{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":549.9,"s":684.39,"p":100.27,"d":5,"t":54,"w":7},
-{"i":252893,"n":"Pattern: Timbermaw Tunic","ic":"inv_scroll_06","g":"m","b":50.99,"s":63.29,"p":9.14,"d":20,"t":47,"w":-49},
-{"i":279256,"n":"Tranquil Wristguards","ic":"inv_bracer_02","g":"m","b":101.92,"s":122.47,"p":14.42,"d":12,"t":53,"w":-50},
-{"i":249488,"n":"Formula: Enchant Bracer - Agility","ic":"inv_misc_note_01","g":"m","b":57.0,"s":69.22,"p":8.76,"d":11,"t":56,"w":null},
-{"i":13511,"n":"Flask of Distilled Wisdom","ic":"inv_potion_97","g":"v","b":17.59,"s":24.18,"p":5.38,"d":1030,"t":46,"w":-54,"h":[982,974,958,958,959,951,945,973,961,968,977,980,994,979,997,996,1008,1004,1068,1083,1092,1073,1028,1010]},
-{"i":13512,"n":"Flask of Supreme Power","ic":"inv_potion_41","g":"v","b":17.09,"s":23.39,"p":5.12,"d":1861,"t":53,"w":-54,"h":[990,964,966,965,972,969,960,965,966,965,971,989,986,996,992,1012,998,1006,1039,1065,1103,1055,1026,994]}
+{"i":279261,"n":"Greenhammer","ic":"inv_mace_1h_raidhyjalc60_d_01","g":"m","b":240.0,"s":325.24,"p":68.98,"d":25,"t":47,"w":-32},
+{"i":279513,"n":"Dream's Divide","ic":"inv_misc_questionmark","g":"m","b":540.66,"s":654.01,"p":80.65,"d":18,"t":45,"w":-60},
+{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":545.9,"s":684.39,"p":104.27,"d":5,"t":54,"w":6},
+{"i":273946,"n":"Shoulders of Glory","ic":"inv_shoulder_plate_raidwarriorhyjalc60_d_01","g":"m","b":399.0,"s":496.42,"p":72.6,"d":6,"t":91,"w":null},
+{"i":18742,"n":"Stratholme Militia Shoulderguard","ic":"inv_shoulder_14","g":"m","b":59.99,"s":80.14,"p":16.14,"d":17,"t":59,"w":-30},
+{"i":279256,"n":"Tranquil Wristguards","ic":"inv_bracer_02","g":"m","b":101.7,"s":122.33,"p":14.52,"d":12,"t":52,"w":-50},
+{"i":13511,"n":"Flask of Distilled Wisdom","ic":"inv_potion_97","g":"v","b":18.11,"s":24.12,"p":4.81,"d":1062,"t":46,"w":-52,"h":[982,974,961,961,961,954,945,973,961,968,977,980,994,979,997,996,1008,1004,1068,1083,1092,1073,1028,1010]},
+{"i":13512,"n":"Flask of Supreme Power","ic":"inv_potion_41","g":"v","b":17.69,"s":23.35,"p":4.49,"d":1883,"t":53,"w":-53,"h":[990,964,968,974,974,971,960,965,966,965,971,989,986,996,992,1012,998,1006,1039,1065,1103,1055,1026,994]}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
