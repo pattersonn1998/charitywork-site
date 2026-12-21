@@ -4,19 +4,20 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="21 Dec 2026, 9:56 AM ET";
-var N_SCANNED=1414,N_HOURLY=50;
-var HR=[995, 988, 977, 974, 979, 981, 981, 986, 993, 992, 992, 990, 987, 993, 991, 987, 982, 990, 999, 1025, 1034, 1039, 1015, 1001].map(function(v){return v/1000});
+var SNAP="21 Dec 2026, 1:55 PM ET";
+var N_SCANNED=1419,N_HOURLY=50;
+var HR=[1002, 994, 979, 979, 983, 983, 983, 985, 990, 987, 990, 987, 985, 991, 989, 984, 979, 988, 998, 1024, 1033, 1039, 1024, 1010].map(function(v){return v/1000});
 var D=[
-{"i":279261,"n":"Greenhammer","ic":"inv_mace_1h_raidhyjalc60_d_01","g":"s","b":274.0,"s":328.31,"p":37.9,"d":24,"t":49,"w":-23},
-{"i":12692,"n":"Plans: Thorium Shield Spike","ic":"inv_scroll_06","g":"s","b":90.0,"s":104.36,"p":9.14,"d":18,"t":57,"w":-29},
-{"i":279974,"n":"Expert Campfire Kit","ic":"inv_camelot_camping_welcomingcampfire","g":"s","b":14.0,"s":16.88,"p":2.04,"d":99,"t":66,"w":16},
-{"i":273106,"n":"Blueprint: Greenhouse","ic":"inv_garrison_blueprints3","g":"s","b":16.0,"s":19.88,"p":2.88,"d":30,"t":55,"w":-22},
-{"i":13116,"n":"Spaulders of the Unseen","ic":"inv_shoulder_18","g":"s","b":14.8,"s":19.34,"p":3.57,"d":24,"t":43,"w":-14},
-{"i":279269,"n":"Fel Cape","ic":"inv_misc_cape_01","g":"m","b":150.0,"s":187.26,"p":27.89,"d":27,"t":47,"w":-46},
-{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":550.0,"s":684.39,"p":100.17,"d":5,"t":54,"w":7},
-{"i":13512,"n":"Flask of Supreme Power","ic":"inv_potion_41","g":"v","b":17.21,"s":23.49,"p":5.1,"d":1831,"t":53,"w":-53,"h":[983,961,966,965,972,969,960,965,966,965,971,989,986,996,992,1012,998,1006,1039,1065,1103,1055,1019,987]},
-{"i":13511,"n":"Flask of Distilled Wisdom","ic":"inv_potion_97","g":"v","b":18.4,"s":24.29,"p":4.67,"d":996,"t":46,"w":-52,"h":[977,969,958,958,959,951,945,973,961,968,977,980,994,979,997,996,1008,1004,1068,1083,1092,1073,1029,991]}
+{"i":279261,"n":"Greenhammer","ic":"inv_mace_1h_raidhyjalc60_d_01","g":"s","b":270.0,"s":326.88,"p":40.54,"d":24,"t":48,"w":-24},
+{"i":279974,"n":"Expert Campfire Kit","ic":"inv_camelot_camping_welcomingcampfire","g":"s","b":12.9,"s":16.88,"p":3.14,"d":99,"t":66,"w":-10},
+{"i":273106,"n":"Blueprint: Greenhouse","ic":"inv_garrison_blueprints3","g":"s","b":15.99,"s":19.88,"p":2.89,"d":31,"t":54,"w":-22},
+{"i":279269,"n":"Fel Cape","ic":"inv_misc_cape_01","g":"m","b":150.0,"s":186.49,"p":27.16,"d":27,"t":46,"w":-47},
+{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":549.9,"s":684.39,"p":100.27,"d":5,"t":54,"w":7},
+{"i":252893,"n":"Pattern: Timbermaw Tunic","ic":"inv_scroll_06","g":"m","b":50.99,"s":63.29,"p":9.14,"d":20,"t":47,"w":-49},
+{"i":279256,"n":"Tranquil Wristguards","ic":"inv_bracer_02","g":"m","b":101.92,"s":122.47,"p":14.42,"d":12,"t":53,"w":-50},
+{"i":249488,"n":"Formula: Enchant Bracer - Agility","ic":"inv_misc_note_01","g":"m","b":57.0,"s":69.22,"p":8.76,"d":11,"t":56,"w":null},
+{"i":13511,"n":"Flask of Distilled Wisdom","ic":"inv_potion_97","g":"v","b":17.59,"s":24.18,"p":5.38,"d":1030,"t":46,"w":-54,"h":[982,974,958,958,959,951,945,973,961,968,977,980,994,979,997,996,1008,1004,1068,1083,1092,1073,1028,1010]},
+{"i":13512,"n":"Flask of Supreme Power","ic":"inv_potion_41","g":"v","b":17.09,"s":23.39,"p":5.12,"d":1861,"t":53,"w":-54,"h":[990,964,966,965,972,969,960,965,966,965,971,989,986,996,992,1012,998,1006,1039,1065,1103,1055,1026,994]}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
