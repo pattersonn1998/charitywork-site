@@ -4,19 +4,20 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="21 Dec 2026, 1:55 AM ET";
-var N_SCANNED=1500,N_HOURLY=46;
-var HR=[998, 987, 979, 976, 983, 983, 981, 981, 983, 984, 989, 986, 984, 993, 994, 989, 988, 993, 1003, 1021, 1040, 1044, 1021, 1005].map(function(v){return v/1000});
+var SNAP="21 Dec 2026, 5:55 AM ET";
+var N_SCANNED=1479,N_HOURLY=49;
+var HR=[996, 989, 978, 975, 979, 981, 981, 986, 992, 991, 992, 989, 985, 992, 990, 985, 981, 989, 1003, 1019, 1035, 1039, 1016, 1003].map(function(v){return v/1000});
 var D=[
-{"i":944,"n":"Elemental Mage Staff","ic":"inv_staff_07","g":"s","b":311.0,"s":365.99,"p":36.69,"d":19,"t":49,"w":-19},
-{"i":13070,"n":"Sapphiron's Scale Boots","ic":"inv_boots_plate_05","g":"s","b":10.0,"s":12.36,"p":1.74,"d":42,"t":54,"w":-30},
-{"i":279250,"n":"Idol of Swiftness","ic":"ability_druid_nourish","g":"m","b":171.0,"s":212.26,"p":30.64,"d":44,"t":64,"w":-33},
-{"i":279248,"n":"Libram of Infusion","ic":"inv_misc_book_13","g":"m","b":175.0,"s":215.32,"p":29.56,"d":23,"t":53,"w":-32},
-{"i":279251,"n":"Idol of the Ursine Twins","ic":"inv_misc_idol_04","g":"m","b":170.0,"s":216.38,"p":35.56,"d":15,"t":60,"w":-39},
-{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":550.0,"s":684.39,"p":100.17,"d":5,"t":56,"w":7},
-{"i":287040,"n":"Dinosaur Hide Belt","ic":"inv_belt_09","g":"m","b":120.99,"s":155.34,"p":26.58,"d":14,"t":44,"w":-57},
-{"i":13512,"n":"Flask of Supreme Power","ic":"inv_potion_41","g":"v","b":17.86,"s":23.72,"p":4.68,"d":1722,"t":53,"w":-52,"h":[983,961,966,965,972,969,960,965,966,965,971,989,986,996,998,1025,1002,1012,1030,1065,1096,1046,1019,987]},
-{"i":13511,"n":"Flask of Distilled Wisdom","ic":"inv_potion_97","g":"v","b":19.1,"s":24.59,"p":4.26,"d":951,"t":47,"w":-50,"h":[977,969,958,958,959,951,945,973,961,968,977,980,994,979,1001,1009,1018,1011,1050,1087,1088,1056,1029,991]}
+{"i":279261,"n":"Greenhammer","ic":"inv_mace_1h_raidhyjalc60_d_01","g":"s","b":273.95,"s":329.5,"p":39.07,"d":24,"t":49,"w":-23},
+{"i":279974,"n":"Expert Campfire Kit","ic":"inv_camelot_camping_welcomingcampfire","g":"s","b":14.0,"s":16.88,"p":2.04,"d":99,"t":66,"w":20},
+{"i":273106,"n":"Blueprint: Greenhouse","ic":"inv_garrison_blueprints3","g":"s","b":15.78,"s":19.88,"p":3.1,"d":29,"t":54,"w":-22},
+{"i":13116,"n":"Spaulders of the Unseen","ic":"inv_shoulder_18","g":"s","b":15.0,"s":19.61,"p":3.63,"d":23,"t":44,"w":-10},
+{"i":279248,"n":"Libram of Infusion","ic":"inv_misc_book_13","g":"m","b":175.0,"s":214.91,"p":29.17,"d":23,"t":52,"w":-32},
+{"i":279269,"n":"Fel Cape","ic":"inv_misc_cape_01","g":"m","b":155.0,"s":188.09,"p":23.69,"d":26,"t":48,"w":-46},
+{"i":279251,"n":"Idol of the Ursine Twins","ic":"inv_misc_idol_04","g":"m","b":170.0,"s":215.96,"p":35.16,"d":16,"t":60,"w":-39},
+{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":550.0,"s":684.39,"p":100.17,"d":5,"t":54,"w":7},
+{"i":13511,"n":"Flask of Distilled Wisdom","ic":"inv_potion_97","g":"v","b":18.61,"s":24.4,"p":4.57,"d":988,"t":46,"w":-51,"h":[977,969,958,958,959,951,945,973,961,968,977,980,994,979,997,996,1008,1004,1050,1087,1088,1056,1029,991]},
+{"i":13512,"n":"Flask of Supreme Power","ic":"inv_potion_41","g":"v","b":17.97,"s":23.59,"p":4.44,"d":1788,"t":53,"w":-52,"h":[983,961,966,965,972,969,960,965,966,965,971,989,986,996,992,1012,998,1006,1030,1065,1096,1046,1019,987]}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
