@@ -4,18 +4,20 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="21 Dec 2026, 5:56 PM ET";
-var N_SCANNED=1420,N_HOURLY=48;
-var HR=[1003, 996, 984, 982, 985, 986, 982, 982, 987, 986, 988, 985, 984, 990, 987, 983, 977, 987, 996, 1028, 1039, 1042, 1025, 1012].map(function(v){return v/1000});
+var SNAP="22 Dec 2026, 6:35 PM ET";
+var N_SCANNED=1421,N_HOURLY=50;
+var HR=[1001, 992, 982, 982, 985, 984, 983, 984, 983, 984, 985, 977, 980, 987, 982, 978, 991, 994, 1004, 1035, 1040, 1043, 1023, 1011].map(function(v){return v/1000});
 var D=[
-{"i":279261,"n":"Greenhammer","ic":"inv_mace_1h_raidhyjalc60_d_01","g":"m","b":240.0,"s":325.24,"p":68.98,"d":25,"t":47,"w":-32},
-{"i":279513,"n":"Dream's Divide","ic":"inv_misc_questionmark","g":"m","b":540.66,"s":654.01,"p":80.65,"d":18,"t":45,"w":-60},
-{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":545.9,"s":684.39,"p":104.27,"d":5,"t":54,"w":6},
-{"i":273946,"n":"Shoulders of Glory","ic":"inv_shoulder_plate_raidwarriorhyjalc60_d_01","g":"m","b":399.0,"s":496.42,"p":72.6,"d":6,"t":91,"w":null},
-{"i":18742,"n":"Stratholme Militia Shoulderguard","ic":"inv_shoulder_14","g":"m","b":59.99,"s":80.14,"p":16.14,"d":17,"t":59,"w":-30},
-{"i":279256,"n":"Tranquil Wristguards","ic":"inv_bracer_02","g":"m","b":101.7,"s":122.33,"p":14.52,"d":12,"t":52,"w":-50},
-{"i":13511,"n":"Flask of Distilled Wisdom","ic":"inv_potion_97","g":"v","b":18.11,"s":24.12,"p":4.81,"d":1062,"t":46,"w":-52,"h":[982,974,961,961,961,954,945,973,961,968,977,980,994,979,997,996,1008,1004,1068,1083,1092,1073,1028,1010]},
-{"i":13512,"n":"Flask of Supreme Power","ic":"inv_potion_41","g":"v","b":17.69,"s":23.35,"p":4.49,"d":1883,"t":53,"w":-53,"h":[990,964,968,974,974,971,960,965,966,965,971,989,986,996,992,1012,998,1006,1039,1065,1103,1055,1026,994]}
+{"i":1168,"n":"Skullflame Shield","ic":"inv_shield_01","g":"s","b":475.0,"s":515.2,"p":14.44,"d":38,"t":63,"w":-10},
+{"i":23199,"n":"Totem of the Storm","ic":"inv_relics_totemofrage","g":"s","b":100.0,"s":115.36,"p":9.59,"d":32,"t":57,"w":-19},
+{"i":15758,"n":"Pattern: Devilsaur Gauntlets","ic":"inv_scroll_03","g":"s","b":35.0,"s":44.8,"p":7.56,"d":22,"t":49,"w":-8},
+{"i":2100,"n":"Precisely Calibrated Boomstick","ic":"inv_weapon_rifle_06","g":"s","b":71.01,"s":79.31,"p":4.33,"d":27,"t":58,"w":-6},
+{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":475.89,"s":678.78,"p":168.95,"d":6,"t":50,"w":-15},
+{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"m","b":338.89,"s":442.47,"p":81.46,"d":8,"t":61,"w":null},
+{"i":279251,"n":"Idol of the Ursine Twins","ic":"inv_misc_idol_04","g":"m","b":170.0,"s":209.43,"p":28.96,"d":16,"t":55,"w":-33},
+{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":25.0,"s":37.66,"p":10.78,"d":24,"t":49,"w":null},
+{"i":249488,"n":"Formula: Enchant Bracer - Agility","ic":"inv_misc_note_01","g":"m","b":40.7,"s":58.76,"p":15.12,"d":13,"t":49,"w":null},
+{"i":14511,"n":"Pattern: Gloves of Spell Mastery","ic":"inv_scroll_03","g":"m","b":38.99,"s":50.74,"p":9.22,"d":14,"t":48,"w":-40}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
