@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="23 Dec 2026, 9:55 AM ET";
-var N_SCANNED=1423,N_HOURLY=55;
-var HR=[1001, 991, 981, 982, 981, 984, 982, 995, 980, 985, 984, 976, 985, 987, 985, 982, 994, 996, 1001, 1032, 1044, 1046, 1028, 1013].map(function(v){return v/1000});
+var SNAP="23 Dec 2026, 1:57 PM ET";
+var N_SCANNED=1458,N_HOURLY=52;
+var HR=[1001, 991, 977, 977, 979, 979, 980, 982, 982, 986, 985, 980, 985, 990, 986, 982, 989, 997, 1008, 1039, 1047, 1050, 1030, 1014].map(function(v){return v/1000});
 var D=[
-{"i":274030,"n":"Malleable Essence of Nature","ic":"ability_druid_cyclone","g":"s","b":63.0,"s":75.71,"p":8.92,"d":533,"t":62,"w":-25},
-{"i":250600,"n":"Martyr's Legplates","ic":"inv_pants_plate_21","g":"s","b":419.67,"s":505.19,"p":60.26,"d":6,"t":62,"w":-22},
-{"i":14553,"n":"Sash of Mercy","ic":"inv_belt_09","g":"s","b":234.99,"s":259.75,"p":11.77,"d":20,"t":58,"w":-20},
-{"i":287019,"n":"Defias Enforcer's Mask","ic":"inv_misc_bandana_03","g":"s","b":28.0,"s":33.47,"p":3.8,"d":24,"t":50,"w":-14},
-{"i":279974,"n":"Expert Campfire Kit","ic":"inv_camelot_camping_welcomingcampfire","g":"s","b":14.66,"s":17.03,"p":1.52,"d":64,"t":53,"w":-15},
-{"i":16006,"n":"Delicate Arcanite Converter","ic":"inv_gizmo_07","g":"s","b":26.19,"s":28.77,"p":1.15,"d":311,"t":41,"w":-9},
-{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":475.89,"s":638.66,"p":130.84,"d":6,"t":45,"w":-40},
-{"i":18736,"n":"Plaguehound Leggings","ic":"inv_pants_12","g":"m","b":100.0,"s":144.74,"p":37.5,"d":10,"t":42,"w":-47},
-{"i":249488,"n":"Formula: Enchant Bracer - Agility","ic":"inv_misc_note_01","g":"m","b":35.0,"s":51.76,"p":14.17,"d":15,"t":45,"w":null},
-{"i":14511,"n":"Pattern: Gloves of Spell Mastery","ic":"inv_scroll_03","g":"m","b":37.0,"s":50.17,"p":10.66,"d":15,"t":49,"w":-25},
-{"i":18519,"n":"Pattern: Shifting Cloak","ic":"inv_scroll_04","g":"m","b":17.0,"s":23.25,"p":5.09,"d":10,"t":41,"w":31},
-{"i":11980,"n":"Opal Ring","ic":"inv_jewelry_ring_05","g":"m","b":5.0,"s":10.01,"p":4.51,"d":10,"t":47,"w":-36}
+{"i":14554,"n":"Cloudkeeper Legplates","ic":"inv_pants_04","g":"s","b":127.01,"s":164.53,"p":29.3,"d":15,"t":45,"w":-28},
+{"i":12620,"n":"Enchanted Thorium Helm","ic":"inv_helmet_16","g":"s","b":129.59,"s":212.35,"p":72.14,"d":6,"t":50,"w":-28},
+{"i":20725,"n":"Nexus Crystal","ic":"inv_enchant_shardnexuslarge","g":"s","b":38.0,"s":46.97,"p":6.62,"d":575,"t":58,"w":-25},
+{"i":2099,"n":"Dwarven Hand Cannon","ic":"inv_weapon_rifle_09","g":"s","b":47.0,"s":54.98,"p":5.23,"d":32,"t":42,"w":-15},
+{"i":274030,"n":"Malleable Essence of Nature","ic":"ability_druid_cyclone","g":"s","b":69.89,"s":75.85,"p":2.16,"d":546,"t":62,"w":-17},
+{"i":273087,"n":"Blueprint: Journeyman Campfire","ic":"inv_garrison_blueprints3","g":"s","b":10.56,"s":13.51,"p":2.27,"d":41,"t":60,"w":-17},
+{"i":279250,"n":"Idol of Swiftness","ic":"ability_druid_nourish","g":"m","b":161.99,"s":200.28,"p":28.27,"d":50,"t":60,"w":-30},
+{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":460.89,"s":638.66,"p":145.84,"d":6,"t":44,"w":-41},
+{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"m","b":315.89,"s":409.41,"p":73.05,"d":11,"t":59,"w":null},
+{"i":18736,"n":"Plaguehound Leggings","ic":"inv_pants_12","g":"m","b":99.0,"s":144.45,"p":38.23,"d":10,"t":43,"w":-50},
+{"i":18518,"n":"Pattern: Hide of the Wild","ic":"inv_scroll_04","g":"m","b":180.0,"s":216.52,"p":25.7,"d":12,"t":52,"w":-25},
+{"i":249488,"n":"Formula: Enchant Bracer - Agility","ic":"inv_misc_note_01","g":"m","b":34.0,"s":51.76,"p":15.17,"d":15,"t":44,"w":null}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
