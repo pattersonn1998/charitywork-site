@@ -4,20 +4,20 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="22 Dec 2026, 6:35 PM ET";
-var N_SCANNED=1421,N_HOURLY=50;
-var HR=[1001, 992, 982, 982, 985, 984, 983, 984, 983, 984, 985, 977, 980, 987, 982, 978, 991, 994, 1004, 1035, 1040, 1043, 1023, 1011].map(function(v){return v/1000});
+var SNAP="22 Dec 2026, 9:55 PM ET";
+var N_SCANNED=1383,N_HOURLY=53;
+var HR=[997, 993, 980, 980, 980, 983, 984, 989, 988, 993, 990, 983, 986, 990, 985, 980, 993, 994, 1002, 1032, 1038, 1042, 1020, 1006].map(function(v){return v/1000});
 var D=[
-{"i":1168,"n":"Skullflame Shield","ic":"inv_shield_01","g":"s","b":475.0,"s":515.2,"p":14.44,"d":38,"t":63,"w":-10},
-{"i":23199,"n":"Totem of the Storm","ic":"inv_relics_totemofrage","g":"s","b":100.0,"s":115.36,"p":9.59,"d":32,"t":57,"w":-19},
-{"i":15758,"n":"Pattern: Devilsaur Gauntlets","ic":"inv_scroll_03","g":"s","b":35.0,"s":44.8,"p":7.56,"d":22,"t":49,"w":-8},
-{"i":2100,"n":"Precisely Calibrated Boomstick","ic":"inv_weapon_rifle_06","g":"s","b":71.01,"s":79.31,"p":4.33,"d":27,"t":58,"w":-6},
-{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":475.89,"s":678.78,"p":168.95,"d":6,"t":50,"w":-15},
-{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"m","b":338.89,"s":442.47,"p":81.46,"d":8,"t":61,"w":null},
-{"i":279251,"n":"Idol of the Ursine Twins","ic":"inv_misc_idol_04","g":"m","b":170.0,"s":209.43,"p":28.96,"d":16,"t":55,"w":-33},
-{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":25.0,"s":37.66,"p":10.78,"d":24,"t":49,"w":null},
-{"i":249488,"n":"Formula: Enchant Bracer - Agility","ic":"inv_misc_note_01","g":"m","b":40.7,"s":58.76,"p":15.12,"d":13,"t":49,"w":null},
-{"i":14511,"n":"Pattern: Gloves of Spell Mastery","ic":"inv_scroll_03","g":"m","b":38.99,"s":50.74,"p":9.22,"d":14,"t":48,"w":-40}
+{"i":250600,"n":"Martyr's Legplates","ic":"inv_pants_plate_21","g":"s","b":419.67,"s":505.19,"p":60.26,"d":6,"t":62,"w":-22},
+{"i":13521,"n":"Recipe: Flask of Supreme Power","ic":"inv_scroll_06","g":"s","b":71.76,"s":79.65,"p":3.91,"d":50,"t":61,"w":-19},
+{"i":273096,"n":"Blueprint: Tanning Rack","ic":"inv_garrison_blueprints3","g":"s","b":8.0,"s":10.93,"p":2.39,"d":48,"t":48,"w":-29},
+{"i":1169,"n":"Blackskull Shield","ic":"spell_shadow_grimward","g":"s","b":29.51,"s":36.2,"p":4.88,"d":19,"t":52,"w":-28},
+{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":475.89,"s":638.66,"p":130.84,"d":5,"t":50,"w":-40},
+{"i":249488,"n":"Formula: Enchant Bracer - Agility","ic":"inv_misc_note_01","g":"m","b":40.7,"s":51.76,"p":8.47,"d":14,"t":48,"w":null},
+{"i":14511,"n":"Pattern: Gloves of Spell Mastery","ic":"inv_scroll_03","g":"m","b":38.99,"s":50.17,"p":8.67,"d":13,"t":48,"w":-22},
+{"i":252895,"n":"Pattern: Ironfeather Leggings","ic":"inv_scroll_06","g":"m","b":7.25,"s":11.05,"p":3.25,"d":24,"t":42,"w":-5},
+{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":27.0,"s":34.53,"p":5.8,"d":8,"t":40,"w":-8},
+{"i":12549,"n":"Braincage","ic":"inv_helmet_10","g":"m","b":10.0,"s":12.8,"p":2.16,"d":10,"t":53,"w":-3}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
