@@ -4,20 +4,21 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="22 Dec 2026, 9:55 PM ET";
-var N_SCANNED=1383,N_HOURLY=53;
-var HR=[997, 993, 980, 980, 980, 983, 984, 989, 988, 993, 990, 983, 986, 990, 985, 980, 993, 994, 1002, 1032, 1038, 1042, 1020, 1006].map(function(v){return v/1000});
+var SNAP="23 Dec 2026, 1:55 AM ET";
+var N_SCANNED=1383,N_HOURLY=54;
+var HR=[995, 990, 978, 980, 980, 981, 982, 986, 985, 987, 984, 981, 987, 990, 986, 994, 1003, 1001, 1005, 1034, 1036, 1039, 1022, 1006].map(function(v){return v/1000});
 var D=[
 {"i":250600,"n":"Martyr's Legplates","ic":"inv_pants_plate_21","g":"s","b":419.67,"s":505.19,"p":60.26,"d":6,"t":62,"w":-22},
-{"i":13521,"n":"Recipe: Flask of Supreme Power","ic":"inv_scroll_06","g":"s","b":71.76,"s":79.65,"p":3.91,"d":50,"t":61,"w":-19},
-{"i":273096,"n":"Blueprint: Tanning Rack","ic":"inv_garrison_blueprints3","g":"s","b":8.0,"s":10.93,"p":2.39,"d":48,"t":48,"w":-29},
-{"i":1169,"n":"Blackskull Shield","ic":"spell_shadow_grimward","g":"s","b":29.51,"s":36.2,"p":4.88,"d":19,"t":52,"w":-28},
-{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":475.89,"s":638.66,"p":130.84,"d":5,"t":50,"w":-40},
-{"i":249488,"n":"Formula: Enchant Bracer - Agility","ic":"inv_misc_note_01","g":"m","b":40.7,"s":51.76,"p":8.47,"d":14,"t":48,"w":null},
-{"i":14511,"n":"Pattern: Gloves of Spell Mastery","ic":"inv_scroll_03","g":"m","b":38.99,"s":50.17,"p":8.67,"d":13,"t":48,"w":-22},
-{"i":252895,"n":"Pattern: Ironfeather Leggings","ic":"inv_scroll_06","g":"m","b":7.25,"s":11.05,"p":3.25,"d":24,"t":42,"w":-5},
-{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":27.0,"s":34.53,"p":5.8,"d":8,"t":40,"w":-8},
-{"i":12549,"n":"Braincage","ic":"inv_helmet_10","g":"m","b":10.0,"s":12.8,"p":2.16,"d":10,"t":53,"w":-3}
+{"i":944,"n":"Elemental Mage Staff","ic":"inv_staff_07","g":"s","b":307.78,"s":335.88,"p":11.3,"d":22,"t":54,"w":-20},
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":204.0,"s":229.73,"p":14.24,"d":16,"t":79,"w":-12},
+{"i":18401,"n":"Nostro's Compendium of Dragon Slaying","ic":"inv_misc_book_11","g":"s","b":320.99,"s":343.92,"p":5.73,"d":31,"t":63,"w":-15},
+{"i":273122,"n":"Blueprint: Molten Foundry","ic":"inv_garrison_blueprints3","g":"s","b":33.0,"s":39.73,"p":4.74,"d":13,"t":42,"w":2},
+{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":449.0,"s":638.66,"p":157.73,"d":6,"t":47,"w":-42},
+{"i":249488,"n":"Formula: Enchant Bracer - Agility","ic":"inv_misc_note_01","g":"m","b":36.81,"s":51.76,"p":12.36,"d":14,"t":46,"w":null},
+{"i":273096,"n":"Blueprint: Tanning Rack","ic":"inv_garrison_blueprints3","g":"m","b":7.5,"s":10.83,"p":2.79,"d":49,"t":48,"w":-34},
+{"i":14511,"n":"Pattern: Gloves of Spell Mastery","ic":"inv_scroll_03","g":"m","b":38.99,"s":50.17,"p":8.67,"d":14,"t":49,"w":-22},
+{"i":14549,"n":"Boots of Avoidance","ic":"inv_boots_plate_05","g":"m","b":18.04,"s":21.86,"p":2.73,"d":15,"t":42,"w":-35},
+{"i":18519,"n":"Pattern: Shifting Cloak","ic":"inv_scroll_04","g":"m","b":19.0,"s":23.25,"p":3.09,"d":9,"t":41,"w":37}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
