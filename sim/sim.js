@@ -3,7 +3,7 @@
    compiled to WebAssembly, in Web Workers, in the visitor's browser. */
 (function(){
 var BASE=(function(){var s=document.currentScript&&document.currentScript.src;return s?s.replace(/[^\/]*$/,''):'sim/'})();
-var SD=null,IT=null,NM=null,MOD=null,ITM=null,loading=null;
+var TL=null,SD=null,IT=null,NM=null,MOD=null,ITM=null,loading=null;
 var CLS={ClassDruid:'Druid',ClassHunter:'Hunter',ClassMage:'Mage',ClassPaladin:'Paladin',ClassPriest:'Priest',ClassRogue:'Rogue',ClassShaman:'Shaman',ClassWarlock:'Warlock',ClassWarrior:'Warrior'};
 var RACE={RaceOrc:'Orc',RaceUndead:'Undead',RaceTauren:'Tauren',RaceTroll:'Troll',RaceWindshaperSkyborne:'Skyborne (Windshaper)'};
 var SLOT=['Head','Neck','Shoulders','Back','Chest','Wrists','Hands','Waist','Legs','Feet','Ring 1','Ring 2','Trinket 1','Trinket 2','Main hand','Off hand','Ranged'];
@@ -24,13 +24,13 @@ function $(i){return document.getElementById(i)}
 function getJSON(f){return fetch(BASE+f).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return r.json()})}
 function load(){if(loading)return loading;
  var msg=function(t){var e=$('simload');if(e)e.textContent=t};
- loading=Promise.all([getJSON('simdata.json'),getJSON('items.json'),getJSON('names.json')]).then(function(a){SD=a[0];IT=a[1];NM=a[2];ITM={};IT.forEach(function(x){ITM[x[0]]=x});msg('Loading the sim engine (about 6 MB, once)…');
+ loading=Promise.all([getJSON('simdata.json'),getJSON('items.json'),getJSON('names.json'),getJSON('talents.json')]).then(function(a){SD=a[0];IT=a[1];NM=a[2];TL=a[3];ITM={};IT.forEach(function(x){ITM[x[0]]=x});msg('Loading the sim engine (about 6 MB, once)…');
   var u=BASE+'engine.wasm';
   return (WebAssembly.compileStreaming?WebAssembly.compileStreaming(fetch(u)).catch(function(){return fetch(u).then(function(r){return r.arrayBuffer()}).then(function(b){return WebAssembly.compile(b)})}):fetch(u).then(function(r){return r.arrayBuffer()}).then(function(b){return WebAssembly.compile(b)})).then(function(m){MOD=m})});
  loading.catch(function(e){loading=null;msg('The sim could not load: '+e.message+'. Reload the page to try again.')});
  return loading}
 /* worker pool */
-var WSRC="var E=null;onmessage=function(e){var d=e.data;if(d.mod){WebAssembly.instantiate(d.mod,{}).then(function(i){E=i.exports;postMessage({ready:1})});return}var b=new TextEncoder().encode(d.req),p=E.alloc(b.length);new Uint8Array(E.memory.buffer,p,b.length).set(b);E.sim(p,b.length,0);E.dealloc(p,b.length);var o=new TextDecoder().decode(new Uint8Array(E.memory.buffer,E.out_ptr(),E.out_len()));var r=JSON.parse(o);if(r.ok){var R=r.report.result,P=R.raidMetrics.parties[0].players[0];r={ok:true,dur:R.avgIterationDuration,n:R.iterationsDone,dps:P.dps,hps:P.hps,actions:P.actions,oom:P.secondsOomAvg,eng:r.report.identity}}postMessage({id:d.id,r:r})}";
+var WSRC="var E=null,M=null,R=null;function inst(){R=WebAssembly.instantiate(M,{}).then(function(i){E=i.exports});return R}onmessage=function(e){var d=e.data;if(d.mod){M=d.mod;inst().then(function(){postMessage({ready:1})});return}R.then(function(){var r;try{var b=new TextEncoder().encode(d.req),p=E.alloc(b.length);new Uint8Array(E.memory.buffer,p,b.length).set(b);E.sim(p,b.length,0);E.dealloc(p,b.length);var o=new TextDecoder().decode(new Uint8Array(E.memory.buffer,E.out_ptr(),E.out_len()));r=JSON.parse(o);if(r.ok){var Q=r.report.result,P=Q.raidMetrics.parties[0].players[0];r={ok:true,dur:Q.avgIterationDuration,n:Q.iterationsDone,dps:P.dps,hps:P.hps,actions:P.actions,oom:P.secondsOomAvg,eng:r.report.identity}}}catch(x){r={ok:false,stage:'trap',reason:'The engine stopped on this setup. A talent with more points than it allows, or an item it cannot model, usually causes this; check the talents and gear, then run it again.'};inst()}postMessage({id:d.id,r:r})})}";
 var pool=[];
 function local(){var w={onmessage:null},self={postMessage:function(m){setTimeout(function(){w.onmessage&&w.onmessage({data:m})},0)}};var f=new Function('self','postMessage','var onmessage;'+WSRC+';return onmessage');var h=f(self,self.postMessage);w.postMessage=function(m){setTimeout(function(){h({data:m})},0)};return w}
 function workers(){if(pool.length)return Promise.resolve(pool);var n=Math.max(1,Math.min(4,(navigator.hardwareConcurrency||2)-1)),ps=[],url;
@@ -77,7 +77,8 @@ function pickRows(i,q){q=(q||'').trim().toLowerCase();var L=IT.filter(function(x
 function seg(name,opts,cur,dis){return '<div class="bis-ph sm-seg" role="group" aria-label="'+name+'">'+opts.map(function(o){return '<button type="button" data-seg="'+name+'" data-v="'+o[0]+'" aria-pressed="'+(String(cur)===String(o[0]))+'"'+(dis&&dis(o[0])?' disabled':'')+'>'+o[1]+'</button>'}).join('')+'</div>'}
 function view(){var b=SD.builds[st.build],cls=Object.keys(CLS);
  var h='<section class="sm-card"><header class="sm-h"><h2>Load your character</h2></header><div class="sm-b">';
- h+='<div class="sm-imp"><h3 class="sm-sub" style="margin-top:0">Import from the game</h3><p class="small">Install the <a href="https://www.curseforge.com/wow/addons/mythicsim-forever-sim-exporter" target="_blank" rel="noopener">MythicSim addon</a>, type <b>/msim</b> in game, press Ctrl-C, then paste here. It reads your class, race, talents, professions and the gear you wear. A WoWSims JSON export works too.</p><textarea id="smpaste" rows="3" spellcheck="false" aria-label="Paste your /msim export" placeholder="Paste your /msim export here"></textarea><div class="sm-run"><button type="button" class="sm-btn" id="smpgo">Import my character</button>'+(st.imp?'<button type="button" class="sm-btn" id="smpclr">Forget imported character</button>':'')+'<span id="smpmsg" class="small" role="status">'+esc2(st.impMsg||'')+'</span></div></div><h3 class="sm-sub">Or build one</h3>';
+ h+='<div class="sm-imp"><h3 class="sm-sub" style="margin-top:0">Import from the game</h3><p class="small">Install the <a href="https://www.curseforge.com/wow/addons/mythicsim-forever-sim-exporter" target="_blank" rel="noopener">MythicSim addon</a>, type <b>/msim</b> in game, press Ctrl-C, then paste here. It reads your class, race, talents, professions and the gear you wear. A WoWSims JSON export works too.</p><textarea id="smpaste" rows="3" spellcheck="false" aria-label="Paste your /msim export" placeholder="Paste your /msim export here"></textarea><div class="sm-run"><button type="button" class="sm-btn" id="smpgo">Import my character</button>'+(st.imp?'<button type="button" class="sm-btn" id="smpclr">Forget imported character</button>':'')+'<span id="smpmsg" class="small" role="status">'+esc2(st.impMsg||'')+'</span></div>';
+ h+='<h3 class="sm-sub">Or look it up by name</h3><p class="small">Blizzard\'s armory lists characters from level 10, after they log out. It reads the gear you logged out in and your talents.</p><div class="sm-look"><input id="smln" placeholder="Name" aria-label="Character first name" autocomplete="off" value="'+esc2(st.lkN||'')+'"><input id="smls" placeholder="Surname" aria-label="Character surname" autocomplete="off" value="'+esc2(st.lkS||'')+'"><select id="smlr" aria-label="Region">'+[['any','Any region'],['us','Americas'],['eu','Europe'],['kr','Korea'],['tw','Taiwan']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===(st.lkR||'any')?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select><button type="button" class="sm-btn" id="smlgo">Look up</button></div><p id="smlmsg" class="small" role="status">'+esc2(st.lkMsg||'')+'</p></div><h3 class="sm-sub">Or build one</h3>';
  h+='<div class="sm-grid"><label>Class<select id="smc">'+cls.map(function(c){return '<option value="'+c+'"'+(c===st.cls?' selected':'')+'>'+CLS[c]+'</option>'}).join('')+'</select></label>';
  h+='<label>Spec<select id="sms">'+builds(st.cls).map(function(s){return '<option value="'+s+'"'+(s===st.build?' selected':'')+'>'+esc2(specName(SD.builds[s]))+'</option>'}).join('')+'</select></label>';
  h+='<label>Race<select id="smrace">'+b.hr.concat(b.hr.indexOf(st.race)<0?[st.race]:[]).map(function(r){return '<option value="'+r+'"'+(r===st.race?' selected':'')+'>'+RACE[r]+'</option>'}).join('')+'</select></label></div>';
@@ -138,6 +139,24 @@ function treeSpec(cls,tal){var t=(tal||'').split('-'),best=0,bi=-1;for(var i=0;i
 function placeGear(items){var g=SLOT.map(function(){return [0,0]}),pos=0;
  items.forEach(function(it){if(!it||!it.id)return;var x=ITM[it.id],k=x&&x[2],e=[it.id,it.enchant||0];var sf=it.random_suffix||it.randomSuffix;if(sf)e.push(sf);
   var at=-1;for(var i=pos;i<17;i++){if(!k||fitsK(i,k)){at=i;break}}if(at<0)return;g[at]=e;pos=at+1});return g}
+var ASLOT={HEAD:0,NECK:1,SHOULDER:2,BACK:3,CHEST:4,WRIST:5,HANDS:6,WAIST:7,LEGS:8,FEET:9,FINGER_1:10,FINGER_2:11,TRINKET_1:12,TRINKET_2:13,MAIN_HAND:14,OFF_HAND:15,RANGED:16};
+function nrm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+function talentString(cls,trees){var L=TL[cls.replace('Class','').toLowerCase()];if(!L||!trees||!trees.length)return '';var dig=L.map(function(t){return t.map(function(){return '0'})}),hit=0;
+ trees.forEach(function(tr,ti){(tr.talents||[]).forEach(function(t){var k=nrm(t.name),done=false;[ti].concat([0,1,2]).forEach(function(i){if(done||!L[i])return;var p=L[i].map(function(x){return nrm(x[0])}).indexOf(k);if(p>=0){dig[i][p]=String(Math.min(L[i][p][1]||9,9,t.rank||0));done=true;hit++}})})});
+ if(!hit)return '';return dig.map(function(d){return d.join('').replace(/0+$/,'')}).join('-').replace(/-+$/,'')}
+function lookup(){var n=($('smln').value||'').trim(),s=($('smls').value||'').trim(),r=$('smlr').value;st.lkN=n;st.lkS=s;st.lkR=r;
+ if(!n||!s){st.lkMsg='Type the first name and the surname.';rerender();return}
+ st.lkMsg='Looking up '+n+' '+s+'…';rerender();
+ var base=/charitywork-wow\.com$/.test(location.hostname)?'':'https://charitywork-wow.com';
+ fetch(base+'/api/armory?name='+encodeURIComponent(n)+'&surname='+encodeURIComponent(s)+'&region='+r).then(function(res){return res.json().then(function(j){return [res.status,j]},function(){return [res.status,{}]})}).then(function(a){var j=a[1];
+  if(a[0]!==200){st.lkMsg=j.message||('The lookup failed ('+a[0]+').');rerender();return}
+  var cls='Class'+String(j.cls||'').replace(/\s+/g,'');if(!CLS[cls]){st.lkMsg='The armory returned a class the sim does not know: '+j.cls+'.';rerender();return}
+  var g=SLOT.map(function(){return [0,0]});(j.gear||[]).forEach(function(x){var i=ASLOT[x.slot];if(i==null)return;var e=[x.id,x.enchant||0];if(x.suffix)e.push(x.suffix);g[i]=e});
+  var rc=String(j.race||'').replace(/\s+/g,''),race=RMAP[rc]||(/Skyborne/.test(rc)?(j.faction==='ALLIANCE'?'RaceHighOrderSkyborne':'RaceWindshaperSkyborne'):null);
+  var tal=talentString(cls,j.trees),lv=+j.level||60;
+  var I={cls:cls,name:(j.name||n)+' '+(j.surname||s),level:lv,race:race,talents:tal,gear:g,player:{},pet:null,from:'Blizzard armory ('+String(j.region||'').toUpperCase()+')',noTal:!tal};
+  if(lv<60)I.player.level=lv;
+  st.lkMsg=applyImport(I)+(tal?'':' The armory gave no talents, so the spec\'s default talents are filled in; edit them above.')+(lv<60?' Below level 60 the armory has no character sheet, so the /msim export sims a levelling character more closely.':'');rerender()},function(){st.lkMsg='The lookup could not reach charitywork-wow.com. Try again in a minute.';rerender()})}
 function importWS(txt){var j;try{j=JSON.parse(txt.trim())}catch(e){return 'That is not an export. Copy the whole /msim text and paste it again.'}
  var I=null;
  if(j&&(j.mythicsim||(j.gear&&j.gear.items))){var cls='Class'+String(j['class']||'').replace(/^./,function(c){return c.toUpperCase()});if(!CLS[cls])return 'The export has no class the sim knows.';
@@ -149,11 +168,12 @@ function importWS(txt){var j;try{j=JSON.parse(txt.trim())}catch(e){return 'That 
  else{var p=j.player||(j.raid&&j.raid.parties&&j.raid.parties[0].players[0])||(j.raidSimRequest&&j.raidSimRequest.raid.parties[0].players[0])||(j.equipment?j:null);if(!p)return 'No character found in that text.';
   var cls2=p['class'];if(!CLS[cls2])return 'The export has no class the sim knows.';
   I={cls:cls2,name:p.name||'',level:60,race:p.race,talents:p.talentsString||'',gear:SLOT.map(function(_,i){var x=(p.equipment&&p.equipment.items||[])[i]||{};var e=[x.id||0,x.enchant||0];if(x.randomSuffix)e.push(x.randomSuffix);return e}),player:{},pet:null,from:'WoWSims'}}
- var n=I.gear.filter(function(g){return g[0]}).length;if(!n)return 'The export has no gear.';
- var slug=treeSpec(I.cls,I.talents);if(!I.race||!/^Race/.test(I.race))I.race=SD.builds[slug].race;
+ return applyImport(I)}
+function applyImport(I){var n=I.gear.filter(function(g){return g[0]}).length;if(!n)return 'No gear came back for this character.';
+ var slug=treeSpec(I.cls,I.talents);if(!I.race||!/^Race/.test(I.race))I.race=SD.builds[slug].race;if(!I.talents)I.talents=SD.builds[slug].tal;
  st.imp=I;st.phase='imp';setBuild(slug,'imp');
  var unk=I.gear.filter(function(g){return g[0]&&!ITM[g[0]]}).length;
- return 'Imported '+(I.name||'your character')+': '+CLS[I.cls]+', '+n+' items, spec read as '+specName(SD.builds[slug])+' from the talents (change it above if that is wrong).'+(unk?' '+unk+' item'+(unk>1?'s are':' is')+' not in the sim\'s item list, so the sim may refuse '+(unk>1?'them':'it')+'.':'')}
+ return 'Imported '+(I.name||'your character')+': '+CLS[I.cls]+', '+n+' items, spec read as '+specName(SD.builds[slug])+(I.noTal?'':' from the talents')+' (change it above if that is wrong).'+(unk?' '+unk+' item'+(unk>1?'s are':' is')+' not in the sim\'s item list, so the sim may refuse '+(unk>1?'them':'it')+'.':'')}
 function rerender(){var r=$('simroot');if(!r)return;var y=window.scrollY,a=document.activeElement&&document.activeElement.id;r.innerHTML=view();if(a&&$(a))try{$(a).focus({preventScroll:true})}catch(e){}window.scrollTo(0,y)}
 function bind(){var r=$('simroot');if(!r||r.dataset.b)return;r.dataset.b='1';
  r.addEventListener('change',function(e){var t=e.target;
@@ -164,6 +184,7 @@ function bind(){var r=$('simroot');if(!r||r.dataset.b)return;r.dataset.b='1';
   else if(t.id==='smrot'){st.rot=t.value}else if(t.id==='smvar'){st.variation=+t.value}
   else if(t.id==='smcon'){st.consumes=t.checked}else if(t.id==='smbuf'){st.buffs=t.checked}
   else if(t.classList.contains('sm-en')){var sl=+t.getAttribute('data-sl');var o=st.gear[sl].slice();o[1]=+t.value;st.gear[sl]=o}});
+ r.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.target.id==='smln'||e.target.id==='smls')){e.preventDefault();lookup()}});
  r.addEventListener('input',function(e){if(e.target.id==='smt')st.talents=e.target.value;if(e.target.id==='smq'){$('smr').innerHTML=pickRows(pick,e.target.value)}});
  r.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||t.disabled)return;
   if(t.getAttribute('data-seg')==='phase'){var v=t.getAttribute('data-v');if(v==='imp'&&st.imp){setBuild(st.build,'imp');rerender()}else if(SD.builds[st.build][v]){st.phase=v;st.gear=JSON.parse(JSON.stringify(SD.builds[st.build][v]));last=null;weights=null;pick=-1;rerender()}}
@@ -172,6 +193,7 @@ function bind(){var r=$('simroot');if(!r||r.dataset.b)return;r.dataset.b='1';
    if(!id)st.gear[pick]=[0,0];else st.gear[pick]=id===old[0]?old:[id,en];if(pick===14&&id&&ITM[id]&&ITM[id][2]==='x2')st.gear[15]=[0,0];pick=-1;rerender()}
   else if(t.id==='smgo')run();else if(t.id==='smsw')runWeights();
   else if(t.id==='smpgo'){st.impMsg=importWS($('smpaste').value);rerender()}
+  else if(t.id==='smlgo'){lookup()}
   else if(t.id==='smpclr'){st.imp=null;st.impMsg='';setBuild(st.build);rerender()}})}
 window.simPage=function(){return '<div class="page-h"><div class="k">Sim</div><h1>Quick Sim</h1><div class="r">DPS and HPS for your gear, in your browser</div></div><p class="lead">Pick your class and spec, start from this guide\'s best in slot gear, then change any slot to match what you wear. The sim fights a level 63 raid boss thousands of times and averages the result. It runs on MythicSim\'s open-source Forever engine, here in your browser, so nothing is uploaded. Starting setups, rotations and consumables are this guide\'s defaults, so numbers can differ a little from MythicSim\'s own site.</p><div id="simroot"><p class="lead" id="simload" role="status">Loading the sim…</p></div>'};
 window.simInit=function(){load().then(function(){if(!st)initState();bind();rerender()})};
