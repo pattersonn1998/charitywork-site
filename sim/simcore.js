@@ -6,10 +6,12 @@ function buildRequest(D,slug,o){
  var gear=o.gear||b[o.phase||'raid']||b.pre;
  var p=clone(T.player);
  p.name=slug;p.race=o.race||b.race;p.talentsString=o.talents!=null?o.talents:b.tal;
- p.equipment={items:gear.map(function(g){if(!g||!g[0])return {};var x={id:g[0]};if(g[1])x.enchant=g[1];return x})};
+ p.equipment={items:gear.map(function(g){if(!g||!g[0])return {};var x={id:g[0]};if(g[1])x.enchant=g[1];if(g[2])x.randomSuffix=g[2];return x})};
  p.rotation=o.rotation?clone(o.rotation):clone(D.rots[o.rot||b.rot]);
  p.enableItemSwap=false;
  if(b.pp)for(var k in b.pp)p[k]=clone(b.pp[k]);
+ if(o.player)for(var k2 in o.player){if(o.player[k2]==null)delete p[k2];else p[k2]=clone(o.player[k2])}
+ if(o.pet&&p.hunter&&p.hunter.options&&p.hunter.options.classOptions)p.hunter.options.classOptions.petType=o.pet;
  if(b.sch&&p.consumables&&p.consumables.schoolElixirId)p.consumables.schoolElixirId=b.sch;
  if(o.consumes===false)p.consumables={};
  if(o.buffs===false)p.buffs={};

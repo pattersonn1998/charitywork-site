@@ -11,6 +11,11 @@ var SLOTC=['h','n','s','b','c','w','g','z','l','f','r','r','t','t','M','O','a'];
 var ENCC=['h','','s','b','c','w','g','','l','f','','','','','x','x','a'];
 var ST=['Strength','Agility','Stamina','Intellect','Healing power','Spell damage','Arcane damage','Fire damage','Frost damage','Holy damage','Nature damage','Shadow damage','Spell hit','Spell crit','Spell haste','Spell penetration','Spirit','Attack power','Ranged attack power','Feral attack power','Melee hit','Melee crit','Melee haste','Armor penetration','Expertise','Defense','Block','Block value','Dodge','Parry','Armor','Bonus armor','Health','Mana','MP5'];
 var STD={0:50,1:50,2:50,3:50,4:60,5:50,6:50,7:50,8:50,9:50,10:50,11:50,12:10,13:10,14:10,15:10,16:50,17:100,18:100,19:100,20:10,21:10,22:10,23:10,24:10,34:10};
+var TREE={ClassPaladin:['holy-paladin','protection-paladin','retribution-paladin'],ClassWarrior:['arms-warrior','warrior','protection-warrior'],ClassRogue:['assassination-rogue','combat-rogue','subtlety-rogue'],ClassMage:['arcane-mage','fire-mage','frost-mage'],ClassWarlock:['affliction-warlock','demonology-warlock','destruction-warlock'],ClassPriest:['discipline-priest','holy-priest','shadow-priest'],ClassShaman:['elemental-shaman','enhancement-shaman','restoration-shaman'],ClassDruid:['balance-druid','feral-druid','restoration-druid'],ClassHunter:['hunter','marksmanship-hunter','survival-hunter']};
+var RMAP={Orc:'RaceOrc',Undead:'RaceUndead',Scourge:'RaceUndead',Tauren:'RaceTauren',Troll:'RaceTroll',Human:'RaceHuman',Dwarf:'RaceDwarf',NightElf:'RaceNightElf',Gnome:'RaceGnome',BloodElf:'RaceBloodElf'};
+RACE.RaceHighOrderSkyborne='Skyborne (High Order)';RACE.RaceHuman='Human';RACE.RaceDwarf='Dwarf';RACE.RaceNightElf='Night Elf';RACE.RaceGnome='Gnome';
+var PETS=['Cat','WindSerpent','Wolf','Bat','Bear','Owl','Boar','CarrionBird','Crab','Crocolisk','Gorilla','Hyena','Raptor','Scorpid','Spider','Tallstrider','Turtle'];
+var PROF=['Alchemy','Blacksmithing','Enchanting','Engineering','Herbalism','Leatherworking','Mining','Skinning','Tailoring'];
 var st=null,busy=false,last=null,pick=-1,weights=null,abort=false;
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function esc2(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -48,14 +53,17 @@ function merge(rs){var N=0,sum=0,ss=0,mn=Infinity,mx=-Infinity,hist={},hN=0,hs=0
  return {metric:rs[0].metric,N:N,mean:mean,sd:sd,ci:1.96*sd/Math.sqrt(N),min:mn,max:mx,hist:hist,dur:dur/N,acts:acts,oom:oom/N,eng:rs[0].eng}}
 /* state */
 function builds(cls){return Object.keys(SD.builds).filter(function(s){return SD.builds[s].cls===cls})}
-function setBuild(slug,keep){var b=SD.builds[slug];st.build=slug;st.cls=b.cls;st.phase=b.raid?(keep&&st.phase==='pre'?'pre':'raid'):'pre';st.race=b.race;st.talents=b.tal;st.rot=b.rot;st.gear=JSON.parse(JSON.stringify(b[st.phase]));last=null;weights=null;pick=-1;store('simBuild',slug)}
+function setBuild(slug,keep){var b=SD.builds[slug],I=st.imp;st.build=slug;st.cls=b.cls;st.rot=b.rot;last=null;weights=null;pick=-1;store('simBuild',slug);
+ if(I&&I.cls===b.cls&&(st.phase==='imp'||keep==='imp')){st.phase='imp';st.race=I.race;st.talents=I.talents;st.gear=JSON.parse(JSON.stringify(I.gear));return}
+ st.phase=b.raid?(keep&&st.phase==='pre'?'pre':'raid'):'pre';st.race=b.race;st.talents=b.tal;st.gear=JSON.parse(JSON.stringify(b[st.phase]))}
 function initState(){st={duration:240,targets:1,iterations:3000,consumes:true,buffs:true,variation:15};var s=store('simBuild');setBuild(SD.builds[s]?s:'retribution-paladin')}
 function specName(b){var c=CLS[b.cls];var n=b.n.replace(' '+c,'');return n===c?'All specs':n}
 /* items */
 function iq(id){var b=D.bis&&D.bis.it[id];if(b)return b[2];var x=ITM[id];return x&&x[4]||1}
 function iname(id){var b=D.bis&&D.bis.it[id];if(b)return b[0];var x=ITM[id];return x?x[1]:'Item '+id}
 function iicon(id){var b=D.bis&&D.bis.it[id];if(b&&typeof bsp==='function')return bsp(b[1],'m',b[2]);return typeof ic==='function'?ic('i'+id):''}
-function fits(sl,x){var c=SLOTC[sl],k=x[2];if(c==='M')return k==='xm'||k==='x1'||k==='x2';if(c==='O')return k==='xo'||k==='x1';return k===c}
+function fits(sl,x){return fitsK(sl,x[2])}
+function fitsK(sl,k){var c=SLOTC[sl];if(c==='M')return k==='xm'||k==='x1'||k==='x2';if(c==='O')return k==='xo'||k==='x1';return k===c}
 function enchOpts(sl,cur){var c=ENCC[sl];if(!c)return '';var L=SD.ench.filter(function(e){return e[2].indexOf(c)>=0});if(!L.length)return '';
  return '<select class="sm-en" data-sl="'+sl+'" aria-label="Enchant for '+SLOT[sl]+'"><option value="0">No enchant</option>'+L.map(function(e){return '<option value="'+e[0]+'"'+(e[0]===cur?' selected':'')+'>'+esc2(e[1].replace(/^Enchant [^-]+ - /,''))+'</option>'}).join('')+(cur&&!L.some(function(e){return e[0]===cur})?'<option value="'+cur+'" selected>Enchant '+cur+'</option>':'')+'</select>'}
 function gearHTML(){var two=st.gear[14]&&ITM[st.gear[14][0]]&&ITM[st.gear[14][0]][2]==='x2';
@@ -69,12 +77,13 @@ function pickRows(i,q){q=(q||'').trim().toLowerCase();var L=IT.filter(function(x
 function seg(name,opts,cur,dis){return '<div class="bis-ph sm-seg" role="group" aria-label="'+name+'">'+opts.map(function(o){return '<button type="button" data-seg="'+name+'" data-v="'+o[0]+'" aria-pressed="'+(String(cur)===String(o[0]))+'"'+(dis&&dis(o[0])?' disabled':'')+'>'+o[1]+'</button>'}).join('')+'</div>'}
 function view(){var b=SD.builds[st.build],cls=Object.keys(CLS);
  var h='<section class="sm-card"><header class="sm-h"><h2>Load your character</h2></header><div class="sm-b">';
+ h+='<div class="sm-imp"><h3 class="sm-sub" style="margin-top:0">Import from the game</h3><p class="small">Install the <a href="https://www.curseforge.com/wow/addons/mythicsim-forever-sim-exporter" target="_blank" rel="noopener">MythicSim addon</a>, type <b>/msim</b> in game, press Ctrl-C, then paste here. It reads your class, race, talents, professions and the gear you wear. A WoWSims JSON export works too.</p><textarea id="smpaste" rows="3" spellcheck="false" aria-label="Paste your /msim export" placeholder="Paste your /msim export here"></textarea><div class="sm-run"><button type="button" class="sm-btn" id="smpgo">Import my character</button>'+(st.imp?'<button type="button" class="sm-btn" id="smpclr">Forget imported character</button>':'')+'<span id="smpmsg" class="small" role="status">'+esc2(st.impMsg||'')+'</span></div></div><h3 class="sm-sub">Or build one</h3>';
  h+='<div class="sm-grid"><label>Class<select id="smc">'+cls.map(function(c){return '<option value="'+c+'"'+(c===st.cls?' selected':'')+'>'+CLS[c]+'</option>'}).join('')+'</select></label>';
  h+='<label>Spec<select id="sms">'+builds(st.cls).map(function(s){return '<option value="'+s+'"'+(s===st.build?' selected':'')+'>'+esc2(specName(SD.builds[s]))+'</option>'}).join('')+'</select></label>';
- h+='<label>Race<select id="smrace">'+b.hr.map(function(r){return '<option value="'+r+'"'+(r===st.race?' selected':'')+'>'+RACE[r]+'</option>'}).join('')+'</select></label></div>';
- h+='<div class="sm-line"><span class="sm-lab">Start from</span>'+seg('phase',[['raid','Raid BiS'],['pre','Pre-raid BiS']],st.phase,function(v){return !b[v]})+'<span class="small">The best in slot set from this guide, which you can then change slot by slot.</span></div>';
+ h+='<label>Race<select id="smrace">'+b.hr.concat(b.hr.indexOf(st.race)<0?[st.race]:[]).map(function(r){return '<option value="'+r+'"'+(r===st.race?' selected':'')+'>'+RACE[r]+'</option>'}).join('')+'</select></label></div>';
+ h+='<div class="sm-line"><span class="sm-lab">Start from</span>'+seg('phase',(st.imp&&st.imp.cls===st.cls?[['imp','My character']]:[]).concat([['raid','Raid BiS'],['pre','Pre-raid BiS']]),st.phase,function(v){return v!=='imp'&&!b[v]})+'<span class="small">'+(st.phase==='imp'?esc2(st.imp.name||'Your character')+(st.imp.level&&st.imp.level<60?', level '+st.imp.level+', simmed with its own stats and trained spells':'')+'. Change any slot below to test an upgrade.':'The best in slot set from this guide, which you can then change slot by slot.')+'</span></div>';
  h+='<label class="sm-tal">Talents <input id="smt" value="'+esc2(st.talents)+'" spellcheck="false" autocomplete="off" aria-describedby="smth"></label><p class="small" id="smth">Talent string in the 3-tree format, for example 050050002-503-05233301001301351.</p>';
- h+='<details class="sm-imp"><summary>Paste a WoWSims export instead</summary><p class="small">Paste the JSON from a WoWSims export of your character. Its gear, race and talents replace the ones above. Pick the right class and spec first. The /msim text from the MythicSim addon is not read here yet.</p><textarea id="smpaste" rows="4" spellcheck="false" aria-label="WoWSims JSON"></textarea><button type="button" class="sm-btn" id="smpgo">Use this export</button> <span id="smpmsg" class="small" role="status"></span></details>';
+ 
  h+='<h3 class="sm-sub">Gear</h3>'+gearHTML()+'</div></section>';
  h+='<section class="sm-card"><header class="sm-h"><h2>Fight</h2></header><div class="sm-b"><div class="sm-grid">';
  h+='<label>Fight length<select id="smdur">'+[[60,'1 minute'],[120,'2 minutes'],[180,'3 minutes'],[240,'4 minutes (default)'],[300,'5 minutes'],[420,'7 minutes'],[600,'10 minutes']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===st.duration?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>';
@@ -91,7 +100,7 @@ function fillNames(R){var miss=[];for(var k in R.acts){var id=R.acts[k].id;if(id
  Promise.all(miss.slice(0,30).map(function(i){return fetch('https://nether.wowhead.com/forever/tooltip/spell/'+i).then(function(r){return r.json()}).then(function(j){if(j&&j.name)NM.s[i]=j.name}).catch(function(){})})).then(function(){if(last===R)rerender()})}
 function alink(id){var t=esc2(aname(id));if(id.spellId)return '<a href="https://www.wowhead.com/forever/spell='+id.spellId+'" target="_blank" rel="noopener" data-wowhead="spell='+id.spellId+'&domain=forever">'+t+'</a>';if(id.itemId)return '<a href="https://www.wowhead.com/forever/item='+id.itemId+'" target="_blank" rel="noopener" data-wowhead="item='+id.itemId+'&domain=forever">'+t+'</a>';return t}
 function resHTML(R){var m=R.metric==='hps'?'HPS':'DPS',b=SD.builds[R.build];
- var h='<section class="sm-card sm-out"><header class="sm-h"><h2>Result</h2><span class="small">'+esc2(b.n)+', '+(R.phase==='raid'?'Raid BiS start':'Pre-raid BiS start')+(R.edited?', edited gear':'')+'</span></header><div class="sm-b">';
+ var h='<section class="sm-card sm-out"><header class="sm-h"><h2>Result</h2><span class="small">'+esc2(b.n)+', '+(R.phase==='imp'?'imported character':R.phase==='raid'?'Raid BiS start':'Pre-raid BiS start')+(R.edited?', edited gear':'')+'</span></header><div class="sm-b">';
  h+='<div class="sm-big"><b>'+fmt(R.mean)+'</b> '+m+'<span>± '+fmt(R.ci,1)+'</span></div>';
  h+='<dl class="bis-st sm-st"><div><dt>Range</dt><dd>'+fmt(R.min)+' to '+fmt(R.max)+'</dd></div><div><dt>Spread (1 SD)</dt><dd>'+fmt(R.sd)+'</dd></div><div><dt>Fight length</dt><dd>'+fmt(R.dur,0)+' s</dd></div><div><dt>Targets</dt><dd>'+R.targets+'</dd></div><div><dt>Iterations</dt><dd>'+fmt(R.N)+'</dd></div>'+(R.oom>0.5?'<div><dt>Out of mana</dt><dd>'+fmt(R.oom,0)+' s a fight</dd></div>':'')+'</dl>';
  h+=histSVG(R)+'<h3 class="sm-sub">Where the '+(m==='HPS'?'healing':'damage')+' comes from</h3>'+abilTable(R);
@@ -108,13 +117,13 @@ function abilTable(R){var heal=R.metric==='hps',tot=0,rows=[];for(var k in R.act
 function swHTML(W){var rows=W.rows.slice().sort(function(a,b){return b.w-a.w});
  return '<h3 class="sm-sub">Stat weights</h3><p class="small">How much '+W.metric+' one point of each stat adds, scaled so '+esc2(W.refName)+' = 1.00. Each stat was tested with +'+'its test amount on the same fights, so the differences are not just noise.</p><div class="tw"><table class="sm-ab"><thead><tr><th>Stat</th><th>Weight</th><th>'+W.metric+' per point</th><th>Tested with</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td data-l="Stat">'+esc2(r.name)+'</td><td data-l="Weight"><span class="sm-bar"><i style="width:'+Math.max(0,Math.min(100,r.w/Math.max.apply(null,rows.map(function(x){return x.w}))*100)).toFixed(0)+'%"></i></span>'+r.w.toFixed(2)+'</td><td data-l="'+W.metric+' per point">'+r.per.toFixed(3)+'</td><td data-l="Tested with">+'+r.amt+'</td></tr>'}).join('')+'</tbody></table></div>'}
 /* request */
-function req(seed,bonus){var o={phase:st.phase,gear:st.gear,race:st.race,talents:st.talents.trim(),rot:st.rot,duration:st.duration,targets:st.targets,iterations:st.iterations,consumes:st.consumes,buffs:st.buffs,variation:st.variation,seed:seed};
+function req(seed,bonus){var o={phase:st.phase,gear:st.gear,race:st.race,talents:st.talents.trim(),rot:st.rot,duration:st.duration,targets:st.targets,iterations:st.iterations,consumes:st.consumes,buffs:st.buffs,variation:st.variation,seed:seed,player:st.phase==='imp'&&st.imp?st.imp.player:null,pet:st.phase==='imp'&&st.imp?st.imp.pet:null};
  var q=SimCore.buildRequest(SD,st.build,o);if(bonus){var p=q.raid.parties[0].players[0],s=(p.bonusStats&&p.bonusStats.stats)||[];for(var i=0;i<41;i++)s[i]=s[i]||0;s[bonus[0]]+=bonus[1];p.bonusStats={stats:s}}return q}
-function key(){return JSON.stringify([st.build,st.phase,st.gear,st.race,st.talents,st.rot,st.duration,st.targets,st.consumes,st.buffs,st.variation])}
+function key(){return JSON.stringify([st.phase==='imp'?st.imp:0,st.build,st.phase,st.gear,st.race,st.talents,st.rot,st.duration,st.targets,st.consumes,st.buffs,st.variation])}
 function prog(t){var e=$('smprog');if(e)e.textContent=t}
 function errText(r){if(!r)return 'The sim stopped.';if(r.stage==='gate'&&r.refusals)return 'The engine cannot sim part of this setup yet: '+r.refusals.map(function(x){return x.reason||x.code}).slice(0,3).join('; ');return (r.reason||'The sim stopped.')+(r.code&&r.code!=='request'?' ('+r.code+')':'')}
 function run(){if(busy)return;busy=true;abort=false;rerender();var seed=Math.floor(Math.random()*1e9),k=key();
- var b=SD.builds[st.build],edited=JSON.stringify(st.gear)!==JSON.stringify(b[st.phase]);
+ var b=SD.builds[st.build],edited=JSON.stringify(st.gear)!==JSON.stringify(st.phase==='imp'?st.imp.gear:b[st.phase]);
  prog('Starting…');
  runChunks(req(seed),st.iterations,function(f){prog('Simming… '+Math.round(f*100)+'%')}).then(function(rs){var R=merge(rs);R.build=st.build;R.phase=st.phase;R.targets=st.targets;R.key=k;R.edited=edited;R.seed=seed;last=R;busy=false;rerender();fillNames(R);prog('');var e=$('smres');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'start'})},function(r){busy=false;rerender();prog(errText(r))})}
 function runWeights(){var b=SD.builds[st.build];if(busy||!last||!b.sw)return;busy=true;rerender();
@@ -125,12 +134,26 @@ function runWeights(){var b=SD.builds[st.build];if(busy||!last||!b.sw)return;bus
   runChunks(req(seed,bonus),it).then(function(rs){var R=merge(rs);if(i===0)base=R;else rows.push({idx:bonus[0],name:ST[bonus[0]],amt:bonus[1],per:(R.mean-base.mean)/bonus[1]});i++;nx()},function(r){st.iterations=saveIt;busy=false;rerender();prog(errText(r))})}
  function fin(){st.iterations=saveIt;var rr=rows.filter(function(r){return r.idx===ref})[0]||rows[0];var d=rr&&rr.per>0?rr.per:1;rows.forEach(function(r){r.w=r.per/d});weights={key:last.key,rows:rows,refName:ST[rr?rr.idx:ref],metric:last.metric==='hps'?'HPS':'DPS'};busy=false;rerender();prog('')}
  nx()}
-function importWS(txt){var j;try{j=JSON.parse(txt)}catch(e){return 'That is not valid JSON.'}
- var p=j.player||(j.raid&&j.raid.parties&&j.raid.parties[0].players[0])||(j.raidSimRequest&&j.raidSimRequest.raid.parties[0].players[0])||(j.equipment?j:null);if(!p)return 'No player found in that export.';
- if(p.class&&p.class!==st.cls){var cand=builds(p.class);if(cand.length)setBuild(cand[0])}
- var items=(p.equipment&&p.equipment.items)||[];if(!items.length)return 'The export has no gear.';
- st.gear=SLOT.map(function(_,i){var x=items[i]||{};return [x.id||0,x.enchant||0]});if(p.race&&SD.builds[st.build].hr.indexOf(p.race)>=0)st.race=p.race;if(p.talentsString)st.talents=p.talentsString;last=null;weights=null;
- var unk=st.gear.filter(function(g){return g[0]&&!ITM[g[0]]}).length;return 'Loaded '+items.filter(function(x){return x&&x.id}).length+' items.'+(unk?' '+unk+' of them are not in the sim\'s item list, so the sim may refuse them.':'')}
+function treeSpec(cls,tal){var t=(tal||'').split('-'),best=0,bi=-1;for(var i=0;i<3;i++){var n=0;(t[i]||'').split('').forEach(function(c){n+=+c||0});if(n>best){best=n;bi=i}}var L=TREE[cls];return L&&bi>=0&&SD.builds[L[bi]]?L[bi]:builds(cls)[0]}
+function placeGear(items){var g=SLOT.map(function(){return [0,0]}),pos=0;
+ items.forEach(function(it){if(!it||!it.id)return;var x=ITM[it.id],k=x&&x[2],e=[it.id,it.enchant||0];var sf=it.random_suffix||it.randomSuffix;if(sf)e.push(sf);
+  var at=-1;for(var i=pos;i<17;i++){if(!k||fitsK(i,k)){at=i;break}}if(at<0)return;g[at]=e;pos=at+1});return g}
+function importWS(txt){var j;try{j=JSON.parse(txt.trim())}catch(e){return 'That is not an export. Copy the whole /msim text and paste it again.'}
+ var I=null;
+ if(j&&(j.mythicsim||(j.gear&&j.gear.items))){var cls='Class'+String(j['class']||'').replace(/^./,function(c){return c.toUpperCase()});if(!CLS[cls])return 'The export has no class the sim knows.';
+  var ms=j.mythicsim||{},race=RMAP[j.race]||(j.race==='Skyborne'?(ms.raceId===95?'RaceHighOrderSkyborne':'RaceWindshaperSkyborne'):null);
+  var pl={},lv=+j.level||60;if(lv<60){pl.level=lv;if(ms.sheet)pl.characterSheet=ms.sheet;if(ms.knownSpells)pl.knownSpells=ms.knownSpells}
+  var pr=(j.professions||[]).map(function(p){return p.name}).filter(function(n){return PROF.indexOf(n)>=0});pl.profession1=pr[0]||null;pl.profession2=pr[1]||null;
+  var pet=ms.pet&&ms.pet.family&&String(ms.pet.family).replace(/\s+/g,'');
+  I={cls:cls,name:j.name||'',level:lv,race:race,talents:j.talents||'',gear:placeGear(j.gear.items||[]),player:pl,pet:PETS.indexOf(pet)>=0?pet:null,from:'MythicSim addon '+(j.version||'')}}
+ else{var p=j.player||(j.raid&&j.raid.parties&&j.raid.parties[0].players[0])||(j.raidSimRequest&&j.raidSimRequest.raid.parties[0].players[0])||(j.equipment?j:null);if(!p)return 'No character found in that text.';
+  var cls2=p['class'];if(!CLS[cls2])return 'The export has no class the sim knows.';
+  I={cls:cls2,name:p.name||'',level:60,race:p.race,talents:p.talentsString||'',gear:SLOT.map(function(_,i){var x=(p.equipment&&p.equipment.items||[])[i]||{};var e=[x.id||0,x.enchant||0];if(x.randomSuffix)e.push(x.randomSuffix);return e}),player:{},pet:null,from:'WoWSims'}}
+ var n=I.gear.filter(function(g){return g[0]}).length;if(!n)return 'The export has no gear.';
+ var slug=treeSpec(I.cls,I.talents);if(!I.race||!/^Race/.test(I.race))I.race=SD.builds[slug].race;
+ st.imp=I;st.phase='imp';setBuild(slug,'imp');
+ var unk=I.gear.filter(function(g){return g[0]&&!ITM[g[0]]}).length;
+ return 'Imported '+(I.name||'your character')+': '+CLS[I.cls]+', '+n+' items, spec read as '+specName(SD.builds[slug])+' from the talents (change it above if that is wrong).'+(unk?' '+unk+' item'+(unk>1?'s are':' is')+' not in the sim\'s item list, so the sim may refuse '+(unk>1?'them':'it')+'.':'')}
 function rerender(){var r=$('simroot');if(!r)return;var y=window.scrollY,a=document.activeElement&&document.activeElement.id;r.innerHTML=view();if(a&&$(a))try{$(a).focus({preventScroll:true})}catch(e){}window.scrollTo(0,y)}
 function bind(){var r=$('simroot');if(!r||r.dataset.b)return;r.dataset.b='1';
  r.addEventListener('change',function(e){var t=e.target;
@@ -140,15 +163,16 @@ function bind(){var r=$('simroot');if(!r||r.dataset.b)return;r.dataset.b='1';
   else if(t.id==='smdur'){st.duration=+t.value}else if(t.id==='smtg'){st.targets=+t.value}else if(t.id==='smit'){st.iterations=+t.value}
   else if(t.id==='smrot'){st.rot=t.value}else if(t.id==='smvar'){st.variation=+t.value}
   else if(t.id==='smcon'){st.consumes=t.checked}else if(t.id==='smbuf'){st.buffs=t.checked}
-  else if(t.classList.contains('sm-en')){var sl=+t.getAttribute('data-sl');st.gear[sl]=[st.gear[sl][0],+t.value]}});
+  else if(t.classList.contains('sm-en')){var sl=+t.getAttribute('data-sl');var o=st.gear[sl].slice();o[1]=+t.value;st.gear[sl]=o}});
  r.addEventListener('input',function(e){if(e.target.id==='smt')st.talents=e.target.value;if(e.target.id==='smq'){$('smr').innerHTML=pickRows(pick,e.target.value)}});
  r.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||t.disabled)return;
-  if(t.getAttribute('data-seg')==='phase'){var v=t.getAttribute('data-v');if(SD.builds[st.build][v]){st.phase=v;st.gear=JSON.parse(JSON.stringify(SD.builds[st.build][v]));last=null;weights=null;pick=-1;rerender()}}
+  if(t.getAttribute('data-seg')==='phase'){var v=t.getAttribute('data-v');if(v==='imp'&&st.imp){setBuild(st.build,'imp');rerender()}else if(SD.builds[st.build][v]){st.phase=v;st.gear=JSON.parse(JSON.stringify(SD.builds[st.build][v]));last=null;weights=null;pick=-1;rerender()}}
   else if(t.classList.contains('sm-chg')){var sl=+t.getAttribute('data-sl');pick=pick===sl?-1:sl;rerender();var q=$('smq');if(q)q.focus()}
   else if(t.hasAttribute('data-pick')){var id=+t.getAttribute('data-pick'),old=st.gear[pick]||[0,0],en=old[1];
-   if(!id)st.gear[pick]=[0,0];else st.gear[pick]=[id,en];if(pick===14&&id&&ITM[id]&&ITM[id][2]==='x2')st.gear[15]=[0,0];pick=-1;rerender()}
+   if(!id)st.gear[pick]=[0,0];else st.gear[pick]=id===old[0]?old:[id,en];if(pick===14&&id&&ITM[id]&&ITM[id][2]==='x2')st.gear[15]=[0,0];pick=-1;rerender()}
   else if(t.id==='smgo')run();else if(t.id==='smsw')runWeights();
-  else if(t.id==='smpgo'){var m=importWS($('smpaste').value);rerender();var d=r.querySelector('.sm-imp');if(d)d.open=true;$('smpmsg').textContent=m}})}
+  else if(t.id==='smpgo'){st.impMsg=importWS($('smpaste').value);rerender()}
+  else if(t.id==='smpclr'){st.imp=null;st.impMsg='';setBuild(st.build);rerender()}})}
 window.simPage=function(){return '<div class="page-h"><div class="k">Sim</div><h1>Quick Sim</h1><div class="r">DPS and HPS for your gear, in your browser</div></div><p class="lead">Pick your class and spec, start from this guide\'s best in slot gear, then change any slot to match what you wear. The sim fights a level 63 raid boss thousands of times and averages the result. It runs on MythicSim\'s open-source Forever engine, here in your browser, so nothing is uploaded. Starting setups, rotations and consumables are this guide\'s defaults, so numbers can differ a little from MythicSim\'s own site.</p><div id="simroot"><p class="lead" id="simload" role="status">Loading the sim…</p></div>'};
 window.simInit=function(){load().then(function(){if(!st)initState();bind();rerender()})};
 })();
