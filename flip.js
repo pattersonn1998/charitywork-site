@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="23 Dec 2026, 5:55 PM ET";
-var N_SCANNED=1469,N_HOURLY=52;
-var HR=[1004, 993, 981, 977, 979, 979, 981, 983, 982, 984, 985, 980, 984, 988, 985, 982, 985, 1000, 1008, 1040, 1049, 1052, 1031, 1014].map(function(v){return v/1000});
+var SNAP="23 Dec 2026, 9:55 PM ET";
+var N_SCANNED=1470,N_HOURLY=54;
+var HR=[1001, 993, 985, 980, 984, 982, 982, 985, 986, 989, 986, 984, 985, 987, 988, 992, 988, 997, 1004, 1030, 1042, 1042, 1021, 1008].map(function(v){return v/1000});
 var D=[
-{"i":13521,"n":"Recipe: Flask of Supreme Power","ic":"inv_scroll_06","g":"s","b":63.99,"s":77.99,"p":10.1,"d":60,"t":59,"w":-28},
-{"i":14554,"n":"Cloudkeeper Legplates","ic":"inv_pants_04","g":"s","b":125.01,"s":163.81,"p":30.61,"d":15,"t":45,"w":-29},
-{"i":2100,"n":"Precisely Calibrated Boomstick","ic":"inv_weapon_rifle_06","g":"s","b":65.0,"s":79.31,"p":10.34,"d":26,"t":58,"w":-17},
-{"i":20725,"n":"Nexus Crystal","ic":"inv_enchant_shardnexuslarge","g":"s","b":39.01,"s":46.65,"p":5.31,"d":600,"t":59,"w":-26},
-{"i":2099,"n":"Dwarven Hand Cannon","ic":"inv_weapon_rifle_09","g":"s","b":44.3,"s":54.69,"p":7.65,"d":34,"t":42,"w":-22},
-{"i":279974,"n":"Expert Campfire Kit","ic":"inv_camelot_camping_welcomingcampfire","g":"s","b":13.66,"s":16.88,"p":2.38,"d":64,"t":49,"w":-24},
-{"i":279250,"n":"Idol of Swiftness","ic":"ability_druid_nourish","g":"m","b":159.97,"s":199.46,"p":29.52,"d":51,"t":59,"w":-30},
-{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"m","b":288.89,"s":407.25,"p":97.99,"d":12,"t":59,"w":null},
-{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":450.0,"s":638.66,"p":156.73,"d":6,"t":44,"w":-43},
-{"i":18518,"n":"Pattern: Hide of the Wild","ic":"inv_scroll_04","g":"m","b":180.0,"s":216.56,"p":25.73,"d":12,"t":52,"w":-25},
-{"i":12620,"n":"Enchanted Thorium Helm","ic":"inv_helmet_16","g":"m","b":150.59,"s":211.2,"p":50.05,"d":6,"t":50,"w":-24},
-{"i":18736,"n":"Plaguehound Leggings","ic":"inv_pants_12","g":"m","b":110.0,"s":144.19,"p":26.98,"d":10,"t":44,"w":-44}
+{"i":273940,"n":"Demonheart Leggings","ic":"inv_pant_cloth_raidwarlockhyjalc60_d_01","g":"s","b":507.96,"s":590.63,"p":53.14,"d":11,"t":43,"w":-29},
+{"i":273928,"n":"Grimstitch Pants","ic":"inv_pant_leather_raidroguehyjalc60_d_01","g":"s","b":400.96,"s":457.59,"p":33.75,"d":14,"t":42,"w":-19},
+{"i":273948,"n":"Legguards of Glory","ic":"inv_pant_plate_raidwarriorhyjalc60_d_01","g":"s","b":490.0,"s":580.36,"p":61.35,"d":6,"t":61,"w":-29},
+{"i":13521,"n":"Recipe: Flask of Supreme Power","ic":"inv_scroll_06","g":"s","b":63.99,"s":73.74,"p":6.06,"d":53,"t":58,"w":-25},
+{"i":12620,"n":"Enchanted Thorium Helm","ic":"inv_helmet_16","g":"s","b":150.59,"s":200.49,"p":39.88,"d":6,"t":50,"w":-18},
+{"i":833,"n":"Lifestone","ic":"inv_ore_truesilver_01","g":"s","b":44.69,"s":53.44,"p":6.08,"d":28,"t":48,"w":-15},
+{"i":13520,"n":"Recipe: Flask of Distilled Wisdom","ic":"inv_scroll_06","g":"m","b":60.1,"s":75.39,"p":11.52,"d":50,"t":57,"w":-35},
+{"i":273112,"n":"Blueprint: Alchemy Laboratory","ic":"inv_garrison_blueprints3","g":"m","b":32.0,"s":46.22,"p":11.91,"d":43,"t":47,"w":-33},
+{"i":2099,"n":"Dwarven Hand Cannon","ic":"inv_weapon_rifle_09","g":"m","b":37.19,"s":50.6,"p":10.88,"d":31,"t":42,"w":-32},
+{"i":18742,"n":"Stratholme Militia Shoulderguard","ic":"inv_shoulder_14","g":"m","b":50.0,"s":68.3,"p":14.88,"d":19,"t":60,"w":-39},
+{"i":279257,"n":"Mourning Handguards","ic":"inv_gauntlets_11","g":"m","b":165.0,"s":216.39,"p":40.57,"d":6,"t":41,"w":-32},
+{"i":18736,"n":"Plaguehound Leggings","ic":"inv_pants_12","g":"m","b":105.0,"s":133.8,"p":22.11,"d":9,"t":45,"w":-34}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
