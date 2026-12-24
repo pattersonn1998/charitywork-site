@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="24 Dec 2026, 9:54 AM ET";
-var N_SCANNED=1457,N_HOURLY=54;
-var HR=[1006, 997, 984, 981, 981, 978, 979, 981, 983, 984, 983, 978, 980, 983, 985, 993, 989, 1002, 1011, 1034, 1045, 1046, 1029, 1018].map(function(v){return v/1000});
+var SNAP="24 Dec 2026, 1:55 PM ET";
+var N_SCANNED=1453,N_HOURLY=53;
+var HR=[1004, 999, 983, 981, 983, 982, 981, 986, 986, 986, 984, 982, 982, 978, 989, 987, 988, 1001, 1009, 1030, 1042, 1044, 1025, 1018].map(function(v){return v/1000});
 var D=[
-{"i":279247,"n":"Steadfast Libram","ic":"inv_relics_libramofgrace","g":"s","b":151.0,"s":189.15,"p":28.69,"d":26,"t":53,"w":-24},
-{"i":273928,"n":"Grimstitch Pants","ic":"inv_pant_leather_raidroguehyjalc60_d_01","g":"s","b":395.95,"s":457.54,"p":38.71,"d":15,"t":40,"w":-20},
-{"i":13521,"n":"Recipe: Flask of Supreme Power","ic":"inv_scroll_06","g":"s","b":58.89,"s":73.15,"p":10.61,"d":57,"t":56,"w":-30},
-{"i":287019,"n":"Defias Enforcer's Mask","ic":"inv_misc_bandana_03","g":"s","b":18.56,"s":31.34,"p":11.21,"d":26,"t":54,"w":-15},
-{"i":2245,"n":"Helm of Narv","ic":"inv_helmet_05","g":"s","b":37.99,"s":47.32,"p":6.97,"d":32,"t":48,"w":-25},
-{"i":273141,"n":"Blueprint: Fishing Rack","ic":"inv_garrison_blueprints3","g":"s","b":12.9,"s":16.04,"p":2.34,"d":32,"t":48,"w":14},
-{"i":273940,"n":"Demonheart Leggings","ic":"inv_pant_cloth_raidwarlockhyjalc60_d_01","g":"m","b":475.0,"s":583.49,"p":79.32,"d":12,"t":44,"w":-34},
-{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":420.0,"s":581.83,"p":132.74,"d":6,"t":40,"w":-56},
-{"i":279269,"n":"Fel Cape","ic":"inv_misc_cape_01","g":"m","b":142.0,"s":171.44,"p":20.87,"d":34,"t":45,"w":-26},
-{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"m","b":300.89,"s":373.17,"p":53.63,"d":13,"t":58,"w":null},
-{"i":273948,"n":"Legguards of Glory","ic":"inv_pant_plate_raidwarriorhyjalc60_d_01","g":"m","b":470.0,"s":570.95,"p":72.4,"d":8,"t":64,"w":-35},
-{"i":18736,"n":"Plaguehound Leggings","ic":"inv_pants_12","g":"m","b":104.7,"s":132.73,"p":21.4,"d":10,"t":46,"w":-36}
+{"i":279247,"n":"Steadfast Libram","ic":"inv_relics_libramofgrace","g":"s","b":160.51,"s":188.74,"p":18.79,"d":26,"t":52,"w":-19},
+{"i":18518,"n":"Pattern: Hide of the Wild","ic":"inv_scroll_04","g":"s","b":160.99,"s":205.43,"p":34.17,"d":11,"t":50,"w":-9},
+{"i":2099,"n":"Dwarven Hand Cannon","ic":"inv_weapon_rifle_09","g":"s","b":39.01,"s":50.25,"p":8.73,"d":34,"t":42,"w":-28},
+{"i":2245,"n":"Helm of Narv","ic":"inv_helmet_05","g":"s","b":38.89,"s":47.24,"p":5.99,"d":33,"t":48,"w":-25},
+{"i":13059,"n":"Stoneraven","ic":"inv_spear_07","g":"s","b":7.0,"s":11.63,"p":4.05,"d":19,"t":43,"w":-2},
+{"i":13075,"n":"Direwing Legguards","ic":"inv_pants_04","g":"s","b":20.98,"s":28.66,"p":6.25,"d":12,"t":43,"w":-3},
+{"i":273940,"n":"Demonheart Leggings","ic":"inv_pant_cloth_raidwarlockhyjalc60_d_01","g":"m","b":470.0,"s":582.3,"p":83.18,"d":12,"t":44,"w":-34},
+{"i":279269,"n":"Fel Cape","ic":"inv_misc_cape_01","g":"m","b":140.0,"s":171.08,"p":22.53,"d":35,"t":45,"w":-28},
+{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"m","b":304.89,"s":373.17,"p":49.63,"d":14,"t":59,"w":null},
+{"i":13521,"n":"Recipe: Flask of Supreme Power","ic":"inv_scroll_06","g":"m","b":55.89,"s":72.97,"p":13.43,"d":59,"t":56,"w":-31},
+{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":450.0,"s":583.13,"p":103.97,"d":6,"t":40,"w":-53},
+{"i":18742,"n":"Stratholme Militia Shoulderguard","ic":"inv_shoulder_14","g":"m","b":53.0,"s":70.72,"p":14.18,"d":21,"t":56,"w":-38}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
