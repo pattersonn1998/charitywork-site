@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="23 Dec 2026, 9:55 PM ET";
-var N_SCANNED=1470,N_HOURLY=54;
-var HR=[1001, 993, 985, 980, 984, 982, 982, 985, 986, 989, 986, 984, 985, 987, 988, 992, 988, 997, 1004, 1030, 1042, 1042, 1021, 1008].map(function(v){return v/1000});
+var SNAP="24 Dec 2026, 1:54 AM ET";
+var N_SCANNED=1440,N_HOURLY=52;
+var HR=[1003, 995, 985, 981, 984, 982, 982, 985, 986, 988, 985, 983, 984, 982, 985, 982, 985, 994, 1007, 1036, 1046, 1046, 1024, 1009].map(function(v){return v/1000});
 var D=[
-{"i":273940,"n":"Demonheart Leggings","ic":"inv_pant_cloth_raidwarlockhyjalc60_d_01","g":"s","b":507.96,"s":590.63,"p":53.14,"d":11,"t":43,"w":-29},
-{"i":273928,"n":"Grimstitch Pants","ic":"inv_pant_leather_raidroguehyjalc60_d_01","g":"s","b":400.96,"s":457.59,"p":33.75,"d":14,"t":42,"w":-19},
-{"i":273948,"n":"Legguards of Glory","ic":"inv_pant_plate_raidwarriorhyjalc60_d_01","g":"s","b":490.0,"s":580.36,"p":61.35,"d":6,"t":61,"w":-29},
-{"i":13521,"n":"Recipe: Flask of Supreme Power","ic":"inv_scroll_06","g":"s","b":63.99,"s":73.74,"p":6.06,"d":53,"t":58,"w":-25},
-{"i":12620,"n":"Enchanted Thorium Helm","ic":"inv_helmet_16","g":"s","b":150.59,"s":200.49,"p":39.88,"d":6,"t":50,"w":-18},
-{"i":833,"n":"Lifestone","ic":"inv_ore_truesilver_01","g":"s","b":44.69,"s":53.44,"p":6.08,"d":28,"t":48,"w":-15},
-{"i":13520,"n":"Recipe: Flask of Distilled Wisdom","ic":"inv_scroll_06","g":"m","b":60.1,"s":75.39,"p":11.52,"d":50,"t":57,"w":-35},
-{"i":273112,"n":"Blueprint: Alchemy Laboratory","ic":"inv_garrison_blueprints3","g":"m","b":32.0,"s":46.22,"p":11.91,"d":43,"t":47,"w":-33},
-{"i":2099,"n":"Dwarven Hand Cannon","ic":"inv_weapon_rifle_09","g":"m","b":37.19,"s":50.6,"p":10.88,"d":31,"t":42,"w":-32},
-{"i":18742,"n":"Stratholme Militia Shoulderguard","ic":"inv_shoulder_14","g":"m","b":50.0,"s":68.3,"p":14.88,"d":19,"t":60,"w":-39},
-{"i":279257,"n":"Mourning Handguards","ic":"inv_gauntlets_11","g":"m","b":165.0,"s":216.39,"p":40.57,"d":6,"t":41,"w":-32},
-{"i":18736,"n":"Plaguehound Leggings","ic":"inv_pants_12","g":"m","b":105.0,"s":133.8,"p":22.11,"d":9,"t":45,"w":-34}
+{"i":13521,"n":"Recipe: Flask of Supreme Power","ic":"inv_scroll_06","g":"s","b":60.0,"s":73.75,"p":10.06,"d":54,"t":58,"w":-25},
+{"i":273928,"n":"Grimstitch Pants","ic":"inv_pant_leather_raidroguehyjalc60_d_01","g":"s","b":400.95,"s":457.59,"p":33.76,"d":14,"t":41,"w":-19},
+{"i":944,"n":"Elemental Mage Staff","ic":"inv_staff_07","g":"s","b":291.0,"s":327.07,"p":19.72,"d":22,"t":59,"w":-22},
+{"i":279247,"n":"Steadfast Libram","ic":"inv_relics_libramofgrace","g":"s","b":168.0,"s":192.56,"p":14.94,"d":24,"t":56,"w":-15},
+{"i":2245,"n":"Helm of Narv","ic":"inv_helmet_05","g":"s","b":40.0,"s":47.75,"p":5.36,"d":30,"t":49,"w":-21},
+{"i":18742,"n":"Stratholme Militia Shoulderguard","ic":"inv_shoulder_14","g":"s","b":61.0,"s":71.6,"p":7.02,"d":20,"t":59,"w":-30},
+{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"m","b":298.89,"s":372.8,"p":55.27,"d":13,"t":59,"w":null},
+{"i":273112,"n":"Blueprint: Alchemy Laboratory","ic":"inv_garrison_blueprints3","g":"m","b":31.0,"s":46.07,"p":12.77,"d":45,"t":48,"w":-36},
+{"i":13520,"n":"Recipe: Flask of Distilled Wisdom","ic":"inv_scroll_06","g":"m","b":60.11,"s":75.2,"p":11.33,"d":52,"t":57,"w":-35},
+{"i":273948,"n":"Legguards of Glory","ic":"inv_pant_plate_raidwarriorhyjalc60_d_01","g":"m","b":480.0,"s":579.7,"p":70.72,"d":7,"t":61,"w":-32},
+{"i":2099,"n":"Dwarven Hand Cannon","ic":"inv_weapon_rifle_09","g":"m","b":38.15,"s":50.26,"p":9.59,"d":31,"t":42,"w":-33},
+{"i":18736,"n":"Plaguehound Leggings","ic":"inv_pants_12","g":"m","b":104.7,"s":133.22,"p":21.86,"d":9,"t":45,"w":-36}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
