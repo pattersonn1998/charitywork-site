@@ -4,19 +4,18 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="24 Dec 2026, 9:55 PM ET";
-var N_SCANNED=1472,N_HOURLY=51;
-var HR=[998, 994, 981, 982, 986, 986, 985, 991, 990, 992, 990, 985, 984, 985, 990, 989, 985, 995, 997, 1029, 1037, 1041, 1022, 1006].map(function(v){return v/1000});
+var SNAP="25 Dec 2026, 1:54 AM ET";
+var N_SCANNED=1413,N_HOURLY=50;
+var HR=[1005, 1000, 984, 981, 981, 983, 983, 986, 986, 989, 981, 978, 981, 982, 985, 986, 982, 993, 1007, 1038, 1047, 1051, 1029, 1011].map(function(v){return v/1000});
 var D=[
-{"i":273924,"n":"Leggings of Conviction","ic":"inv_pant_cloth_raidpriesthyjalc60_d_01","g":"s","b":470.0,"s":574.21,"p":75.5,"d":7,"t":40,"w":-20},
-{"i":23199,"n":"Totem of the Storm","ic":"inv_relics_totemofrage","g":"s","b":109.55,"s":120.51,"p":4.94,"d":30,"t":53,"w":-13},
-{"i":273096,"n":"Blueprint: Tanning Rack","ic":"inv_garrison_blueprints3","g":"s","b":7.01,"s":9.99,"p":2.48,"d":50,"t":46,"w":-24},
-{"i":13521,"n":"Recipe: Flask of Supreme Power","ic":"inv_scroll_06","g":"m","b":54.0,"s":68.43,"p":11.0,"d":55,"t":56,"w":-35},
-{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":28.0,"s":35.27,"p":5.51,"d":31,"t":50,"w":-54},
-{"i":14510,"n":"Pattern: Bottomless Bag","ic":"inv_scroll_03","g":"m","b":44.88,"s":55.3,"p":7.66,"d":16,"t":42,"w":-26},
-{"i":1447,"n":"Ring of Saviors","ic":"inv_belt_27","g":"m","b":12.0,"s":17.36,"p":4.49,"d":21,"t":47,"w":-21},
-{"i":14536,"n":"Bonebrace Hauberk","ic":"inv_chest_chain_14","g":"m","b":35.0,"s":44.21,"p":7.0,"d":8,"t":40,"w":-57},
-{"i":13075,"n":"Direwing Legguards","ic":"inv_pants_04","g":"m","b":19.98,"s":26.02,"p":4.74,"d":11,"t":40,"w":-31}
+{"i":273924,"n":"Leggings of Conviction","ic":"inv_pant_cloth_raidpriesthyjalc60_d_01","g":"s","b":450.0,"s":570.7,"p":92.17,"d":8,"t":42,"w":-24},
+{"i":2245,"n":"Helm of Narv","ic":"inv_helmet_05","g":"s","b":38.89,"s":44.18,"p":3.08,"d":29,"t":46,"w":-28},
+{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":25.0,"s":34.94,"p":8.19,"d":33,"t":49,"w":-57},
+{"i":14510,"n":"Pattern: Bottomless Bag","ic":"inv_scroll_03","g":"m","b":40.0,"s":55.3,"p":12.54,"d":17,"t":43,"w":-34},
+{"i":1713,"n":"Ankh of Life","ic":"spell_holy_prayerofhealing02","g":"m","b":24.99,"s":30.78,"p":4.25,"d":24,"t":51,"w":-46},
+{"i":13075,"n":"Direwing Legguards","ic":"inv_pants_04","g":"m","b":17.01,"s":25.97,"p":7.66,"d":11,"t":41,"w":-35},
+{"i":18656,"n":"Schematic: Powerful Seaforium Charge","ic":"inv_scroll_03","g":"m","b":9.87,"s":15.14,"p":4.51,"d":13,"t":40,"w":-27},
+{"i":14536,"n":"Bonebrace Hauberk","ic":"inv_chest_chain_14","g":"m","b":35.0,"s":44.43,"p":7.21,"d":8,"t":41,"w":-59}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
