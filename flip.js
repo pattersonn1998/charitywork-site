@@ -4,18 +4,19 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="25 Dec 2026, 1:54 AM ET";
-var N_SCANNED=1413,N_HOURLY=50;
-var HR=[1005, 1000, 984, 981, 981, 983, 983, 986, 986, 989, 981, 978, 981, 982, 985, 986, 982, 993, 1007, 1038, 1047, 1051, 1029, 1011].map(function(v){return v/1000});
+var SNAP="25 Dec 2026, 9:54 AM ET";
+var N_SCANNED=1423,N_HOURLY=51;
+var HR=[1002, 996, 983, 980, 980, 981, 982, 985, 983, 985, 982, 982, 986, 990, 985, 998, 988, 998, 1004, 1032, 1041, 1045, 1026, 1010].map(function(v){return v/1000});
 var D=[
-{"i":273924,"n":"Leggings of Conviction","ic":"inv_pant_cloth_raidpriesthyjalc60_d_01","g":"s","b":450.0,"s":570.7,"p":92.17,"d":8,"t":42,"w":-24},
-{"i":2245,"n":"Helm of Narv","ic":"inv_helmet_05","g":"s","b":38.89,"s":44.18,"p":3.08,"d":29,"t":46,"w":-28},
-{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":25.0,"s":34.94,"p":8.19,"d":33,"t":49,"w":-57},
-{"i":14510,"n":"Pattern: Bottomless Bag","ic":"inv_scroll_03","g":"m","b":40.0,"s":55.3,"p":12.54,"d":17,"t":43,"w":-34},
-{"i":1713,"n":"Ankh of Life","ic":"spell_holy_prayerofhealing02","g":"m","b":24.99,"s":30.78,"p":4.25,"d":24,"t":51,"w":-46},
-{"i":13075,"n":"Direwing Legguards","ic":"inv_pants_04","g":"m","b":17.01,"s":25.97,"p":7.66,"d":11,"t":41,"w":-35},
-{"i":18656,"n":"Schematic: Powerful Seaforium Charge","ic":"inv_scroll_03","g":"m","b":9.87,"s":15.14,"p":4.51,"d":13,"t":40,"w":-27},
-{"i":14536,"n":"Bonebrace Hauberk","ic":"inv_chest_chain_14","g":"m","b":35.0,"s":44.43,"p":7.21,"d":8,"t":41,"w":-59}
+{"i":273924,"n":"Leggings of Conviction","ic":"inv_pant_cloth_raidpriesthyjalc60_d_01","g":"s","b":420.7,"s":565.21,"p":116.26,"d":9,"t":44,"w":-29},
+{"i":13023,"n":"Eaglehorn Long Bow","ic":"inv_weapon_bow_11","g":"s","b":195.0,"s":234.56,"p":27.83,"d":13,"t":46,"w":-18},
+{"i":14342,"n":"Mooncloth","ic":"inv_fabric_moonrag_01","g":"s","b":38.99,"s":42.93,"p":1.8,"d":965,"t":72,"w":-8},
+{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":25.5,"s":34.41,"p":7.19,"d":34,"t":48,"w":-59},
+{"i":14510,"n":"Pattern: Bottomless Bag","ic":"inv_scroll_03","g":"m","b":40.0,"s":55.3,"p":12.54,"d":18,"t":42,"w":-34},
+{"i":16242,"n":"Formula: Enchant Chest - Major Intellect","ic":"inv_misc_note_01","g":"m","b":65.0,"s":78.23,"p":9.31,"d":19,"t":52,"w":-44},
+{"i":273141,"n":"Blueprint: Fishing Rack","ic":"inv_garrison_blueprints3","g":"m","b":13.0,"s":15.96,"p":2.16,"d":31,"t":43,"w":-2},
+{"i":13067,"n":"Hydralick Armor","ic":"inv_chest_plate06","g":"m","b":9.0,"s":11.68,"p":2.1,"d":29,"t":41,"w":-5},
+{"i":18656,"n":"Schematic: Powerful Seaforium Charge","ic":"inv_scroll_03","g":"m","b":11.86,"s":15.06,"p":2.45,"d":14,"t":41,"w":-23}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
