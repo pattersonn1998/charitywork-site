@@ -4,19 +4,18 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="25 Dec 2026, 9:54 AM ET";
-var N_SCANNED=1423,N_HOURLY=51;
-var HR=[1002, 996, 983, 980, 980, 981, 982, 985, 983, 985, 982, 982, 986, 990, 985, 998, 988, 998, 1004, 1032, 1041, 1045, 1026, 1010].map(function(v){return v/1000});
+var SNAP="25 Dec 2026, 5:54 PM ET";
+var N_SCANNED=1420,N_HOURLY=50;
+var HR=[1004, 997, 985, 983, 981, 985, 987, 987, 988, 994, 988, 983, 987, 987, 988, 991, 983, 991, 1003, 1022, 1038, 1041, 1023, 1007].map(function(v){return v/1000});
 var D=[
-{"i":273924,"n":"Leggings of Conviction","ic":"inv_pant_cloth_raidpriesthyjalc60_d_01","g":"s","b":420.7,"s":565.21,"p":116.26,"d":9,"t":44,"w":-29},
-{"i":13023,"n":"Eaglehorn Long Bow","ic":"inv_weapon_bow_11","g":"s","b":195.0,"s":234.56,"p":27.83,"d":13,"t":46,"w":-18},
-{"i":14342,"n":"Mooncloth","ic":"inv_fabric_moonrag_01","g":"s","b":38.99,"s":42.93,"p":1.8,"d":965,"t":72,"w":-8},
-{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":25.5,"s":34.41,"p":7.19,"d":34,"t":48,"w":-59},
-{"i":14510,"n":"Pattern: Bottomless Bag","ic":"inv_scroll_03","g":"m","b":40.0,"s":55.3,"p":12.54,"d":18,"t":42,"w":-34},
-{"i":16242,"n":"Formula: Enchant Chest - Major Intellect","ic":"inv_misc_note_01","g":"m","b":65.0,"s":78.23,"p":9.31,"d":19,"t":52,"w":-44},
-{"i":273141,"n":"Blueprint: Fishing Rack","ic":"inv_garrison_blueprints3","g":"m","b":13.0,"s":15.96,"p":2.16,"d":31,"t":43,"w":-2},
-{"i":13067,"n":"Hydralick Armor","ic":"inv_chest_plate06","g":"m","b":9.0,"s":11.68,"p":2.1,"d":29,"t":41,"w":-5},
-{"i":18656,"n":"Schematic: Powerful Seaforium Charge","ic":"inv_scroll_03","g":"m","b":11.86,"s":15.06,"p":2.45,"d":14,"t":41,"w":-23}
+{"i":273924,"n":"Leggings of Conviction","ic":"inv_pant_cloth_raidpriesthyjalc60_d_01","g":"s","b":450.0,"s":565.23,"p":86.97,"d":9,"t":45,"w":-24},
+{"i":23199,"n":"Totem of the Storm","ic":"inv_relics_totemofrage","g":"s","b":98.87,"s":118.25,"p":13.47,"d":33,"t":53,"w":-21},
+{"i":13520,"n":"Recipe: Flask of Distilled Wisdom","ic":"inv_scroll_06","g":"m","b":55.0,"s":71.56,"p":12.98,"d":54,"t":56,"w":-39},
+{"i":16242,"n":"Formula: Enchant Chest - Major Intellect","ic":"inv_misc_note_01","g":"m","b":60.0,"s":77.33,"p":13.47,"d":21,"t":52,"w":-49},
+{"i":1713,"n":"Ankh of Life","ic":"spell_holy_prayerofhealing02","g":"m","b":23.95,"s":30.78,"p":5.29,"d":25,"t":51,"w":-51},
+{"i":273120,"n":"Blueprint: Seed Hybridizer","ic":"inv_garrison_blueprints3","g":"m","b":15.81,"s":20.43,"p":3.6,"d":18,"t":46,"w":-23},
+{"i":18656,"n":"Schematic: Powerful Seaforium Charge","ic":"inv_scroll_03","g":"m","b":11.88,"s":15.02,"p":2.39,"d":15,"t":42,"w":-22},
+{"i":286597,"n":"Calm Air Band","ic":"inv_jewelry_ring_28","g":"m","b":13.51,"s":16.96,"p":2.6,"d":5,"t":45,"w":-47}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
