@@ -1,7 +1,7 @@
-// Cloudflare Pages Function: GET /api/armory?name=Name&surname=Surname&region=us|eu|kr|tw|any
+// Worker route (see worker/index.js): GET /api/armory?name=Name&surname=Surname&region=us|eu|kr|tw|any
 // Looks up a WoW Forever character on Blizzard's profile API (namespace profile-forever-{region})
 // and returns its race, class, level, equipped gear and talents for the Quick Sim page.
-// Needs two secrets in the Pages project settings: BNET_ID and BNET_SECRET
+// Needs two secrets in the Worker's settings (Variables and Secrets): BNET_ID and BNET_SECRET
 // (a Battle.net developer client, client-credentials flow). Nothing is stored.
 const REGIONS = ['us', 'eu', 'kr', 'tw'];
 const ROLL_RANGES = [[12688, 12691], [12718, 12761], [12905, 12920], [12945, 12989], [12992, 13041], [13044, 13064], [13084, 13109], [13138, 13172], [13177, 13182], [13188, 13205], [13777, 13784]];
@@ -63,11 +63,12 @@ function talents(sp) {
   }));
 }
 
-export async function onRequestOptions() {
+export function armoryOptions() {
   return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Max-Age': '86400' } });
 }
 
-export async function onRequestGet({ request, env, waitUntil }) {
+export async function armory(request, env, ctx) {
+  const waitUntil = (p) => ctx.waitUntil(p);
   const u = new URL(request.url);
   const clean = (s) => (s || '').trim();
   const name = clean(u.searchParams.get('name')), surname = clean(u.searchParams.get('surname'));
