@@ -4,22 +4,19 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="24 Dec 2026, 5:54 PM ET";
-var N_SCANNED=1458,N_HOURLY=53;
-var HR=[1003, 995, 983, 980, 982, 980, 981, 983, 985, 989, 988, 983, 983, 982, 987, 989, 989, 999, 1010, 1034, 1043, 1045, 1027, 1014].map(function(v){return v/1000});
+var SNAP="24 Dec 2026, 9:55 PM ET";
+var N_SCANNED=1472,N_HOURLY=51;
+var HR=[998, 994, 981, 982, 986, 986, 985, 991, 990, 992, 990, 985, 984, 985, 990, 989, 985, 995, 997, 1029, 1037, 1041, 1022, 1006].map(function(v){return v/1000});
 var D=[
-{"i":23199,"n":"Totem of the Storm","ic":"inv_relics_totemofrage","g":"s","b":97.0,"s":124.47,"p":21.25,"d":33,"t":53,"w":-11},
-{"i":2245,"n":"Helm of Narv","ic":"inv_helmet_05","g":"s","b":35.89,"s":47.18,"p":8.93,"d":33,"t":48,"w":-25},
-{"i":13521,"n":"Recipe: Flask of Supreme Power","ic":"inv_scroll_06","g":"s","b":63.5,"s":72.97,"p":5.82,"d":62,"t":57,"w":-26},
-{"i":279263,"n":"Depleted Thorium Sabatons","ic":"inv_boots_plate_02","g":"s","b":231.9,"s":267.37,"p":22.1,"d":6,"t":57,"w":-21},
-{"i":13075,"n":"Direwing Legguards","ic":"inv_pants_04","g":"s","b":20.0,"s":28.58,"p":7.15,"d":12,"t":42,"w":-4},
-{"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"s","b":245.0,"s":270.38,"p":11.86,"d":7,"t":54,"w":-29},
-{"i":279250,"n":"Idol of Swiftness","ic":"ability_druid_nourish","g":"m","b":155.0,"s":188.15,"p":23.74,"d":54,"t":60,"w":-22},
-{"i":273940,"n":"Demonheart Leggings","ic":"inv_pant_cloth_raidwarlockhyjalc60_d_01","g":"m","b":475.0,"s":581.9,"p":77.81,"d":12,"t":44,"w":-32},
-{"i":279269,"n":"Fel Cape","ic":"inv_misc_cape_01","g":"m","b":140.0,"s":170.83,"p":22.29,"d":35,"t":44,"w":-28},
-{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":459.0,"s":583.95,"p":95.75,"d":6,"t":41,"w":-52},
-{"i":279251,"n":"Idol of the Ursine Twins","ic":"inv_misc_idol_04","g":"m","b":160.0,"s":195.88,"p":26.08,"d":15,"t":49,"w":-46},
-{"i":18742,"n":"Stratholme Militia Shoulderguard","ic":"inv_shoulder_14","g":"m","b":53.0,"s":70.34,"p":13.82,"d":22,"t":55,"w":-39}
+{"i":273924,"n":"Leggings of Conviction","ic":"inv_pant_cloth_raidpriesthyjalc60_d_01","g":"s","b":470.0,"s":574.21,"p":75.5,"d":7,"t":40,"w":-20},
+{"i":23199,"n":"Totem of the Storm","ic":"inv_relics_totemofrage","g":"s","b":109.55,"s":120.51,"p":4.94,"d":30,"t":53,"w":-13},
+{"i":273096,"n":"Blueprint: Tanning Rack","ic":"inv_garrison_blueprints3","g":"s","b":7.01,"s":9.99,"p":2.48,"d":50,"t":46,"w":-24},
+{"i":13521,"n":"Recipe: Flask of Supreme Power","ic":"inv_scroll_06","g":"m","b":54.0,"s":68.43,"p":11.0,"d":55,"t":56,"w":-35},
+{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":28.0,"s":35.27,"p":5.51,"d":31,"t":50,"w":-54},
+{"i":14510,"n":"Pattern: Bottomless Bag","ic":"inv_scroll_03","g":"m","b":44.88,"s":55.3,"p":7.66,"d":16,"t":42,"w":-26},
+{"i":1447,"n":"Ring of Saviors","ic":"inv_belt_27","g":"m","b":12.0,"s":17.36,"p":4.49,"d":21,"t":47,"w":-21},
+{"i":14536,"n":"Bonebrace Hauberk","ic":"inv_chest_chain_14","g":"m","b":35.0,"s":44.21,"p":7.0,"d":8,"t":40,"w":-57},
+{"i":13075,"n":"Direwing Legguards","ic":"inv_pants_04","g":"m","b":19.98,"s":26.02,"p":4.74,"d":11,"t":40,"w":-31}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
