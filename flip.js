@@ -4,19 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="26 Dec 2026, 1:55 AM ET";
-var N_SCANNED=1400,N_HOURLY=51;
-var HR=[1003, 1000, 991, 986, 983, 984, 986, 989, 994, 993, 989, 983, 985, 985, 981, 987, 982, 987, 998, 1018, 1028, 1036, 1025, 1013].map(function(v){return v/1000});
+var SNAP="26 Dec 2026, 5:54 AM ET";
+var N_SCANNED=1415,N_HOURLY=53;
+var HR=[1004, 999, 993, 991, 989, 991, 992, 992, 996, 995, 988, 984, 986, 985, 987, 988, 988, 989, 994, 1017, 1021, 1029, 1020, 1011].map(function(v){return v/1000});
 var D=[
-{"i":273940,"n":"Demonheart Leggings","ic":"inv_pant_cloth_raidwarlockhyjalc60_d_01","g":"s","b":420.0,"s":556.19,"p":108.38,"d":9,"t":41,"w":-24},
-{"i":250600,"n":"Martyr's Legplates","ic":"inv_pants_plate_21","g":"s","b":459.0,"s":568.75,"p":81.31,"d":6,"t":47,"w":-5},
-{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":211.0,"s":242.0,"p":18.9,"d":20,"t":69,"w":-24},
-{"i":13520,"n":"Recipe: Flask of Distilled Wisdom","ic":"inv_scroll_06","g":"m","b":50.0,"s":66.15,"p":12.84,"d":49,"t":54,"w":-46},
-{"i":9484,"n":"Spellshock Leggings","ic":"inv_pants_08","g":"m","b":145.0,"s":232.13,"p":75.52,"d":6,"t":43,"w":-58},
-{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":18.98,"s":29.65,"p":9.2,"d":33,"t":48,"w":-38},
-{"i":252895,"n":"Pattern: Ironfeather Leggings","ic":"inv_scroll_06","g":"m","b":5.0,"s":10.67,"p":5.14,"d":24,"t":42,"w":-14},
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":190.0,"s":239.77,"p":37.78,"d":20,"t":68,"w":-29},
+{"i":18405,"n":"Belt of the Archmage","ic":"inv_belt_31","g":"s","b":416.0,"s":448.28,"p":9.87,"d":54,"t":46,"w":-14},
+{"i":279261,"n":"Greenhammer","ic":"inv_mace_1h_raidhyjalc60_d_01","g":"s","b":250.0,"s":279.73,"p":15.74,"d":22,"t":44,"w":-23},
+{"i":11302,"n":"Uther's Strength","ic":"inv_jewelry_talisman_06","g":"s","b":84.55,"s":94.37,"p":5.1,"d":26,"t":57,"w":-3},
+{"i":250600,"n":"Martyr's Legplates","ic":"inv_pants_plate_21","g":"s","b":525.0,"s":568.75,"p":15.31,"d":6,"t":47,"w":2},
+{"i":273085,"n":"Blueprint: Fermenter","ic":"inv_garrison_blueprints3","g":"s","b":9.9,"s":12.07,"p":1.57,"d":51,"t":56,"w":-3},
+{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":18.99,"s":29.6,"p":9.13,"d":33,"t":47,"w":-38},
 {"i":1713,"n":"Ankh of Life","ic":"spell_holy_prayerofhealing02","g":"m","b":23.99,"s":28.95,"p":3.51,"d":24,"t":53,"w":-25},
-{"i":20548,"n":"Pattern: Runed Stygian Belt","ic":"inv_scroll_05","g":"m","b":29.38,"s":35.45,"p":4.3,"d":8,"t":55,"w":-2}
+{"i":252895,"n":"Pattern: Ironfeather Leggings","ic":"inv_scroll_06","g":"m","b":6.97,"s":10.54,"p":3.05,"d":24,"t":40,"w":-15},
+{"i":273120,"n":"Blueprint: Seed Hybridizer","ic":"inv_garrison_blueprints3","g":"m","b":13.95,"s":18.81,"p":3.92,"d":17,"t":49,"w":-23},
+{"i":12549,"n":"Braincage","ic":"inv_helmet_10","g":"m","b":9.0,"s":12.8,"p":3.16,"d":10,"t":42,"w":-25},
+{"i":2262,"n":"Mark of Kern","ic":"inv_jewelry_ring_15","g":"m","b":11.21,"s":14.37,"p":2.44,"d":8,"t":42,"w":-33}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
