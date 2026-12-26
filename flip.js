@@ -4,20 +4,19 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="25 Dec 2026, 9:54 PM ET";
-var N_SCANNED=1426,N_HOURLY=50;
-var HR=[1002, 996, 984, 983, 981, 984, 987, 989, 994, 993, 986, 981, 983, 983, 983, 988, 985, 988, 1001, 1024, 1033, 1041, 1027, 1013].map(function(v){return v/1000});
+var SNAP="26 Dec 2026, 1:55 AM ET";
+var N_SCANNED=1400,N_HOURLY=51;
+var HR=[1003, 1000, 991, 986, 983, 984, 986, 989, 994, 993, 989, 983, 985, 985, 981, 987, 982, 987, 998, 1018, 1028, 1036, 1025, 1013].map(function(v){return v/1000});
 var D=[
 {"i":273940,"n":"Demonheart Leggings","ic":"inv_pant_cloth_raidwarlockhyjalc60_d_01","g":"s","b":420.0,"s":556.19,"p":108.38,"d":9,"t":41,"w":-24},
-{"i":250600,"n":"Martyr's Legplates","ic":"inv_pants_plate_21","g":"s","b":460.0,"s":568.75,"p":80.31,"d":6,"t":48,"w":-7},
-{"i":279273,"n":"Hyper Deluxe Sniper Rifle Mk XVII","ic":"inv_weapon_rifle_05","g":"s","b":500.0,"s":554.09,"p":26.38,"d":6,"t":46,"w":11},
-{"i":13101,"n":"Wolfrunner Shoes","ic":"inv_boots_05","g":"s","b":7.9,"s":11.13,"p":2.68,"d":33,"t":53,"w":-24},
-{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":420.0,"s":527.09,"p":80.74,"d":6,"t":41,"w":-58},
-{"i":13520,"n":"Recipe: Flask of Distilled Wisdom","ic":"inv_scroll_06","g":"m","b":54.72,"s":66.51,"p":8.46,"d":47,"t":55,"w":-41},
-{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":18.99,"s":29.86,"p":9.38,"d":31,"t":47,"w":-38},
-{"i":250189,"n":"Recipe: Clam Linguine","ic":"inv_scroll_03","g":"m","b":7.51,"s":10.45,"p":2.41,"d":49,"t":48,"w":-38},
-{"i":1713,"n":"Ankh of Life","ic":"spell_holy_prayerofhealing02","g":"m","b":23.99,"s":28.95,"p":3.51,"d":22,"t":52,"w":-25},
-{"i":273120,"n":"Blueprint: Seed Hybridizer","ic":"inv_garrison_blueprints3","g":"m","b":15.81,"s":19.03,"p":2.27,"d":17,"t":48,"w":-13}
+{"i":250600,"n":"Martyr's Legplates","ic":"inv_pants_plate_21","g":"s","b":459.0,"s":568.75,"p":81.31,"d":6,"t":47,"w":-5},
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":211.0,"s":242.0,"p":18.9,"d":20,"t":69,"w":-24},
+{"i":13520,"n":"Recipe: Flask of Distilled Wisdom","ic":"inv_scroll_06","g":"m","b":50.0,"s":66.15,"p":12.84,"d":49,"t":54,"w":-46},
+{"i":9484,"n":"Spellshock Leggings","ic":"inv_pants_08","g":"m","b":145.0,"s":232.13,"p":75.52,"d":6,"t":43,"w":-58},
+{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":18.98,"s":29.65,"p":9.2,"d":33,"t":48,"w":-38},
+{"i":252895,"n":"Pattern: Ironfeather Leggings","ic":"inv_scroll_06","g":"m","b":5.0,"s":10.67,"p":5.14,"d":24,"t":42,"w":-14},
+{"i":1713,"n":"Ankh of Life","ic":"spell_holy_prayerofhealing02","g":"m","b":23.99,"s":28.95,"p":3.51,"d":24,"t":53,"w":-25},
+{"i":20548,"n":"Pattern: Runed Stygian Belt","ic":"inv_scroll_05","g":"m","b":29.38,"s":35.45,"p":4.3,"d":8,"t":55,"w":-2}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
