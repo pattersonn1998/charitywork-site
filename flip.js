@@ -4,18 +4,20 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="25 Dec 2026, 5:54 PM ET";
-var N_SCANNED=1420,N_HOURLY=50;
-var HR=[1004, 997, 985, 983, 981, 985, 987, 987, 988, 994, 988, 983, 987, 987, 988, 991, 983, 991, 1003, 1022, 1038, 1041, 1023, 1007].map(function(v){return v/1000});
+var SNAP="25 Dec 2026, 9:54 PM ET";
+var N_SCANNED=1426,N_HOURLY=50;
+var HR=[1002, 996, 984, 983, 981, 984, 987, 989, 994, 993, 986, 981, 983, 983, 983, 988, 985, 988, 1001, 1024, 1033, 1041, 1027, 1013].map(function(v){return v/1000});
 var D=[
-{"i":273924,"n":"Leggings of Conviction","ic":"inv_pant_cloth_raidpriesthyjalc60_d_01","g":"s","b":450.0,"s":565.23,"p":86.97,"d":9,"t":45,"w":-24},
-{"i":23199,"n":"Totem of the Storm","ic":"inv_relics_totemofrage","g":"s","b":98.87,"s":118.25,"p":13.47,"d":33,"t":53,"w":-21},
-{"i":13520,"n":"Recipe: Flask of Distilled Wisdom","ic":"inv_scroll_06","g":"m","b":55.0,"s":71.56,"p":12.98,"d":54,"t":56,"w":-39},
-{"i":16242,"n":"Formula: Enchant Chest - Major Intellect","ic":"inv_misc_note_01","g":"m","b":60.0,"s":77.33,"p":13.47,"d":21,"t":52,"w":-49},
-{"i":1713,"n":"Ankh of Life","ic":"spell_holy_prayerofhealing02","g":"m","b":23.95,"s":30.78,"p":5.29,"d":25,"t":51,"w":-51},
-{"i":273120,"n":"Blueprint: Seed Hybridizer","ic":"inv_garrison_blueprints3","g":"m","b":15.81,"s":20.43,"p":3.6,"d":18,"t":46,"w":-23},
-{"i":18656,"n":"Schematic: Powerful Seaforium Charge","ic":"inv_scroll_03","g":"m","b":11.88,"s":15.02,"p":2.39,"d":15,"t":42,"w":-22},
-{"i":286597,"n":"Calm Air Band","ic":"inv_jewelry_ring_28","g":"m","b":13.51,"s":16.96,"p":2.6,"d":5,"t":45,"w":-47}
+{"i":273940,"n":"Demonheart Leggings","ic":"inv_pant_cloth_raidwarlockhyjalc60_d_01","g":"s","b":420.0,"s":556.19,"p":108.38,"d":9,"t":41,"w":-24},
+{"i":250600,"n":"Martyr's Legplates","ic":"inv_pants_plate_21","g":"s","b":460.0,"s":568.75,"p":80.31,"d":6,"t":48,"w":-7},
+{"i":279273,"n":"Hyper Deluxe Sniper Rifle Mk XVII","ic":"inv_weapon_rifle_05","g":"s","b":500.0,"s":554.09,"p":26.38,"d":6,"t":46,"w":11},
+{"i":13101,"n":"Wolfrunner Shoes","ic":"inv_boots_05","g":"s","b":7.9,"s":11.13,"p":2.68,"d":33,"t":53,"w":-24},
+{"i":14555,"n":"Alcor's Sunrazor","ic":"inv_sword_34","g":"m","b":420.0,"s":527.09,"p":80.74,"d":6,"t":41,"w":-58},
+{"i":13520,"n":"Recipe: Flask of Distilled Wisdom","ic":"inv_scroll_06","g":"m","b":54.72,"s":66.51,"p":8.46,"d":47,"t":55,"w":-41},
+{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":18.99,"s":29.86,"p":9.38,"d":31,"t":47,"w":-38},
+{"i":250189,"n":"Recipe: Clam Linguine","ic":"inv_scroll_03","g":"m","b":7.51,"s":10.45,"p":2.41,"d":49,"t":48,"w":-38},
+{"i":1713,"n":"Ankh of Life","ic":"spell_holy_prayerofhealing02","g":"m","b":23.99,"s":28.95,"p":3.51,"d":22,"t":52,"w":-25},
+{"i":273120,"n":"Blueprint: Seed Hybridizer","ic":"inv_garrison_blueprints3","g":"m","b":15.81,"s":19.03,"p":2.27,"d":17,"t":48,"w":-13}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
