@@ -4,18 +4,21 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="26 Dec 2026, 9:58 AM ET";
-var N_SCANNED=1411,N_HOURLY=49;
-var HR=[1002, 996, 988, 986, 981, 984, 987, 990, 995, 993, 986, 984, 987, 983, 988, 990, 989, 992, 1005, 1026, 1029, 1036, 1022, 1010].map(function(v){return v/1000});
+var SNAP="26 Dec 2026, 1:56 PM ET";
+var N_SCANNED=1423,N_HOURLY=52;
+var HR=[1001, 994, 985, 984, 978, 981, 983, 987, 991, 991, 985, 980, 985, 998, 992, 988, 993, 996, 1008, 1020, 1028, 1037, 1020, 1011].map(function(v){return v/1000});
 var D=[
-{"i":13519,"n":"Recipe: Flask of the Titans","ic":"inv_scroll_06","g":"s","b":71.2,"s":89.92,"p":14.23,"d":37,"t":57,"w":-5},
-{"i":14553,"n":"Sash of Mercy","ic":"inv_belt_09","g":"s","b":226.0,"s":260.71,"p":21.67,"d":20,"t":52,"w":-18},
-{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"m","b":190.0,"s":237.42,"p":35.55,"d":21,"t":68,"w":-32},
-{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":20.0,"s":29.63,"p":8.15,"d":34,"t":48,"w":-35},
-{"i":1713,"n":"Ankh of Life","ic":"spell_holy_prayerofhealing02","g":"m","b":23.01,"s":28.83,"p":4.38,"d":25,"t":54,"w":-28},
-{"i":273120,"n":"Blueprint: Seed Hybridizer","ic":"inv_garrison_blueprints3","g":"m","b":13.95,"s":18.72,"p":3.83,"d":18,"t":49,"w":-23},
-{"i":12017,"n":"Prismatic Band","ic":"inv_jewelry_ring_09","g":"m","b":9.99,"s":16.28,"p":5.48,"d":6,"t":41,"w":-24},
-{"i":12549,"n":"Braincage","ic":"inv_helmet_10","g":"m","b":9.0,"s":12.8,"p":3.16,"d":10,"t":41,"w":-28}
+{"i":14553,"n":"Sash of Mercy","ic":"inv_belt_09","g":"s","b":226.0,"s":260.71,"p":21.67,"d":21,"t":52,"w":-18},
+{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"s","b":346.89,"s":387.34,"p":21.09,"d":15,"t":58,"w":-27},
+{"i":13520,"n":"Recipe: Flask of Distilled Wisdom","ic":"inv_scroll_06","g":"s","b":61.0,"s":70.46,"p":5.93,"d":52,"t":54,"w":-26},
+{"i":13519,"n":"Recipe: Flask of the Titans","ic":"inv_scroll_06","g":"s","b":80.0,"s":89.58,"p":5.1,"d":38,"t":57,"w":-3},
+{"i":13036,"n":"Assassination Blade","ic":"inv_sword_42","g":"s","b":7.0,"s":9.38,"p":1.91,"d":30,"t":41,"w":-10},
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"m","b":190.0,"s":236.08,"p":34.27,"d":21,"t":67,"w":-32},
+{"i":9484,"n":"Spellshock Leggings","ic":"inv_pants_08","g":"m","b":158.0,"s":224.3,"p":55.09,"d":7,"t":44,"w":-57},
+{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":20.0,"s":29.67,"p":8.19,"d":36,"t":48,"w":-35},
+{"i":1713,"n":"Ankh of Life","ic":"spell_holy_prayerofhealing02","g":"m","b":22.98,"s":28.8,"p":4.38,"d":25,"t":54,"w":-28},
+{"i":287046,"n":"Pylon Poker","ic":"inv_staff_20","g":"m","b":29.17,"s":45.92,"p":14.46,"d":6,"t":42,"w":-26},
+{"i":273120,"n":"Blueprint: Seed Hybridizer","ic":"inv_garrison_blueprints3","g":"m","b":13.5,"s":18.66,"p":4.23,"d":18,"t":48,"w":-24}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
