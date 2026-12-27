@@ -4,21 +4,21 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="26 Dec 2026, 9:55 PM ET";
-var N_SCANNED=1416,N_HOURLY=52;
-var HR=[995, 984, 984, 985, 981, 983, 981, 989, 996, 998, 994, 988, 989, 999, 991, 984, 988, 991, 999, 1022, 1027, 1036, 1012, 1002].map(function(v){return v/1000});
+var SNAP="27 Dec 2026, 1:53 AM ET";
+var N_SCANNED=1375,N_HOURLY=52;
+var HR=[1002, 991, 990, 985, 980, 983, 980, 989, 996, 996, 994, 987, 986, 982, 986, 986, 985, 987, 1002, 1024, 1029, 1039, 1020, 1008].map(function(v){return v/1000});
 var D=[
-{"i":14553,"n":"Sash of Mercy","ic":"inv_belt_09","g":"s","b":222.22,"s":254.17,"p":19.24,"d":18,"t":52,"w":-4},
-{"i":2100,"n":"Precisely Calibrated Boomstick","ic":"inv_weapon_rifle_06","g":"s","b":65.68,"s":79.09,"p":9.46,"d":20,"t":50,"w":-27},
-{"i":13070,"n":"Sapphiron's Scale Boots","ic":"inv_boots_plate_05","g":"s","b":8.49,"s":12.36,"p":3.26,"d":34,"t":50,"w":-24},
-{"i":250600,"n":"Martyr's Legplates","ic":"inv_pants_plate_21","g":"s","b":525.0,"s":561.06,"p":8.01,"d":6,"t":41,"w":3},
-{"i":13036,"n":"Assassination Blade","ic":"inv_sword_42","g":"s","b":6.65,"s":8.71,"p":1.63,"d":29,"t":42,"w":1},
-{"i":9484,"n":"Spellshock Leggings","ic":"inv_pants_08","g":"m","b":125.0,"s":196.46,"p":61.64,"d":7,"t":50,"w":-46},
-{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":20.0,"s":26.79,"p":5.45,"d":31,"t":46,"w":-26},
-{"i":250189,"n":"Recipe: Clam Linguine","ic":"inv_scroll_03","g":"m","b":6.49,"s":9.36,"p":2.4,"d":51,"t":46,"w":-34},
-{"i":12549,"n":"Braincage","ic":"inv_helmet_10","g":"m","b":8.8,"s":12.59,"p":3.16,"d":9,"t":41,"w":-24},
-{"i":2262,"n":"Mark of Kern","ic":"inv_jewelry_ring_15","g":"m","b":10.0,"s":13.23,"p":2.57,"d":8,"t":40,"w":-31},
-{"i":18711,"n":"Arena Bands","ic":"inv_bracer_03","g":"m","b":4.5,"s":7.78,"p":2.89,"d":7,"t":40,"w":-37}
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":192.0,"s":242.17,"p":38.06,"d":23,"t":67,"w":-16},
+{"i":14553,"n":"Sash of Mercy","ic":"inv_belt_09","g":"s","b":220.22,"s":253.73,"p":20.82,"d":20,"t":52,"w":-5},
+{"i":2100,"n":"Precisely Calibrated Boomstick","ic":"inv_weapon_rifle_06","g":"s","b":66.8,"s":79.05,"p":8.3,"d":20,"t":50,"w":-28},
+{"i":944,"n":"Elemental Mage Staff","ic":"inv_staff_07","g":"s","b":300.68,"s":322.0,"p":5.22,"d":21,"t":57,"w":-20},
+{"i":13070,"n":"Sapphiron's Scale Boots","ic":"inv_boots_plate_05","g":"s","b":9.0,"s":12.27,"p":2.65,"d":35,"t":50,"w":-26},
+{"i":273903,"n":"Wildstalker's Greaves","ic":"inv_boot_mail_raidhunterhyjalc60_d_01","g":"m","b":300.89,"s":390.18,"p":69.78,"d":10,"t":41,"w":-43},
+{"i":9484,"n":"Spellshock Leggings","ic":"inv_pants_08","g":"m","b":134.99,"s":195.21,"p":50.46,"d":8,"t":51,"w":-43},
+{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":22.0,"s":27.54,"p":4.16,"d":31,"t":46,"w":-17},
+{"i":250189,"n":"Recipe: Clam Linguine","ic":"inv_scroll_03","g":"m","b":6.49,"s":9.27,"p":2.31,"d":53,"t":46,"w":-34},
+{"i":12549,"n":"Braincage","ic":"inv_helmet_10","g":"m","b":8.0,"s":12.59,"p":3.96,"d":10,"t":41,"w":-29},
+{"i":10384,"n":"Hyperion Armor","ic":"inv_chest_plate16","g":"m","b":4.98,"s":7.27,"p":1.93,"d":14,"t":60,"w":12}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
