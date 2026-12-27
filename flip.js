@@ -4,21 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="27 Dec 2026, 9:55 AM ET";
-var N_SCANNED=1434,N_HOURLY=52;
-var HR=[999, 990, 987, 985, 982, 984, 982, 988, 995, 996, 991, 986, 986, 981, 989, 992, 992, 994, 1003, 1023, 1026, 1034, 1021, 1008].map(function(v){return v/1000});
+var SNAP="27 Dec 2026, 1:55 PM ET";
+var N_SCANNED=1448,N_HOURLY=53;
+var HR=[1000, 991, 981, 981, 976, 977, 976, 983, 992, 994, 992, 988, 990, 986, 993, 997, 995, 998, 1006, 1022, 1027, 1037, 1024, 1012].map(function(v){return v/1000});
 var D=[
-{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":184.0,"s":232.88,"p":37.24,"d":25,"t":65,"w":-20},
-{"i":14553,"n":"Sash of Mercy","ic":"inv_belt_09","g":"s","b":218.0,"s":253.5,"p":22.83,"d":20,"t":53,"w":-6},
-{"i":13519,"n":"Recipe: Flask of the Titans","ic":"inv_scroll_06","g":"s","b":71.99,"s":84.98,"p":8.74,"d":35,"t":55,"w":-16},
-{"i":274030,"n":"Malleable Essence of Nature","ic":"ability_druid_cyclone","g":"s","b":69.0,"s":77.17,"p":4.31,"d":584,"t":64,"w":-7},
-{"i":273106,"n":"Blueprint: Greenhouse","ic":"inv_garrison_blueprints3","g":"s","b":14.99,"s":18.91,"p":2.98,"d":28,"t":54,"w":-20},
-{"i":273907,"n":"Manaflare Boots","ic":"inv_boot_cloth_raidmagehyjalc60_d_01","g":"m","b":400.0,"s":505.48,"p":80.21,"d":6,"t":41,"w":-37},
-{"i":9484,"n":"Spellshock Leggings","ic":"inv_pants_08","g":"m","b":125.99,"s":194.52,"p":58.8,"d":8,"t":52,"w":-45},
-{"i":2100,"n":"Precisely Calibrated Boomstick","ic":"inv_weapon_rifle_06","g":"m","b":63.9,"s":78.79,"p":10.95,"d":22,"t":50,"w":-32},
-{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":22.0,"s":28.84,"p":5.4,"d":32,"t":46,"w":-19},
-{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":15.25,"s":21.6,"p":5.27,"d":31,"t":50,"w":-10},
-{"i":12549,"n":"Braincage","ic":"inv_helmet_10","g":"m","b":8.0,"s":12.59,"p":3.96,"d":10,"t":41,"w":-28}
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":184.0,"s":231.03,"p":35.48,"d":25,"t":64,"w":-21},
+{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"s","b":297.89,"s":367.14,"p":50.89,"d":15,"t":51,"w":-22},
+{"i":14553,"n":"Sash of Mercy","ic":"inv_belt_09","g":"s","b":218.0,"s":253.38,"p":22.71,"d":20,"t":52,"w":-6},
+{"i":13519,"n":"Recipe: Flask of the Titans","ic":"inv_scroll_06","g":"s","b":70.0,"s":84.78,"p":10.54,"d":36,"t":55,"w":-18},
+{"i":13047,"n":"Twig of the World Tree","ic":"inv_mace_13","g":"s","b":6.01,"s":10.86,"p":4.31,"d":32,"t":42,"w":-24},
+{"i":287020,"n":"Defias Enforcer's Chest","ic":"inv_chest_leather_08","g":"s","b":39.0,"s":46.9,"p":5.56,"d":22,"t":52,"w":-22},
+{"i":278991,"n":"Ancient Verdict","ic":"inv_hammer_10","g":"m","b":118.0,"s":153.05,"p":27.4,"d":38,"t":41,"w":-27},
+{"i":273907,"n":"Manaflare Boots","ic":"inv_boot_cloth_raidmagehyjalc60_d_01","g":"m","b":395.0,"s":504.35,"p":84.13,"d":6,"t":40,"w":-38},
+{"i":9484,"n":"Spellshock Leggings","ic":"inv_pants_08","g":"m","b":125.0,"s":193.83,"p":59.13,"d":8,"t":50,"w":-47},
+{"i":252892,"n":"Pattern: Dawn Armor","ic":"inv_scroll_06","g":"m","b":19.0,"s":28.76,"p":8.32,"d":47,"t":50,"w":-47},
+{"i":2100,"n":"Precisely Calibrated Boomstick","ic":"inv_weapon_rifle_06","g":"m","b":61.9,"s":78.51,"p":12.69,"d":22,"t":50,"w":-34},
+{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":15.24,"s":21.6,"p":5.28,"d":32,"t":50,"w":-10}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
