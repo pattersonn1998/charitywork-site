@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="27 Dec 2026, 1:55 PM ET";
-var N_SCANNED=1448,N_HOURLY=53;
-var HR=[1000, 991, 981, 981, 976, 977, 976, 983, 992, 994, 992, 988, 990, 986, 993, 997, 995, 998, 1006, 1022, 1027, 1037, 1024, 1012].map(function(v){return v/1000});
+var SNAP="27 Dec 2026, 5:56 PM ET";
+var N_SCANNED=1432,N_HOURLY=55;
+var HR=[998, 991, 981, 979, 982, 981, 982, 988, 996, 997, 995, 986, 987, 986, 991, 994, 996, 1001, 1000, 1021, 1025, 1033, 1022, 1011].map(function(v){return v/1000});
 var D=[
-{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":184.0,"s":231.03,"p":35.48,"d":25,"t":64,"w":-21},
-{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"s","b":297.89,"s":367.14,"p":50.89,"d":15,"t":51,"w":-22},
-{"i":14553,"n":"Sash of Mercy","ic":"inv_belt_09","g":"s","b":218.0,"s":253.38,"p":22.71,"d":20,"t":52,"w":-6},
-{"i":13519,"n":"Recipe: Flask of the Titans","ic":"inv_scroll_06","g":"s","b":70.0,"s":84.78,"p":10.54,"d":36,"t":55,"w":-18},
-{"i":13047,"n":"Twig of the World Tree","ic":"inv_mace_13","g":"s","b":6.01,"s":10.86,"p":4.31,"d":32,"t":42,"w":-24},
-{"i":287020,"n":"Defias Enforcer's Chest","ic":"inv_chest_leather_08","g":"s","b":39.0,"s":46.9,"p":5.56,"d":22,"t":52,"w":-22},
-{"i":278991,"n":"Ancient Verdict","ic":"inv_hammer_10","g":"m","b":118.0,"s":153.05,"p":27.4,"d":38,"t":41,"w":-27},
-{"i":273907,"n":"Manaflare Boots","ic":"inv_boot_cloth_raidmagehyjalc60_d_01","g":"m","b":395.0,"s":504.35,"p":84.13,"d":6,"t":40,"w":-38},
-{"i":9484,"n":"Spellshock Leggings","ic":"inv_pants_08","g":"m","b":125.0,"s":193.83,"p":59.13,"d":8,"t":50,"w":-47},
-{"i":252892,"n":"Pattern: Dawn Armor","ic":"inv_scroll_06","g":"m","b":19.0,"s":28.76,"p":8.32,"d":47,"t":50,"w":-47},
-{"i":2100,"n":"Precisely Calibrated Boomstick","ic":"inv_weapon_rifle_06","g":"m","b":61.9,"s":78.51,"p":12.69,"d":22,"t":50,"w":-34},
-{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":15.24,"s":21.6,"p":5.28,"d":32,"t":50,"w":-10}
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":184.0,"s":229.55,"p":34.08,"d":26,"t":66,"w":-21},
+{"i":23199,"n":"Totem of the Storm","ic":"inv_relics_totemofrage","g":"s","b":100.0,"s":124.47,"p":18.25,"d":31,"t":55,"w":1},
+{"i":14553,"n":"Sash of Mercy","ic":"inv_belt_09","g":"s","b":218.0,"s":253.33,"p":22.66,"d":21,"t":52,"w":-6},
+{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"s","b":319.89,"s":366.74,"p":28.51,"d":15,"t":50,"w":-17},
+{"i":273947,"n":"Greaves of Glory","ic":"inv_boot_plate_raidwarriorhyjalc60_d_01","g":"s","b":420.0,"s":453.91,"p":11.22,"d":15,"t":42,"w":-28},
+{"i":14139,"n":"Mooncloth Shoulders","ic":"inv_shoulder_02","g":"s","b":210.01,"s":234.59,"p":12.85,"d":6,"t":46,"w":-23},
+{"i":278991,"n":"Ancient Verdict","ic":"inv_hammer_10","g":"m","b":118.0,"s":152.04,"p":26.43,"d":38,"t":42,"w":-28},
+{"i":9484,"n":"Spellshock Leggings","ic":"inv_pants_08","g":"m","b":120.0,"s":193.57,"p":63.89,"d":8,"t":49,"w":-48},
+{"i":273907,"n":"Manaflare Boots","ic":"inv_boot_cloth_raidmagehyjalc60_d_01","g":"m","b":400.0,"s":503.51,"p":78.33,"d":6,"t":41,"w":-36},
+{"i":252892,"n":"Pattern: Dawn Armor","ic":"inv_scroll_06","g":"m","b":20.0,"s":28.44,"p":7.02,"d":50,"t":51,"w":-44},
+{"i":273117,"n":"Blueprint: Anarchist's Workbench","ic":"inv_garrison_blueprints3","g":"m","b":17.0,"s":26.45,"p":8.13,"d":20,"t":40,"w":-35},
+{"i":14505,"n":"Pattern: Wizardweave Turban","ic":"inv_scroll_06","g":"m","b":45.0,"s":55.47,"p":7.7,"d":21,"t":50,"w":38}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
