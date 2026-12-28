@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="28 Dec 2026, 5:54 AM ET";
-var N_SCANNED=1421,N_HOURLY=53;
-var HR=[999, 989, 985, 983, 988, 985, 985, 988, 1001, 998, 984, 981, 995, 986, 991, 992, 991, 999, 999, 1016, 1021, 1023, 1018, 1009].map(function(v){return v/1000});
+var SNAP="28 Dec 2026, 9:55 AM ET";
+var N_SCANNED=1422,N_HOURLY=53;
+var HR=[995, 986, 981, 978, 980, 978, 980, 984, 1002, 1003, 986, 985, 998, 988, 995, 994, 997, 1002, 1001, 1019, 1026, 1026, 1018, 1004].map(function(v){return v/1000});
 var D=[
-{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":177.78,"s":214.71,"p":26.2,"d":22,"t":62,"w":-27},
-{"i":279273,"n":"Hyper Deluxe Sniper Rifle Mk XVII","ic":"inv_weapon_rifle_05","g":"s","b":449.01,"s":537.25,"p":61.38,"d":6,"t":48,"w":-25},
-{"i":279261,"n":"Greenhammer","ic":"inv_mace_1h_raidhyjalc60_d_01","g":"s","b":249.99,"s":277.45,"p":13.59,"d":24,"t":51,"w":-9},
-{"i":18405,"n":"Belt of the Archmage","ic":"inv_belt_31","g":"s","b":403.51,"s":430.8,"p":5.76,"d":53,"t":44,"w":-17},
-{"i":14552,"n":"Stockade Pauldrons","ic":"inv_shoulder_20","g":"s","b":125.0,"s":136.49,"p":4.67,"d":25,"t":53,"w":-8},
-{"i":11302,"n":"Uther's Strength","ic":"inv_jewelry_talisman_06","g":"s","b":79.79,"s":88.54,"p":4.32,"d":26,"t":57,"w":-7},
-{"i":279269,"n":"Fel Cape","ic":"inv_misc_cape_01","g":"m","b":125.0,"s":165.4,"p":32.13,"d":31,"t":40,"w":-23},
-{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":7.0,"s":12.39,"p":4.76,"d":38,"t":47,"w":0},
-{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":15.2,"s":21.04,"p":4.79,"d":32,"t":51,"w":-33},
-{"i":273106,"n":"Blueprint: Greenhouse","ic":"inv_garrison_blueprints3","g":"m","b":14.0,"s":17.68,"p":2.8,"d":27,"t":54,"w":-9},
-{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":32.0,"s":39.44,"p":5.47,"d":9,"t":46,"w":-12},
-{"i":273120,"n":"Blueprint: Seed Hybridizer","ic":"inv_garrison_blueprints3","g":"m","b":13.0,"s":16.86,"p":3.02,"d":14,"t":48,"w":-5}
+{"i":13493,"n":"Recipe: Greater Arcane Elixir","ic":"inv_scroll_06","g":"s","b":174.12,"s":206.37,"p":21.93,"d":24,"t":47,"w":-14},
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":182.91,"s":214.8,"p":21.15,"d":23,"t":62,"w":-25},
+{"i":274030,"n":"Malleable Essence of Nature","ic":"ability_druid_cyclone","g":"s","b":64.7,"s":74.88,"p":6.44,"d":622,"t":62,"w":-16},
+{"i":252892,"n":"Pattern: Dawn Armor","ic":"inv_scroll_06","g":"s","b":21.0,"s":26.89,"p":4.55,"d":46,"t":49,"w":-9},
+{"i":1263,"n":"Brain Hacker","ic":"inv_weapon_halberd_10","g":"s","b":194.0,"s":213.92,"p":9.22,"d":22,"t":54,"w":-15},
+{"i":279262,"n":"Evergreen Shield","ic":"inv_shield_1h_raidhyjalc60_d_01","g":"s","b":239.0,"s":258.4,"p":6.48,"d":27,"t":60,"w":0},
+{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":6.0,"s":12.34,"p":5.72,"d":39,"t":46,"w":0},
+{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":15.0,"s":21.04,"p":4.99,"d":32,"t":51,"w":-34},
+{"i":16222,"n":"Formula: Enchant Shield - Superior Spirit","ic":"inv_misc_note_01","g":"m","b":29.0,"s":36.99,"p":6.14,"d":12,"t":40,"w":-3},
+{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":32.0,"s":39.16,"p":5.2,"d":10,"t":45,"w":-12},
+{"i":12017,"n":"Prismatic Band","ic":"inv_jewelry_ring_09","g":"m","b":8.0,"s":15.02,"p":6.27,"d":8,"t":40,"w":-55},
+{"i":10634,"n":"Mindseye Circle","ic":"inv_jewelry_ring_10","g":"m","b":18.0,"s":22.25,"p":3.13,"d":8,"t":50,"w":-13}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
