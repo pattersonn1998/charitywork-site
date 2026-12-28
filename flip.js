@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="28 Dec 2026, 9:55 AM ET";
-var N_SCANNED=1422,N_HOURLY=53;
-var HR=[995, 986, 981, 978, 980, 978, 980, 984, 1002, 1003, 986, 985, 998, 988, 995, 994, 997, 1002, 1001, 1019, 1026, 1026, 1018, 1004].map(function(v){return v/1000});
+var SNAP="28 Dec 2026, 1:56 PM ET";
+var N_SCANNED=1417,N_HOURLY=54;
+var HR=[997, 990, 985, 981, 986, 983, 983, 986, 1002, 1001, 984, 981, 995, 984, 990, 993, 995, 1000, 1000, 1018, 1024, 1024, 1018, 1007].map(function(v){return v/1000});
 var D=[
-{"i":13493,"n":"Recipe: Greater Arcane Elixir","ic":"inv_scroll_06","g":"s","b":174.12,"s":206.37,"p":21.93,"d":24,"t":47,"w":-14},
-{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":182.91,"s":214.8,"p":21.15,"d":23,"t":62,"w":-25},
-{"i":274030,"n":"Malleable Essence of Nature","ic":"ability_druid_cyclone","g":"s","b":64.7,"s":74.88,"p":6.44,"d":622,"t":62,"w":-16},
-{"i":252892,"n":"Pattern: Dawn Armor","ic":"inv_scroll_06","g":"s","b":21.0,"s":26.89,"p":4.55,"d":46,"t":49,"w":-9},
-{"i":1263,"n":"Brain Hacker","ic":"inv_weapon_halberd_10","g":"s","b":194.0,"s":213.92,"p":9.22,"d":22,"t":54,"w":-15},
-{"i":279262,"n":"Evergreen Shield","ic":"inv_shield_1h_raidhyjalc60_d_01","g":"s","b":239.0,"s":258.4,"p":6.48,"d":27,"t":60,"w":0},
-{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":6.0,"s":12.34,"p":5.72,"d":39,"t":46,"w":0},
-{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":15.0,"s":21.04,"p":4.99,"d":32,"t":51,"w":-34},
-{"i":16222,"n":"Formula: Enchant Shield - Superior Spirit","ic":"inv_misc_note_01","g":"m","b":29.0,"s":36.99,"p":6.14,"d":12,"t":40,"w":-3},
-{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":32.0,"s":39.16,"p":5.2,"d":10,"t":45,"w":-12},
-{"i":12017,"n":"Prismatic Band","ic":"inv_jewelry_ring_09","g":"m","b":8.0,"s":15.02,"p":6.27,"d":8,"t":40,"w":-55},
-{"i":10634,"n":"Mindseye Circle","ic":"inv_jewelry_ring_10","g":"m","b":18.0,"s":22.25,"p":3.13,"d":8,"t":50,"w":-13}
+{"i":273946,"n":"Shoulders of Glory","ic":"inv_shoulder_plate_raidwarriorhyjalc60_d_01","g":"s","b":335.0,"s":401.74,"p":46.66,"d":17,"t":40,"w":-18},
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":175.0,"s":214.79,"p":29.05,"d":23,"t":62,"w":-28},
+{"i":13493,"n":"Recipe: Greater Arcane Elixir","ic":"inv_scroll_06","g":"s","b":175.0,"s":206.37,"p":21.05,"d":24,"t":47,"w":-16},
+{"i":274030,"n":"Malleable Essence of Nature","ic":"ability_druid_cyclone","g":"s","b":65.0,"s":74.66,"p":5.93,"d":642,"t":63,"w":-11},
+{"i":252892,"n":"Pattern: Dawn Armor","ic":"inv_scroll_06","g":"s","b":21.0,"s":26.75,"p":4.41,"d":47,"t":49,"w":-13},
+{"i":13520,"n":"Recipe: Flask of Distilled Wisdom","ic":"inv_scroll_06","g":"s","b":61.0,"s":68.19,"p":3.78,"d":53,"t":55,"w":-29},
+{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":7.0,"s":12.3,"p":4.69,"d":40,"t":47,"w":0},
+{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":15.2,"s":21.04,"p":4.79,"d":33,"t":51,"w":-33},
+{"i":16222,"n":"Formula: Enchant Shield - Superior Spirit","ic":"inv_misc_note_01","g":"m","b":29.0,"s":36.99,"p":6.14,"d":12,"t":41,"w":-3},
+{"i":13018,"n":"Executioner's Cleaver","ic":"inv_axe_24","g":"m","b":14.5,"s":18.08,"p":2.68,"d":26,"t":50,"w":-23},
+{"i":15758,"n":"Pattern: Devilsaur Gauntlets","ic":"inv_scroll_03","g":"m","b":33.0,"s":39.61,"p":4.63,"d":15,"t":42,"w":-31},
+{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":32.0,"s":38.99,"p":5.04,"d":10,"t":45,"w":-12}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
