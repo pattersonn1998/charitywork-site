@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="28 Dec 2026, 2:03 AM ET";
-var N_SCANNED=1410,N_HOURLY=53;
-var HR=[995, 986, 982, 980, 981, 978, 979, 984, 996, 996, 984, 983, 998, 989, 990, 994, 990, 999, 1003, 1020, 1031, 1029, 1022, 1006].map(function(v){return v/1000});
+var SNAP="28 Dec 2026, 5:54 AM ET";
+var N_SCANNED=1421,N_HOURLY=53;
+var HR=[999, 989, 985, 983, 988, 985, 985, 988, 1001, 998, 984, 981, 995, 986, 991, 992, 991, 999, 999, 1016, 1021, 1023, 1018, 1009].map(function(v){return v/1000});
 var D=[
-{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":175.0,"s":215.03,"p":29.28,"d":22,"t":61,"w":-27},
-{"i":18401,"n":"Nostro's Compendium of Dragon Slaying","ic":"inv_misc_book_11","g":"s","b":299.0,"s":336.35,"p":20.53,"d":26,"t":63,"w":-14},
-{"i":279273,"n":"Hyper Deluxe Sniper Rifle Mk XVII","ic":"inv_weapon_rifle_05","g":"s","b":475.01,"s":544.23,"p":42.01,"d":5,"t":50,"w":-26},
-{"i":273087,"n":"Blueprint: Journeyman Campfire","ic":"inv_garrison_blueprints3","g":"s","b":10.0,"s":13.77,"p":3.08,"d":39,"t":49,"w":-16},
-{"i":944,"n":"Elemental Mage Staff","ic":"inv_staff_07","g":"s","b":300.58,"s":321.54,"p":4.88,"d":21,"t":58,"w":-3},
-{"i":287020,"n":"Defias Enforcer's Chest","ic":"inv_chest_leather_08","g":"s","b":38.0,"s":44.25,"p":4.04,"d":22,"t":54,"w":-29},
-{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":5.0,"s":12.48,"p":6.85,"d":36,"t":46,"w":4},
-{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":15.25,"s":21.05,"p":4.75,"d":31,"t":51,"w":-33},
-{"i":13522,"n":"Recipe: Flask of Chromatic Resistance","ic":"inv_scroll_06","g":"m","b":6.0,"s":10.3,"p":3.79,"d":24,"t":45,"w":-17},
-{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":32.0,"s":40.02,"p":6.01,"d":9,"t":47,"w":-9},
-{"i":18656,"n":"Schematic: Powerful Seaforium Charge","ic":"inv_scroll_03","g":"m","b":10.0,"s":14.4,"p":3.68,"d":13,"t":41,"w":-44},
-{"i":11980,"n":"Opal Ring","ic":"inv_jewelry_ring_05","g":"m","b":5.0,"s":7.91,"p":2.52,"d":11,"t":52,"w":-44}
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":177.78,"s":214.71,"p":26.2,"d":22,"t":62,"w":-27},
+{"i":279273,"n":"Hyper Deluxe Sniper Rifle Mk XVII","ic":"inv_weapon_rifle_05","g":"s","b":449.01,"s":537.25,"p":61.38,"d":6,"t":48,"w":-25},
+{"i":279261,"n":"Greenhammer","ic":"inv_mace_1h_raidhyjalc60_d_01","g":"s","b":249.99,"s":277.45,"p":13.59,"d":24,"t":51,"w":-9},
+{"i":18405,"n":"Belt of the Archmage","ic":"inv_belt_31","g":"s","b":403.51,"s":430.8,"p":5.76,"d":53,"t":44,"w":-17},
+{"i":14552,"n":"Stockade Pauldrons","ic":"inv_shoulder_20","g":"s","b":125.0,"s":136.49,"p":4.67,"d":25,"t":53,"w":-8},
+{"i":11302,"n":"Uther's Strength","ic":"inv_jewelry_talisman_06","g":"s","b":79.79,"s":88.54,"p":4.32,"d":26,"t":57,"w":-7},
+{"i":279269,"n":"Fel Cape","ic":"inv_misc_cape_01","g":"m","b":125.0,"s":165.4,"p":32.13,"d":31,"t":40,"w":-23},
+{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":7.0,"s":12.39,"p":4.76,"d":38,"t":47,"w":0},
+{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":15.2,"s":21.04,"p":4.79,"d":32,"t":51,"w":-33},
+{"i":273106,"n":"Blueprint: Greenhouse","ic":"inv_garrison_blueprints3","g":"m","b":14.0,"s":17.68,"p":2.8,"d":27,"t":54,"w":-9},
+{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":32.0,"s":39.44,"p":5.47,"d":9,"t":46,"w":-12},
+{"i":273120,"n":"Blueprint: Seed Hybridizer","ic":"inv_garrison_blueprints3","g":"m","b":13.0,"s":16.86,"p":3.02,"d":14,"t":48,"w":-5}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
