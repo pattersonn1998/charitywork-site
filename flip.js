@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="27 Dec 2026, 5:56 PM ET";
-var N_SCANNED=1432,N_HOURLY=55;
-var HR=[998, 991, 981, 979, 982, 981, 982, 988, 996, 997, 995, 986, 987, 986, 991, 994, 996, 1001, 1000, 1021, 1025, 1033, 1022, 1011].map(function(v){return v/1000});
+var SNAP="27 Dec 2026, 9:56 PM ET";
+var N_SCANNED=1438,N_HOURLY=53;
+var HR=[999, 988, 981, 981, 989, 984, 984, 987, 994, 991, 989, 982, 989, 986, 988, 993, 990, 996, 996, 1014, 1022, 1027, 1021, 1012].map(function(v){return v/1000});
 var D=[
-{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":184.0,"s":229.55,"p":34.08,"d":26,"t":66,"w":-21},
-{"i":23199,"n":"Totem of the Storm","ic":"inv_relics_totemofrage","g":"s","b":100.0,"s":124.47,"p":18.25,"d":31,"t":55,"w":1},
-{"i":14553,"n":"Sash of Mercy","ic":"inv_belt_09","g":"s","b":218.0,"s":253.33,"p":22.66,"d":21,"t":52,"w":-6},
-{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"s","b":319.89,"s":366.74,"p":28.51,"d":15,"t":50,"w":-17},
-{"i":273947,"n":"Greaves of Glory","ic":"inv_boot_plate_raidwarriorhyjalc60_d_01","g":"s","b":420.0,"s":453.91,"p":11.22,"d":15,"t":42,"w":-28},
-{"i":14139,"n":"Mooncloth Shoulders","ic":"inv_shoulder_02","g":"s","b":210.01,"s":234.59,"p":12.85,"d":6,"t":46,"w":-23},
-{"i":278991,"n":"Ancient Verdict","ic":"inv_hammer_10","g":"m","b":118.0,"s":152.04,"p":26.43,"d":38,"t":42,"w":-28},
-{"i":9484,"n":"Spellshock Leggings","ic":"inv_pants_08","g":"m","b":120.0,"s":193.57,"p":63.89,"d":8,"t":49,"w":-48},
-{"i":273907,"n":"Manaflare Boots","ic":"inv_boot_cloth_raidmagehyjalc60_d_01","g":"m","b":400.0,"s":503.51,"p":78.33,"d":6,"t":41,"w":-36},
-{"i":252892,"n":"Pattern: Dawn Armor","ic":"inv_scroll_06","g":"m","b":20.0,"s":28.44,"p":7.02,"d":50,"t":51,"w":-44},
-{"i":273117,"n":"Blueprint: Anarchist's Workbench","ic":"inv_garrison_blueprints3","g":"m","b":17.0,"s":26.45,"p":8.13,"d":20,"t":40,"w":-35},
-{"i":14505,"n":"Pattern: Wizardweave Turban","ic":"inv_scroll_06","g":"m","b":45.0,"s":55.47,"p":7.7,"d":21,"t":50,"w":38}
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":180.0,"s":216.05,"p":25.25,"d":22,"t":62,"w":-26},
+{"i":279273,"n":"Hyper Deluxe Sniper Rifle Mk XVII","ic":"inv_weapon_rifle_05","g":"s","b":450.23,"s":555.66,"p":77.64,"d":5,"t":50,"w":-23},
+{"i":273115,"n":"Blueprint: Iron Oven","ic":"inv_garrison_blueprints3","g":"s","b":35.56,"s":43.57,"p":5.84,"d":45,"t":55,"w":-10},
+{"i":273903,"n":"Wildstalker's Greaves","ic":"inv_boot_mail_raidhunterhyjalc60_d_01","g":"s","b":338.49,"s":371.33,"p":14.28,"d":11,"t":40,"w":-29},
+{"i":2244,"n":"Krol Blade","ic":"inv_sword_18","g":"s","b":90.0,"s":98.57,"p":3.64,"d":32,"t":56,"w":-5},
+{"i":287020,"n":"Defias Enforcer's Chest","ic":"inv_chest_leather_08","g":"s","b":38.0,"s":44.25,"p":4.04,"d":21,"t":52,"w":-29},
+{"i":273907,"n":"Manaflare Boots","ic":"inv_boot_cloth_raidmagehyjalc60_d_01","g":"m","b":390.0,"s":470.03,"p":56.53,"d":6,"t":42,"w":-38},
+{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":15.25,"s":21.06,"p":4.75,"d":31,"t":51,"w":-33},
+{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":7.98,"s":12.56,"p":3.95,"d":34,"t":47,"w":14},
+{"i":13522,"n":"Recipe: Flask of Chromatic Resistance","ic":"inv_scroll_06","g":"m","b":7.0,"s":10.32,"p":2.8,"d":22,"t":44,"w":-13},
+{"i":1447,"n":"Ring of Saviors","ic":"inv_belt_27","g":"m","b":13.19,"s":16.46,"p":2.44,"d":22,"t":49,"w":-9},
+{"i":10384,"n":"Hyperion Armor","ic":"inv_chest_plate16","g":"m","b":3.9,"s":6.5,"p":2.27,"d":15,"t":64,"w":-23}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
