@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="29 Dec 2026, 9:55 AM ET";
-var N_SCANNED=1448,N_HOURLY=54;
-var HR=[989, 981, 983, 982, 984, 981, 982, 990, 1006, 1005, 991, 992, 1006, 996, 1004, 1001, 999, 997, 992, 1012, 1013, 1012, 1010, 1001].map(function(v){return v/1000});
+var SNAP="29 Dec 2026, 1:57 PM ET";
+var N_SCANNED=1450,N_HOURLY=53;
+var HR=[997, 989, 987, 986, 987, 984, 984, 991, 1004, 1000, 984, 984, 1002, 991, 999, 998, 994, 995, 990, 1014, 1016, 1017, 1013, 1005].map(function(v){return v/1000});
 var D=[
-{"i":273924,"n":"Leggings of Conviction","ic":"inv_pant_cloth_raidpriesthyjalc60_d_01","g":"s","b":485.0,"s":600.1,"p":85.1,"d":11,"t":48,"w":-16},
-{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":170.0,"s":201.9,"p":21.81,"d":22,"t":57,"w":-24},
-{"i":279253,"n":"Outlaw's Collar","ic":"inv_misc_bandana_03","g":"s","b":260.0,"s":298.34,"p":23.42,"d":20,"t":43,"w":-25},
+{"i":279253,"n":"Outlaw's Collar","ic":"inv_misc_bandana_03","g":"s","b":255.0,"s":297.92,"p":28.03,"d":20,"t":44,"w":-26},
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":168.0,"s":201.7,"p":23.62,"d":22,"t":57,"w":-24},
+{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"s","b":345.0,"s":387.35,"p":22.98,"d":13,"t":45,"w":-20},
 {"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"s","b":230.0,"s":290.03,"p":45.53,"d":6,"t":41,"w":-4},
-{"i":273944,"n":"Legplates of Glory","ic":"inv_pant_plate_raidwarriorhyjalc60_d_01","g":"s","b":500.0,"s":556.7,"p":28.86,"d":6,"t":48,"w":-26},
-{"i":274030,"n":"Malleable Essence of Nature","ic":"ability_druid_cyclone","g":"s","b":68.0,"s":73.58,"p":1.9,"d":633,"t":62,"w":-17},
-{"i":18414,"n":"Pattern: Belt of the Archmage","ic":"inv_scroll_04","g":"m","b":320.0,"s":386.98,"p":47.63,"d":12,"t":53,"w":-27},
-{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":6.5,"s":10.6,"p":3.57,"d":40,"t":46,"w":-51},
-{"i":14549,"n":"Boots of Avoidance","ic":"inv_boots_plate_05","g":"m","b":15.0,"s":20.93,"p":4.88,"d":19,"t":42,"w":-31},
-{"i":18745,"n":"Sacred Cloth Leggings","ic":"inv_pants_01","g":"m","b":18.0,"s":22.17,"p":3.06,"d":22,"t":46,"w":6},
-{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":30.0,"s":36.09,"p":4.28,"d":10,"t":43,"w":-5},
-{"i":12017,"n":"Prismatic Band","ic":"inv_jewelry_ring_09","g":"m","b":8.71,"s":13.63,"p":4.24,"d":8,"t":41,"w":-5}
+{"i":18745,"n":"Sacred Cloth Leggings","ic":"inv_pants_01","g":"s","b":15.46,"s":21.72,"p":5.18,"d":22,"t":45,"w":-6},
+{"i":273119,"n":"Blueprint: Fishing Hut","ic":"inv_garrison_blueprints3","g":"s","b":40.99,"s":48.93,"p":5.49,"d":13,"t":43,"w":-23},
+{"i":18414,"n":"Pattern: Belt of the Archmage","ic":"inv_scroll_04","g":"m","b":320.0,"s":386.98,"p":47.63,"d":12,"t":53,"w":-26},
+{"i":287040,"n":"Dinosaur Hide Belt","ic":"inv_belt_09","g":"m","b":125.0,"s":165.58,"p":32.3,"d":8,"t":40,"w":34},
+{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":6.5,"s":10.6,"p":3.57,"d":41,"t":46,"w":-51},
+{"i":268503,"n":"Tiny Azure Whelpling","ic":"inv_misc_head_dragon_blue","g":"m","b":6.66,"s":9.95,"p":2.79,"d":39,"t":43,"w":-45},
+{"i":250368,"n":"Recipe: Cleric's Elixir","ic":"inv_scroll_03","g":"m","b":15.7,"s":20.81,"p":4.07,"d":13,"t":44,"w":-2},
+{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":30.0,"s":36.11,"p":4.3,"d":10,"t":43,"w":-5}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
