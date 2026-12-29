@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="28 Dec 2026, 9:55 PM ET";
-var N_SCANNED=1396,N_HOURLY=52;
-var HR=[993, 985, 989, 983, 986, 985, 982, 991, 1007, 1008, 993, 991, 1003, 994, 998, 996, 991, 990, 993, 1013, 1013, 1015, 1011, 1000].map(function(v){return v/1000});
+var SNAP="29 Dec 2026, 1:54 AM ET";
+var N_SCANNED=1385,N_HOURLY=53;
+var HR=[991, 984, 987, 983, 984, 982, 982, 990, 1005, 1003, 988, 989, 1004, 994, 999, 995, 996, 995, 994, 1018, 1019, 1019, 1015, 1003].map(function(v){return v/1000});
 var D=[
-{"i":273924,"n":"Leggings of Conviction","ic":"inv_pant_cloth_raidpriesthyjalc60_d_01","g":"s","b":488.0,"s":599.44,"p":81.47,"d":11,"t":49,"w":-24},
-{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":172.0,"s":202.59,"p":20.46,"d":21,"t":59,"w":-22},
-{"i":273947,"n":"Greaves of Glory","ic":"inv_boot_plate_raidwarriorhyjalc60_d_01","g":"s","b":375.0,"s":419.03,"p":23.08,"d":16,"t":46,"w":-23},
-{"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"s","b":240.0,"s":290.03,"p":35.53,"d":5,"t":41,"w":1},
-{"i":252892,"n":"Pattern: Dawn Armor","ic":"inv_scroll_06","g":"s","b":20.5,"s":24.86,"p":3.12,"d":42,"t":46,"w":-28},
-{"i":13070,"n":"Sapphiron's Scale Boots","ic":"inv_boots_plate_05","g":"s","b":9.0,"s":12.31,"p":2.7,"d":36,"t":49,"w":-15},
-{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":19.98,"s":26.93,"p":5.61,"d":35,"t":44,"w":-30},
-{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":5.55,"s":10.55,"p":4.48,"d":36,"t":45,"w":-55},
-{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":15.11,"s":19.28,"p":3.2,"d":30,"t":52,"w":-26},
-{"i":14549,"n":"Boots of Avoidance","ic":"inv_boots_plate_05","g":"m","b":16.9,"s":21.21,"p":3.25,"d":18,"t":43,"w":-22},
-{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":30.01,"s":36.4,"p":4.57,"d":8,"t":43,"w":-4},
-{"i":10384,"n":"Hyperion Armor","ic":"inv_chest_plate16","g":"m","b":4.0,"s":6.11,"p":1.8,"d":16,"t":63,"w":-37}
+{"i":273924,"n":"Leggings of Conviction","ic":"inv_pant_cloth_raidpriesthyjalc60_d_01","g":"s","b":486.0,"s":599.23,"p":83.26,"d":11,"t":49,"w":-25},
+{"i":279253,"n":"Outlaw's Collar","ic":"inv_misc_bandana_03","g":"s","b":260.0,"s":300.39,"p":25.37,"d":19,"t":43,"w":-25},
+{"i":273946,"n":"Shoulders of Glory","ic":"inv_shoulder_plate_raidwarriorhyjalc60_d_01","g":"s","b":335.0,"s":379.28,"p":25.32,"d":18,"t":40,"w":-28},
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":172.0,"s":202.24,"p":20.13,"d":21,"t":58,"w":-23},
+{"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"s","b":230.0,"s":290.03,"p":45.53,"d":6,"t":43,"w":-4},
+{"i":14549,"n":"Boots of Avoidance","ic":"inv_boots_plate_05","g":"s","b":15.5,"s":21.06,"p":4.5,"d":18,"t":43,"w":-29},
+{"i":273929,"n":"Grimstitch Gloves","ic":"inv_glove_leather_raidroguehyjalc60_d_01","g":"m","b":289.0,"s":350.48,"p":43.95,"d":7,"t":67,"w":-35},
+{"i":250177,"n":"Recipe: Flank au Poivre","ic":"inv_scroll_03","g":"m","b":18.98,"s":26.87,"p":6.55,"d":36,"t":44,"w":-32},
+{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":6.99,"s":10.61,"p":3.1,"d":38,"t":46,"w":-47},
+{"i":16222,"n":"Formula: Enchant Shield - Superior Spirit","ic":"inv_misc_note_01","g":"m","b":25.99,"s":33.96,"p":6.27,"d":12,"t":40,"w":-8},
+{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":28.01,"s":36.08,"p":6.27,"d":8,"t":42,"w":-10},
+{"i":12017,"n":"Prismatic Band","ic":"inv_jewelry_ring_09","g":"m","b":8.71,"s":13.74,"p":4.34,"d":8,"t":40,"w":-33}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
