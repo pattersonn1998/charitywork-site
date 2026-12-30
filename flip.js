@@ -4,22 +4,21 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="29 Dec 2026, 5:55 PM ET";
-var N_SCANNED=1438,N_HOURLY=53;
-var HR=[995, 987, 986, 985, 987, 984, 984, 991, 1004, 1004, 990, 989, 1005, 994, 1000, 998, 993, 994, 989, 1014, 1013, 1014, 1011, 1000].map(function(v){return v/1000});
+var SNAP="29 Dec 2026, 9:56 PM ET";
+var N_SCANNED=1417,N_HOURLY=52;
+var HR=[999, 984, 990, 976, 982, 978, 979, 991, 999, 999, 991, 994, 1012, 1017, 1006, 999, 996, 994, 994, 1014, 1017, 1016, 1014, 1004].map(function(v){return v/1000});
 var D=[
-{"i":279253,"n":"Outlaw's Collar","ic":"inv_misc_bandana_03","g":"s","b":255.0,"s":297.45,"p":27.58,"d":21,"t":44,"w":-26},
-{"i":273947,"n":"Greaves of Glory","ic":"inv_boot_plate_raidwarriorhyjalc60_d_01","g":"s","b":380.0,"s":422.01,"p":20.91,"d":17,"t":45,"w":-21},
-{"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"s","b":220.0,"s":290.03,"p":55.53,"d":6,"t":43,"w":-8},
-{"i":287040,"n":"Dinosaur Hide Belt","ic":"inv_belt_09","g":"s","b":116.33,"s":161.18,"p":36.8,"d":8,"t":41,"w":30},
-{"i":18742,"n":"Stratholme Militia Shoulderguard","ic":"inv_shoulder_14","g":"s","b":56.5,"s":66.15,"p":6.34,"d":19,"t":48,"w":-29},
-{"i":18745,"n":"Sacred Cloth Leggings","ic":"inv_pants_01","g":"s","b":15.46,"s":21.31,"p":4.79,"d":22,"t":45,"w":-9},
-{"i":18414,"n":"Pattern: Belt of the Archmage","ic":"inv_scroll_04","g":"m","b":320.0,"s":386.98,"p":47.63,"d":12,"t":53,"w":-27},
-{"i":268503,"n":"Tiny Azure Whelpling","ic":"inv_misc_head_dragon_blue","g":"m","b":6.01,"s":9.89,"p":3.39,"d":40,"t":42,"w":-48},
-{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":7.0,"s":10.57,"p":3.04,"d":43,"t":47,"w":-47},
-{"i":250368,"n":"Recipe: Cleric's Elixir","ic":"inv_scroll_03","g":"m","b":15.69,"s":20.81,"p":4.08,"d":13,"t":42,"w":-2},
-{"i":287022,"n":"Spaulders of Containment","ic":"inv_shoulder_22","g":"m","b":30.0,"s":36.12,"p":4.31,"d":10,"t":43,"w":-5},
-{"i":9485,"n":"Vibroblade","ic":"inv_axe_14","g":"m","b":9.01,"s":11.83,"p":2.23,"d":5,"t":43,"w":-18}
+{"i":273115,"n":"Blueprint: Iron Oven","ic":"inv_garrison_blueprints3","g":"s","b":32.0,"s":42.39,"p":8.27,"d":48,"t":53,"w":-29},
+{"i":279273,"n":"Hyper Deluxe Sniper Rifle Mk XVII","ic":"inv_weapon_rifle_05","g":"s","b":435.43,"s":486.47,"p":26.71,"d":6,"t":48,"w":-13},
+{"i":287040,"n":"Dinosaur Hide Belt","ic":"inv_belt_09","g":"s","b":124.99,"s":149.58,"p":17.11,"d":8,"t":42,"w":6},
+{"i":14549,"n":"Boots of Avoidance","ic":"inv_boots_plate_05","g":"s","b":15.0,"s":20.03,"p":4.03,"d":18,"t":42,"w":-11},
+{"i":13036,"n":"Assassination Blade","ic":"inv_sword_42","g":"s","b":6.7,"s":9.12,"p":1.96,"d":28,"t":41,"w":-4},
+{"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"m","b":204.0,"s":270.6,"p":53.07,"d":6,"t":44,"w":-44},
+{"i":1447,"n":"Ring of Saviors","ic":"inv_belt_27","g":"m","b":12.87,"s":17.39,"p":3.65,"d":22,"t":48,"w":-17},
+{"i":268503,"n":"Tiny Azure Whelpling","ic":"inv_misc_head_dragon_blue","g":"m","b":6.01,"s":8.73,"p":2.29,"d":35,"t":42,"w":-39},
+{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":7.0,"s":9.36,"p":1.89,"d":38,"t":46,"w":-44},
+{"i":13522,"n":"Recipe: Flask of Chromatic Resistance","ic":"inv_scroll_06","g":"m","b":9.01,"s":11.23,"p":1.66,"d":24,"t":46,"w":-19},
+{"i":13071,"n":"Plated Fist of Hakoo","ic":"inv_gauntlets_10","g":"m","b":4.85,"s":6.43,"p":1.26,"d":22,"t":46,"w":-24}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
