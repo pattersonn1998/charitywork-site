@@ -4,20 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="30 Dec 2026, 1:54 AM ET";
-var N_SCANNED=1388,N_HOURLY=52;
-var HR=[996, 991, 988, 979, 979, 977, 982, 992, 997, 1005, 988, 1000, 1010, 1012, 1003, 1002, 1001, 995, 991, 1014, 1017, 1013, 1011, 1001].map(function(v){return v/1000});
+var SNAP="30 Dec 2026, 5:54 AM ET";
+var N_SCANNED=1394,N_HOURLY=53;
+var HR=[1003, 994, 994, 984, 986, 984, 987, 996, 1001, 1009, 991, 995, 999, 991, 1013, 992, 993, 992, 990, 1015, 1017, 1017, 1013, 1008].map(function(v){return v/1000});
 var D=[
-{"i":279253,"n":"Outlaw's Collar","ic":"inv_misc_bandana_03","g":"s","b":255.0,"s":285.26,"p":15.99,"d":20,"t":49,"w":-20},
-{"i":14549,"n":"Boots of Avoidance","ic":"inv_boots_plate_05","g":"s","b":14.99,"s":19.68,"p":3.71,"d":18,"t":42,"w":-22},
-{"i":273119,"n":"Blueprint: Fishing Hut","ic":"inv_garrison_blueprints3","g":"s","b":40.0,"s":46.71,"p":4.38,"d":13,"t":47,"w":-12},
-{"i":13003,"n":"Lord Alexander's Battle Axe","ic":"inv_weapon_halberd_02","g":"s","b":6.3,"s":8.47,"p":1.74,"d":27,"t":40,"w":-22},
-{"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"m","b":195.0,"s":268.8,"p":60.36,"d":7,"t":47,"w":-48},
-{"i":252939,"n":"Pattern: Black Dragonscale Helm","ic":"inv_scroll_06","g":"m","b":7.0,"s":9.47,"p":2.0,"d":40,"t":47,"w":-44},
-{"i":13067,"n":"Hydralick Armor","ic":"inv_chest_plate06","g":"m","b":8.0,"s":10.59,"p":2.06,"d":32,"t":49,"w":-23},
-{"i":13036,"n":"Assassination Blade","ic":"inv_sword_42","g":"m","b":6.68,"s":9.07,"p":1.94,"d":30,"t":42,"w":-5},
-{"i":10626,"n":"Ragehammer","ic":"inv_hammer_06","g":"m","b":20.2,"s":25.07,"p":3.61,"d":8,"t":44,"w":-22},
-{"i":13039,"n":"Skull Splitting Crossbow","ic":"inv_weapon_crossbow_04","g":"m","b":3.5,"s":5.22,"p":1.46,"d":18,"t":42,"w":-23}
+{"i":279261,"n":"Greenhammer","ic":"inv_mace_1h_raidhyjalc60_d_01","g":"s","b":239.99,"s":263.07,"p":9.92,"d":22,"t":45,"w":-11},
+{"i":22248,"n":"Enchanted Runecloth Bag","ic":"inv_misc_bag_enchantedrunecloth","g":"s","b":4.01,"s":6.75,"p":2.4,"d":50,"t":50,"w":-13},
+{"i":1973,"n":"Orb of Deception","ic":"inv_misc_orb_02","g":"s","b":18.51,"s":23.32,"p":3.65,"d":32,"t":43,"w":-30},
+{"i":287040,"n":"Dinosaur Hide Belt","ic":"inv_belt_09","g":"s","b":130.33,"s":150.4,"p":12.55,"d":8,"t":43,"w":11},
+{"i":273117,"n":"Blueprint: Anarchist's Workbench","ic":"inv_garrison_blueprints3","g":"s","b":22.22,"s":27.35,"p":3.76,"d":18,"t":43,"w":11},
+{"i":273119,"n":"Blueprint: Fishing Hut","ic":"inv_garrison_blueprints3","g":"s","b":39.0,"s":46.52,"p":5.19,"d":13,"t":46,"w":-15},
+{"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"m","b":195.0,"s":267.99,"p":59.59,"d":7,"t":47,"w":-48},
+{"i":14549,"n":"Boots of Avoidance","ic":"inv_boots_plate_05","g":"m","b":14.89,"s":19.56,"p":3.69,"d":20,"t":43,"w":-22},
+{"i":264225,"n":"Schematic: EZ-Thro Shell","ic":"inv_scroll_03","g":"m","b":3.5,"s":6.38,"p":2.56,"d":25,"t":49,"w":-48},
+{"i":1447,"n":"Ring of Saviors","ic":"inv_belt_27","g":"m","b":14.0,"s":17.4,"p":2.53,"d":24,"t":48,"w":-15},
+{"i":14500,"n":"Pattern: Wizardweave Robe","ic":"inv_scroll_06","g":"m","b":18.0,"s":21.67,"p":2.58,"d":14,"t":45,"w":25},
+{"i":10626,"n":"Ragehammer","ic":"inv_hammer_06","g":"m","b":20.2,"s":25.07,"p":3.61,"d":9,"t":43,"w":-22}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
