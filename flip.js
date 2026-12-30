@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="30 Dec 2026, 9:55 AM ET";
-var N_SCANNED=1415,N_HOURLY=53;
-var HR=[1003, 994, 988, 982, 987, 984, 984, 991, 1002, 1009, 991, 993, 1000, 990, 995, 997, 998, 994, 999, 1015, 1017, 1017, 1018, 1009].map(function(v){return v/1000});
+var SNAP="30 Dec 2026, 1:55 PM ET";
+var N_SCANNED=1423,N_HOURLY=51;
+var HR=[1006, 993, 983, 978, 978, 975, 980, 990, 997, 992, 979, 995, 1010, 1004, 1001, 1000, 996, 993, 1010, 1021, 1022, 1021, 1022, 1009].map(function(v){return v/1000});
 var D=[
-{"i":13519,"n":"Recipe: Flask of the Titans","ic":"inv_scroll_06","g":"s","b":70.76,"s":87.08,"p":11.97,"d":34,"t":53,"w":-17},
-{"i":287033,"n":"Furbolg Berserker's Boots","ic":"inv_boots_chain_08","g":"s","b":182.99,"s":211.74,"p":18.17,"d":13,"t":48,"w":-28},
-{"i":274030,"n":"Malleable Essence of Nature","ic":"ability_druid_cyclone","g":"s","b":62.0,"s":70.0,"p":4.5,"d":673,"t":64,"w":-7},
-{"i":2164,"n":"Gut Ripper","ic":"inv_sword_13","g":"s","b":45.0,"s":53.95,"p":6.26,"d":24,"t":46,"w":-25},
-{"i":273119,"n":"Blueprint: Fishing Hut","ic":"inv_garrison_blueprints3","g":"s","b":38.0,"s":46.43,"p":6.11,"d":13,"t":45,"w":-15},
-{"i":22248,"n":"Enchanted Runecloth Bag","ic":"inv_misc_bag_enchantedrunecloth","g":"s","b":5.0,"s":6.73,"p":1.39,"d":52,"t":50,"w":-13},
-{"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"m","b":194.03,"s":267.57,"p":60.17,"d":7,"t":46,"w":-48},
-{"i":13486,"n":"Recipe: Transmute Undeath to Water","ic":"inv_scroll_06","g":"m","b":40.0,"s":59.31,"p":16.35,"d":18,"t":42,"w":-30},
-{"i":1973,"n":"Orb of Deception","ic":"inv_misc_orb_02","g":"m","b":18.5,"s":23.27,"p":3.61,"d":32,"t":42,"w":-31},
-{"i":1447,"n":"Ring of Saviors","ic":"inv_belt_27","g":"m","b":13.0,"s":17.4,"p":3.53,"d":24,"t":48,"w":-25},
-{"i":273117,"n":"Blueprint: Anarchist's Workbench","ic":"inv_garrison_blueprints3","g":"m","b":22.22,"s":27.25,"p":3.67,"d":18,"t":42,"w":12},
-{"i":10626,"n":"Ragehammer","ic":"inv_hammer_06","g":"m","b":20.09,"s":25.07,"p":3.72,"d":9,"t":42,"w":-23}
+{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"s","b":285.0,"s":362.21,"p":59.1,"d":13,"t":42,"w":-14},
+{"i":13519,"n":"Recipe: Flask of the Titans","ic":"inv_scroll_06","g":"s","b":70.99,"s":85.88,"p":10.59,"d":34,"t":53,"w":-17},
+{"i":287033,"n":"Furbolg Berserker's Boots","ic":"inv_boots_chain_08","g":"s","b":182.0,"s":211.55,"p":18.97,"d":14,"t":48,"w":-28},
+{"i":273112,"n":"Blueprint: Alchemy Laboratory","ic":"inv_garrison_blueprints3","g":"s","b":40.0,"s":46.93,"p":4.58,"d":46,"t":54,"w":6},
+{"i":2824,"n":"Hurricane","ic":"inv_weapon_bow_12","g":"s","b":42.0,"s":49.37,"p":4.9,"d":19,"t":40,"w":-14},
+{"i":20725,"n":"Nexus Crystal","ic":"inv_enchant_shardnexuslarge","g":"s","b":42.55,"s":46.4,"p":1.53,"d":606,"t":59,"w":-4},
+{"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"m","b":195.0,"s":267.36,"p":58.99,"d":7,"t":46,"w":-48},
+{"i":13486,"n":"Recipe: Transmute Undeath to Water","ic":"inv_scroll_06","g":"m","b":40.0,"s":59.07,"p":16.12,"d":19,"t":42,"w":-30},
+{"i":279271,"n":"Felblood Soul Bag","ic":"inv_misc_bag_corefelclothbag","g":"m","b":10.99,"s":16.33,"p":4.52,"d":185,"t":46,"w":-39},
+{"i":287034,"n":"Grove Subjugator's Blade","ic":"inv_weapon_shortblade_25","g":"m","b":9.0,"s":14.11,"p":4.4,"d":29,"t":41,"w":-19},
+{"i":249488,"n":"Formula: Enchant Bracer - Agility","ic":"inv_misc_note_01","g":"m","b":40.96,"s":50.96,"p":7.46,"d":12,"t":48,"w":17},
+{"i":14500,"n":"Pattern: Wizardweave Robe","ic":"inv_scroll_06","g":"m","b":16.7,"s":21.67,"p":3.89,"d":14,"t":46,"w":21}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
