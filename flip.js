@@ -4,21 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="31 Dec 2026, 1:54 AM ET";
-var N_SCANNED=1394,N_HOURLY=50;
-var HR=[1001, 992, 984, 980, 984, 981, 982, 992, 994, 991, 988, 995, 1008, 999, 1006, 1003, 998, 994, 996, 1017, 1021, 1017, 1017, 1008].map(function(v){return v/1000});
+var SNAP="31 Dec 2026, 5:54 AM ET";
+var N_SCANNED=1407,N_HOURLY=53;
+var HR=[999, 991, 982, 984, 983, 980, 981, 990, 992, 989, 985, 991, 1003, 995, 1005, 1001, 994, 991, 992, 1028, 1017, 1043, 1021, 1006].map(function(v){return v/1000});
 var D=[
-{"i":279253,"n":"Outlaw's Collar","ic":"inv_misc_bandana_03","g":"s","b":238.0,"s":272.57,"p":20.94,"d":22,"t":53,"w":-17},
-{"i":944,"n":"Elemental Mage Staff","ic":"inv_staff_07","g":"s","b":300.0,"s":332.66,"p":16.02,"d":20,"t":50,"w":-1},
-{"i":273112,"n":"Blueprint: Alchemy Laboratory","ic":"inv_garrison_blueprints3","g":"s","b":37.0,"s":44.24,"p":5.03,"d":41,"t":52,"w":-2},
-{"i":2245,"n":"Helm of Narv","ic":"inv_helmet_05","g":"s","b":40.91,"s":47.9,"p":4.59,"d":31,"t":55,"w":9},
-{"i":273119,"n":"Blueprint: Fishing Hut","ic":"inv_garrison_blueprints3","g":"s","b":36.0,"s":43.23,"p":5.07,"d":13,"t":42,"w":-15},
-{"i":273929,"n":"Grimstitch Gloves","ic":"inv_glove_leather_raidroguehyjalc60_d_01","g":"m","b":253.0,"s":318.01,"p":49.11,"d":11,"t":53,"w":-33},
-{"i":287033,"n":"Furbolg Berserker's Boots","ic":"inv_boots_chain_08","g":"m","b":162.19,"s":198.24,"p":26.14,"d":13,"t":46,"w":-38},
+{"i":279253,"n":"Outlaw's Collar","ic":"inv_misc_bandana_03","g":"s","b":235.0,"s":271.76,"p":23.17,"d":23,"t":52,"w":-18},
+{"i":279261,"n":"Greenhammer","ic":"inv_mace_1h_raidhyjalc60_d_01","g":"s","b":223.98,"s":249.25,"p":12.81,"d":24,"t":45,"w":-18},
+{"i":273943,"n":"Demonheart Boots","ic":"inv_boot_cloth_raidwarlockhyjalc60_d_01","g":"s","b":345.0,"s":402.28,"p":37.16,"d":5,"t":40,"w":-14},
+{"i":2245,"n":"Helm of Narv","ic":"inv_helmet_05","g":"s","b":40.89,"s":47.52,"p":4.25,"d":31,"t":54,"w":3},
+{"i":273119,"n":"Blueprint: Fishing Hut","ic":"inv_garrison_blueprints3","g":"s","b":35.01,"s":43.22,"p":6.05,"d":14,"t":42,"w":-16},
+{"i":16676,"n":"Beaststalker's Gloves","ic":"inv_gauntlets_10","g":"s","b":2.8,"s":4.48,"p":1.46,"d":57,"t":41,"w":-10},
+{"i":273929,"n":"Grimstitch Gloves","ic":"inv_glove_leather_raidroguehyjalc60_d_01","g":"m","b":253.0,"s":314.1,"p":45.4,"d":11,"t":52,"w":-33},
 {"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"m","b":185.0,"s":242.65,"p":45.52,"d":6,"t":46,"w":-31},
-{"i":279271,"n":"Felblood Soul Bag","ic":"inv_misc_bag_corefelclothbag","g":"m","b":9.51,"s":15.04,"p":4.78,"d":182,"t":50,"w":-54},
-{"i":1979,"n":"Wall of the Dead","ic":"inv_shield_02","g":"m","b":37.85,"s":48.07,"p":7.82,"d":17,"t":43,"w":-46},
-{"i":20548,"n":"Pattern: Runed Stygian Belt","ic":"inv_scroll_05","g":"m","b":22.0,"s":30.81,"p":7.27,"d":6,"t":42,"w":-7}
+{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":12.99,"s":20.76,"p":6.73,"d":29,"t":42,"w":-28},
+{"i":1979,"n":"Wall of the Dead","ic":"inv_shield_02","g":"m","b":39.85,"s":48.07,"p":5.82,"d":18,"t":44,"w":-44},
+{"i":14500,"n":"Pattern: Wizardweave Robe","ic":"inv_scroll_06","g":"m","b":16.0,"s":20.24,"p":3.23,"d":14,"t":44,"w":-25},
+{"i":20548,"n":"Pattern: Runed Stygian Belt","ic":"inv_scroll_05","g":"m","b":25.0,"s":30.9,"p":4.35,"d":7,"t":42,"w":6}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
