@@ -4,22 +4,22 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="31 Dec 2026, 1:53 PM ET";
-var N_SCANNED=1423,N_HOURLY=52;
-var HR=[1004, 992, 989, 982, 985, 981, 985, 995, 994, 992, 986, 996, 1008, 1000, 1007, 1005, 1001, 993, 996, 1006, 1016, 1014, 1012, 1008].map(function(v){return v/1000});
+var SNAP="31 Dec 2026, 5:54 PM ET";
+var N_SCANNED=1412,N_HOURLY=53;
+var HR=[998, 990, 983, 981, 981, 978, 981, 993, 995, 993, 992, 995, 1008, 1001, 1008, 1005, 1003, 1000, 1010, 1008, 1015, 1012, 1012, 1006].map(function(v){return v/1000});
 var D=[
-{"i":279262,"n":"Evergreen Shield","ic":"inv_shield_1h_raidhyjalc60_d_01","g":"s","b":207.0,"s":240.05,"p":21.04,"d":27,"t":42,"w":-9},
-{"i":273929,"n":"Grimstitch Gloves","ic":"inv_glove_leather_raidroguehyjalc60_d_01","g":"s","b":250.92,"s":312.86,"p":46.29,"d":11,"t":51,"w":-28},
-{"i":287040,"n":"Dinosaur Hide Belt","ic":"inv_belt_09","g":"s","b":118.81,"s":143.14,"p":17.18,"d":10,"t":43,"w":-23},
-{"i":273943,"n":"Demonheart Boots","ic":"inv_boot_cloth_raidwarlockhyjalc60_d_01","g":"s","b":350.0,"s":402.73,"p":32.59,"d":5,"t":40,"w":-13},
-{"i":2099,"n":"Dwarven Hand Cannon","ic":"inv_weapon_rifle_09","g":"s","b":44.0,"s":51.05,"p":4.5,"d":29,"t":44,"w":10},
-{"i":273119,"n":"Blueprint: Fishing Hut","ic":"inv_garrison_blueprints3","g":"s","b":34.65,"s":43.11,"p":6.3,"d":15,"t":43,"w":-18},
-{"i":279264,"n":"Heavy Thorium Gauntlets","ic":"inv_gauntlets_28","g":"m","b":185.0,"s":242.65,"p":45.52,"d":7,"t":47,"w":-31},
-{"i":287025,"n":"Enchantresses' Spire","ic":"inv_staff_03","g":"m","b":19.0,"s":27.14,"p":6.78,"d":19,"t":47,"w":-36},
-{"i":288206,"n":"Recipe: Draught of Water Walking","ic":"inv_scroll_03","g":"m","b":5.91,"s":8.88,"p":2.53,"d":47,"t":45,"w":-35},
-{"i":13067,"n":"Hydralick Armor","ic":"inv_chest_plate06","g":"m","b":7.51,"s":11.42,"p":3.34,"d":31,"t":45,"w":-17},
-{"i":268503,"n":"Tiny Azure Whelpling","ic":"inv_misc_head_dragon_blue","g":"m","b":6.51,"s":9.29,"p":2.31,"d":38,"t":40,"w":-55},
-{"i":14500,"n":"Pattern: Wizardweave Robe","ic":"inv_scroll_06","g":"m","b":16.0,"s":20.25,"p":3.23,"d":14,"t":44,"w":-25}
+{"i":279262,"n":"Evergreen Shield","ic":"inv_shield_1h_raidhyjalc60_d_01","g":"s","b":201.0,"s":239.41,"p":26.44,"d":27,"t":40,"w":-10},
+{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"s","b":271.0,"s":326.44,"p":39.12,"d":16,"t":40,"w":-13},
+{"i":273947,"n":"Greaves of Glory","ic":"inv_boot_plate_raidwarriorhyjalc60_d_01","g":"s","b":350.0,"s":383.8,"p":14.61,"d":18,"t":42,"w":-7},
+{"i":287040,"n":"Dinosaur Hide Belt","ic":"inv_belt_09","g":"s","b":118.81,"s":142.83,"p":16.89,"d":10,"t":43,"w":-23},
+{"i":273929,"n":"Grimstitch Gloves","ic":"inv_glove_leather_raidroguehyjalc60_d_01","g":"s","b":287.25,"s":314.26,"p":11.3,"d":12,"t":50,"w":-24},
+{"i":13070,"n":"Sapphiron's Scale Boots","ic":"inv_boots_plate_05","g":"s","b":10.0,"s":14.5,"p":3.77,"d":34,"t":43,"w":2},
+{"i":287025,"n":"Enchantresses' Spire","ic":"inv_staff_03","g":"m","b":19.5,"s":27.14,"p":6.28,"d":20,"t":47,"w":-35},
+{"i":273119,"n":"Blueprint: Fishing Hut","ic":"inv_garrison_blueprints3","g":"m","b":34.51,"s":43.08,"p":6.41,"d":15,"t":44,"w":-18},
+{"i":249488,"n":"Formula: Enchant Bracer - Agility","ic":"inv_misc_note_01","g":"m","b":40.01,"s":48.31,"p":5.89,"d":11,"t":50,"w":-2},
+{"i":10822,"n":"Dark Whelpling","ic":"inv_misc_head_dragon_black","g":"m","b":11.08,"s":14.23,"p":2.43,"d":21,"t":43,"w":-13},
+{"i":14500,"n":"Pattern: Wizardweave Robe","ic":"inv_scroll_06","g":"m","b":16.0,"s":20.23,"p":3.22,"d":15,"t":45,"w":-25},
+{"i":15258,"n":"Divine Warblade","ic":"inv_sword_26","g":"m","b":8.0,"s":11.99,"p":3.39,"d":5,"t":46,"w":-26}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
