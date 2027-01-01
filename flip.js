@@ -4,20 +4,21 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="1 Jan 2027, 1:54 AM ET";
-var N_SCANNED=1395,N_HOURLY=53;
-var HR=[998, 991, 983, 981, 980, 979, 977, 986, 996, 997, 989, 995, 1010, 1002, 1013, 1008, 1005, 1000, 1002, 1004, 1012, 1012, 1015, 1004].map(function(v){return v/1000});
+var SNAP="1 Jan 2027, 5:55 AM ET";
+var N_SCANNED=1395,N_HOURLY=54;
+var HR=[999, 990, 980, 978, 979, 979, 979, 988, 997, 1004, 987, 994, 1009, 1001, 1034, 1007, 1005, 999, 996, 999, 1006, 1009, 1013, 1005].map(function(v){return v/1000});
 var D=[
-{"i":18401,"n":"Nostro's Compendium of Dragon Slaying","ic":"inv_misc_book_11","g":"s","b":290.0,"s":328.1,"p":21.7,"d":31,"t":65,"w":-18},
-{"i":273931,"n":"Grimstitch Boots","ic":"inv_boot_leather_raidroguehyjalc60_d_01","g":"s","b":259.0,"s":299.02,"p":25.07,"d":14,"t":43,"w":-5},
-{"i":273115,"n":"Blueprint: Iron Oven","ic":"inv_garrison_blueprints3","g":"s","b":35.01,"s":43.34,"p":6.16,"d":49,"t":50,"w":-23},
-{"i":833,"n":"Lifestone","ic":"inv_ore_truesilver_01","g":"s","b":48.67,"s":55.46,"p":4.02,"d":27,"t":46,"w":5},
-{"i":273929,"n":"Grimstitch Gloves","ic":"inv_glove_leather_raidroguehyjalc60_d_01","g":"m","b":232.0,"s":295.57,"p":48.79,"d":12,"t":50,"w":-31},
-{"i":284871,"n":"Recipe: Transmute Legionite","ic":"inv_scroll_03","g":"m","b":3.7,"s":5.44,"p":1.46,"d":83,"t":47,"w":-42},
-{"i":13052,"n":"Warmonger","ic":"inv_sword_46","g":"m","b":11.0,"s":14.79,"p":3.05,"d":19,"t":42,"w":-16},
-{"i":13070,"n":"Sapphiron's Scale Boots","ic":"inv_boots_plate_05","g":"m","b":11.0,"s":13.28,"p":1.62,"d":30,"t":40,"w":3},
-{"i":15258,"n":"Divine Warblade","ic":"inv_sword_26","g":"m","b":7.8,"s":10.86,"p":2.52,"d":5,"t":48,"w":-48},
-{"i":282049,"n":"Deathmaw's Guise","ic":"inv_helmet_17","g":"m","b":10.9,"s":13.4,"p":1.83,"d":6,"t":45,"w":-27}
+{"i":273931,"n":"Grimstitch Boots","ic":"inv_boot_leather_raidroguehyjalc60_d_01","g":"s","b":252.04,"s":298.92,"p":31.93,"d":14,"t":43,"w":-6},
+{"i":14552,"n":"Stockade Pauldrons","ic":"inv_shoulder_20","g":"s","b":120.99,"s":141.33,"p":13.27,"d":25,"t":46,"w":-1},
+{"i":273929,"n":"Grimstitch Gloves","ic":"inv_glove_leather_raidroguehyjalc60_d_01","g":"s","b":254.0,"s":296.47,"p":27.64,"d":12,"t":50,"w":-19},
+{"i":273115,"n":"Blueprint: Iron Oven","ic":"inv_garrison_blueprints3","g":"s","b":34.95,"s":43.26,"p":6.15,"d":50,"t":50,"w":-25},
+{"i":833,"n":"Lifestone","ic":"inv_ore_truesilver_01","g":"s","b":48.66,"s":55.32,"p":3.89,"d":28,"t":45,"w":5},
+{"i":273934,"n":"Spiritcaller Spaulders","ic":"inv_shoulder_mail_raidshamanhyjalc60_d_01","g":"m","b":249.97,"s":307.46,"p":42.11,"d":17,"t":40,"w":-33},
+{"i":13052,"n":"Warmonger","ic":"inv_sword_46","g":"m","b":10.0,"s":14.91,"p":4.16,"d":20,"t":42,"w":-13},
+{"i":284871,"n":"Recipe: Transmute Legionite","ic":"inv_scroll_03","g":"m","b":3.71,"s":5.44,"p":1.45,"d":85,"t":47,"w":-42},
+{"i":22248,"n":"Enchanted Runecloth Bag","ic":"inv_misc_bag_enchantedrunecloth","g":"m","b":4.0,"s":5.58,"p":1.3,"d":55,"t":41,"w":-26},
+{"i":264225,"n":"Schematic: EZ-Thro Shell","ic":"inv_scroll_03","g":"m","b":5.24,"s":6.8,"p":1.22,"d":24,"t":47,"w":17},
+{"i":15258,"n":"Divine Warblade","ic":"inv_sword_26","g":"m","b":9.0,"s":10.92,"p":1.37,"d":5,"t":47,"w":-41}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
