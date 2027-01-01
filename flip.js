@@ -4,21 +4,19 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="31 Dec 2026, 9:55 PM ET";
-var N_SCANNED=1420,N_HOURLY=55;
-var HR=[996, 990, 981, 980, 979, 979, 978, 987, 998, 1003, 990, 992, 1010, 999, 1020, 1012, 1008, 1000, 997, 1001, 1013, 1011, 1015, 1003].map(function(v){return v/1000});
+var SNAP="1 Jan 2027, 1:54 AM ET";
+var N_SCANNED=1395,N_HOURLY=53;
+var HR=[998, 991, 983, 981, 980, 979, 977, 986, 996, 997, 989, 995, 1010, 1002, 1013, 1008, 1005, 1000, 1002, 1004, 1012, 1012, 1015, 1004].map(function(v){return v/1000});
 var D=[
-{"i":273931,"n":"Grimstitch Boots","ic":"inv_boot_leather_raidroguehyjalc60_d_01","g":"s","b":260.0,"s":299.04,"p":24.09,"d":14,"t":43,"w":-5},
-{"i":273115,"n":"Blueprint: Iron Oven","ic":"inv_garrison_blueprints3","g":"s","b":34.96,"s":43.63,"p":6.49,"d":48,"t":50,"w":-22},
-{"i":273940,"n":"Demonheart Leggings","ic":"inv_pant_cloth_raidwarlockhyjalc60_d_01","g":"s","b":454.0,"s":504.44,"p":25.22,"d":9,"t":45,"w":-8},
-{"i":22389,"n":"Plans: Sageblade","ic":"inv_scroll_05","g":"s","b":60.0,"s":73.53,"p":9.85,"d":14,"t":47,"w":-10},
-{"i":833,"n":"Lifestone","ic":"inv_ore_truesilver_01","g":"s","b":48.69,"s":55.99,"p":4.5,"d":27,"t":46,"w":7},
-{"i":22248,"n":"Enchanted Runecloth Bag","ic":"inv_misc_bag_enchantedrunecloth","g":"s","b":3.56,"s":5.62,"p":1.78,"d":51,"t":40,"w":-22},
-{"i":284871,"n":"Recipe: Transmute Legionite","ic":"inv_scroll_03","g":"m","b":3.75,"s":5.45,"p":1.42,"d":79,"t":46,"w":-42},
-{"i":255731,"n":"Manual: Powerful Poultice","ic":"inv_misc_book_03","g":"m","b":3.26,"s":4.5,"p":1.02,"d":32,"t":48,"w":-52},
-{"i":13022,"n":"Gryphonwing Long Bow","ic":"inv_weapon_bow_11","g":"m","b":3.21,"s":4.48,"p":1.05,"d":22,"t":44,"w":-11},
-{"i":16250,"n":"Formula: Enchant Weapon - Superior Striking","ic":"inv_misc_note_01","g":"m","b":7.56,"s":9.09,"p":1.07,"d":19,"t":47,"w":-28},
-{"i":15258,"n":"Divine Warblade","ic":"inv_sword_26","g":"m","b":8.0,"s":10.88,"p":2.34,"d":5,"t":49,"w":-44},
+{"i":18401,"n":"Nostro's Compendium of Dragon Slaying","ic":"inv_misc_book_11","g":"s","b":290.0,"s":328.1,"p":21.7,"d":31,"t":65,"w":-18},
+{"i":273931,"n":"Grimstitch Boots","ic":"inv_boot_leather_raidroguehyjalc60_d_01","g":"s","b":259.0,"s":299.02,"p":25.07,"d":14,"t":43,"w":-5},
+{"i":273115,"n":"Blueprint: Iron Oven","ic":"inv_garrison_blueprints3","g":"s","b":35.01,"s":43.34,"p":6.16,"d":49,"t":50,"w":-23},
+{"i":833,"n":"Lifestone","ic":"inv_ore_truesilver_01","g":"s","b":48.67,"s":55.46,"p":4.02,"d":27,"t":46,"w":5},
+{"i":273929,"n":"Grimstitch Gloves","ic":"inv_glove_leather_raidroguehyjalc60_d_01","g":"m","b":232.0,"s":295.57,"p":48.79,"d":12,"t":50,"w":-31},
+{"i":284871,"n":"Recipe: Transmute Legionite","ic":"inv_scroll_03","g":"m","b":3.7,"s":5.44,"p":1.46,"d":83,"t":47,"w":-42},
+{"i":13052,"n":"Warmonger","ic":"inv_sword_46","g":"m","b":11.0,"s":14.79,"p":3.05,"d":19,"t":42,"w":-16},
+{"i":13070,"n":"Sapphiron's Scale Boots","ic":"inv_boots_plate_05","g":"m","b":11.0,"s":13.28,"p":1.62,"d":30,"t":40,"w":3},
+{"i":15258,"n":"Divine Warblade","ic":"inv_sword_26","g":"m","b":7.8,"s":10.86,"p":2.52,"d":5,"t":48,"w":-48},
 {"i":282049,"n":"Deathmaw's Guise","ic":"inv_helmet_17","g":"m","b":10.9,"s":13.4,"p":1.83,"d":6,"t":45,"w":-27}
 ];
 /*DATA-END*/
