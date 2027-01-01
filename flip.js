@@ -4,22 +4,20 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="1 Jan 2027, 9:56 AM ET";
-var N_SCANNED=1396,N_HOURLY=54;
-var HR=[1000, 990, 983, 977, 978, 978, 977, 982, 992, 993, 989, 992, 1014, 1005, 1016, 1011, 1009, 1002, 999, 1004, 1008, 1007, 1013, 1007].map(function(v){return v/1000});
+var SNAP="1 Jan 2027, 1:54 PM ET";
+var N_SCANNED=1402,N_HOURLY=51;
+var HR=[998, 993, 979, 971, 975, 974, 973, 985, 991, 993, 988, 1000, 1021, 1012, 1018, 1011, 1007, 1000, 996, 1010, 1013, 1008, 1004, 999].map(function(v){return v/1000});
 var D=[
-{"i":273931,"n":"Grimstitch Boots","ic":"inv_boot_leather_raidroguehyjalc60_d_01","g":"s","b":252.04,"s":298.48,"p":31.52,"d":14,"t":43,"w":-8},
-{"i":273115,"n":"Blueprint: Iron Oven","ic":"inv_garrison_blueprints3","g":"s","b":34.95,"s":43.12,"p":6.02,"d":51,"t":50,"w":-26},
-{"i":287033,"n":"Furbolg Berserker's Boots","ic":"inv_boots_chain_08","g":"s","b":180.06,"s":207.0,"p":16.59,"d":17,"t":49,"w":-27},
-{"i":273944,"n":"Legplates of Glory","ic":"inv_pant_plate_raidwarriorhyjalc60_d_01","g":"s","b":455.96,"s":514.13,"p":32.47,"d":7,"t":44,"w":-6},
-{"i":13493,"n":"Recipe: Greater Arcane Elixir","ic":"inv_scroll_06","g":"s","b":199.0,"s":219.24,"p":9.28,"d":23,"t":47,"w":12},
-{"i":14342,"n":"Mooncloth","ic":"inv_fabric_moonrag_01","g":"s","b":34.48,"s":37.66,"p":1.3,"d":1044,"t":69,"w":-15},
-{"i":13052,"n":"Warmonger","ic":"inv_sword_46","g":"m","b":10.0,"s":14.93,"p":4.18,"d":21,"t":42,"w":-16},
-{"i":284871,"n":"Recipe: Transmute Legionite","ic":"inv_scroll_03","g":"m","b":3.71,"s":5.44,"p":1.45,"d":89,"t":48,"w":-42},
-{"i":13047,"n":"Twig of the World Tree","ic":"inv_mace_13","g":"m","b":7.4,"s":9.43,"p":1.56,"d":29,"t":46,"w":-22},
-{"i":10384,"n":"Hyperion Armor","ic":"inv_chest_plate16","g":"m","b":4.0,"s":6.88,"p":2.54,"d":17,"t":62,"w":-41},
-{"i":250992,"n":"Recipe: Superior Mender's Potion","ic":"","g":"m","b":8.25,"s":11.59,"p":2.76,"d":12,"t":43,"w":-60},
-{"i":18702,"n":"Belt of the Ordained","ic":"inv_belt_28","g":"m","b":21.0,"s":25.68,"p":3.4,"d":8,"t":42,"w":22}
+{"i":273931,"n":"Grimstitch Boots","ic":"inv_boot_leather_raidroguehyjalc60_d_01","g":"s","b":259.0,"s":298.45,"p":24.53,"d":15,"t":43,"w":-5},
+{"i":287033,"n":"Furbolg Berserker's Boots","ic":"inv_boots_chain_08","g":"s","b":175.05,"s":205.28,"p":19.96,"d":17,"t":48,"w":-30},
+{"i":273115,"n":"Blueprint: Iron Oven","ic":"inv_garrison_blueprints3","g":"s","b":34.95,"s":43.02,"p":5.92,"d":53,"t":50,"w":-26},
+{"i":16242,"n":"Formula: Enchant Chest - Major Intellect","ic":"inv_misc_note_01","g":"s","b":80.0,"s":91.68,"p":7.09,"d":22,"t":62,"w":21},
+{"i":287020,"n":"Defias Enforcer's Chest","ic":"inv_chest_leather_08","g":"m","b":36.0,"s":44.13,"p":5.92,"d":25,"t":48,"w":-37},
+{"i":273087,"n":"Blueprint: Journeyman Campfire","ic":"inv_garrison_blueprints3","g":"m","b":11.0,"s":13.47,"p":1.8,"d":42,"t":47,"w":-40},
+{"i":287034,"n":"Grove Subjugator's Blade","ic":"inv_weapon_shortblade_25","g":"m","b":10.45,"s":12.66,"p":1.58,"d":33,"t":48,"w":-30},
+{"i":286989,"n":"Violet Sorcerer's Wraps","ic":"inv_gauntlets_15","g":"m","b":10.51,"s":13.4,"p":2.22,"d":16,"t":50,"w":-35},
+{"i":250992,"n":"Recipe: Superior Mender's Potion","ic":"inv_scroll_03","g":"m","b":8.6,"s":11.48,"p":2.31,"d":12,"t":43,"w":-60},
+{"i":284866,"n":"Windserpent Scaled Cloak","ic":"inv_misc_cape_17","g":"m","b":10.0,"s":13.62,"p":2.94,"d":9,"t":40,"w":-43}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
