@@ -4,22 +4,19 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="1 Jan 2027, 9:54 PM ET";
-var N_SCANNED=1394,N_HOURLY=54;
-var HR=[992, 989, 980, 977, 981, 980, 985, 990, 997, 999, 999, 1003, 1013, 1003, 1013, 1011, 1010, 1004, 1002, 1005, 1005, 999, 1001, 996].map(function(v){return v/1000});
+var SNAP="2 Jan 2027, 1:54 AM ET";
+var N_SCANNED=1378,N_HOURLY=51;
+var HR=[993, 992, 980, 978, 982, 983, 985, 989, 992, 1001, 996, 1005, 1012, 1005, 1014, 1012, 1008, 998, 998, 1003, 1007, 1003, 1004, 997].map(function(v){return v/1000});
 var D=[
-{"i":273940,"n":"Demonheart Leggings","ic":"inv_pant_cloth_raidwarlockhyjalc60_d_01","g":"s","b":421.0,"s":482.57,"p":37.45,"d":9,"t":43,"w":-21},
-{"i":287033,"n":"Furbolg Berserker's Boots","ic":"inv_boots_chain_08","g":"s","b":169.27,"s":193.56,"p":14.61,"d":16,"t":45,"w":-26},
-{"i":273899,"n":"Grovekeeper Treads","ic":"inv_boot_leather_raiddruidhyjalc60_d_01","g":"s","b":297.89,"s":331.05,"p":16.61,"d":11,"t":43,"w":-15},
-{"i":273907,"n":"Manaflare Boots","ic":"inv_boot_cloth_raidmagehyjalc60_d_01","g":"s","b":320.0,"s":365.1,"p":26.85,"d":6,"t":43,"w":-26},
-{"i":279273,"n":"Hyper Deluxe Sniper Rifle Mk XVII","ic":"inv_weapon_rifle_05","g":"s","b":419.0,"s":461.86,"p":19.76,"d":7,"t":52,"w":-18},
-{"i":12360,"n":"Arcanite Bar","ic":"inv_misc_stonetablet_05","g":"s","b":21.0,"s":24.04,"p":1.84,"d":1537,"t":74,"w":-7},
-{"i":13052,"n":"Warmonger","ic":"inv_sword_46","g":"m","b":8.01,"s":13.51,"p":4.83,"d":19,"t":41,"w":-28},
-{"i":287021,"n":"Defias Enforcer's Prowlers","ic":"inv_boots_05","g":"m","b":12.99,"s":16.08,"p":2.29,"d":24,"t":44,"w":-1},
-{"i":13522,"n":"Recipe: Flask of Chromatic Resistance","ic":"inv_scroll_06","g":"m","b":9.0,"s":11.12,"p":1.56,"d":23,"t":41,"w":-35},
-{"i":2951,"n":"Ring of the Underwood","ic":"inv_jewelry_ring_12","g":"m","b":7.0,"s":8.9,"p":1.45,"d":18,"t":58,"w":-30},
-{"i":260817,"n":"EZ-Thro Dark Bomb","ic":"inv_misc_bomb_05","g":"m","b":6.0,"s":7.77,"p":1.38,"d":14,"t":50,"w":-32},
-{"i":250992,"n":"Recipe: Superior Mender's Potion","ic":"inv_scroll_03","g":"m","b":8.6,"s":10.56,"p":1.43,"d":11,"t":43,"w":-42}
+{"i":18511,"n":"Shifting Cloak","ic":"inv_misc_cape_20","g":"s","b":175.0,"s":204.66,"p":19.43,"d":25,"t":66,"w":-21},
+{"i":944,"n":"Elemental Mage Staff","ic":"inv_staff_07","g":"s","b":275.0,"s":309.19,"p":18.73,"d":22,"t":53,"w":-14},
+{"i":18401,"n":"Nostro's Compendium of Dragon Slaying","ic":"inv_misc_book_11","g":"s","b":290.69,"s":318.67,"p":12.04,"d":30,"t":62,"w":-13},
+{"i":287021,"n":"Defias Enforcer's Prowlers","ic":"inv_boots_05","g":"s","b":12.98,"s":16.01,"p":2.23,"d":26,"t":44,"w":-1},
+{"i":287033,"n":"Furbolg Berserker's Boots","ic":"inv_boots_chain_08","g":"m","b":141.0,"s":191.63,"p":41.04,"d":16,"t":45,"w":-38},
+{"i":10328,"n":"Scarlet Chestpiece","ic":"inv_chest_chain_07","g":"m","b":49.54,"s":60.44,"p":7.88,"d":10,"t":51,"w":-36},
+{"i":13003,"n":"Lord Alexander's Battle Axe","ic":"inv_weapon_halberd_02","g":"m","b":6.0,"s":8.06,"p":1.66,"d":28,"t":43,"w":-32},
+{"i":250992,"n":"Recipe: Superior Mender's Potion","ic":"inv_scroll_03","g":"m","b":7.01,"s":10.44,"p":2.91,"d":12,"t":43,"w":-53},
+{"i":14980,"n":"Exalted Legplates","ic":"inv_pants_12","g":"m","b":4.79,"s":7.94,"p":2.75,"d":11,"t":48,"w":-34}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
