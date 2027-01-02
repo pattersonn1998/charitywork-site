@@ -4,18 +4,19 @@
    every 4 hours by flip_refresh.py (see the Horde Raid Prep Guide build files). Edit code outside it only. */
 (function(){
 /*DATA-START*/
-var SNAP="2 Jan 2027, 5:56 AM ET";
-var N_SCANNED=1401,N_HOURLY=48;
-var HR=[992, 990, 978, 976, 984, 984, 986, 990, 994, 997, 998, 1004, 1013, 1007, 1018, 1015, 1010, 1000, 1001, 1003, 1007, 1003, 1003, 996].map(function(v){return v/1000});
+var SNAP="2 Jan 2027, 10:04 AM ET";
+var N_SCANNED=1409,N_HOURLY=49;
+var HR=[992, 987, 978, 975, 978, 976, 979, 984, 992, 996, 1000, 1004, 1014, 1003, 1021, 1024, 1014, 1007, 1007, 1006, 1011, 1005, 1005, 998].map(function(v){return v/1000});
 var D=[
-{"i":14552,"n":"Stockade Pauldrons","ic":"inv_shoulder_20","g":"s","b":124.84,"s":141.33,"p":9.42,"d":26,"t":47,"w":-21},
-{"i":287021,"n":"Defias Enforcer's Prowlers","ic":"inv_boots_05","g":"s","b":12.23,"s":15.96,"p":2.94,"d":26,"t":44,"w":-7},
-{"i":287033,"n":"Furbolg Berserker's Boots","ic":"inv_boots_chain_08","g":"m","b":141.0,"s":189.39,"p":38.92,"d":17,"t":45,"w":-38},
-{"i":252891,"n":"Pattern: Living Crown","ic":"inv_scroll_06","g":"m","b":11.5,"s":15.11,"p":2.85,"d":34,"t":44,"w":-36},
-{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":16.45,"s":20.39,"p":2.93,"d":32,"t":44,"w":-57},
-{"i":10328,"n":"Scarlet Chestpiece","ic":"inv_chest_chain_07","g":"m","b":49.55,"s":60.44,"p":7.87,"d":11,"t":51,"w":-36},
-{"i":13073,"n":"Mugthol's Helm","ic":"inv_helmet_25","g":"m","b":2.0,"s":4.39,"p":2.17,"d":22,"t":41,"w":-34},
-{"i":14980,"n":"Exalted Legplates","ic":"inv_pants_12","g":"m","b":5.76,"s":7.85,"p":1.7,"d":12,"t":48,"w":-14}
+{"i":287021,"n":"Defias Enforcer's Prowlers","ic":"inv_boots_05","g":"s","b":11.23,"s":15.88,"p":3.86,"d":27,"t":44,"w":-7},
+{"i":273099,"n":"Blueprint: Spinning Wheel","ic":"inv_garrison_blueprints3","g":"s","b":20.0,"s":23.42,"p":2.24,"d":32,"t":55,"w":20},
+{"i":274030,"n":"Malleable Essence of Nature","ic":"ability_druid_cyclone","g":"s","b":62.0,"s":66.55,"p":1.22,"d":791,"t":66,"w":-26},
+{"i":287033,"n":"Furbolg Berserker's Boots","ic":"inv_boots_chain_08","g":"m","b":140.29,"s":188.48,"p":38.76,"d":17,"t":45,"w":-38},
+{"i":16712,"n":"Shadowcraft Gloves","ic":"inv_gauntlets_24","g":"m","b":9.01,"s":13.92,"p":4.22,"d":66,"t":45,"w":-55},
+{"i":252891,"n":"Pattern: Living Crown","ic":"inv_scroll_06","g":"m","b":10.0,"s":14.91,"p":4.16,"d":35,"t":44,"w":-38},
+{"i":16224,"n":"Formula: Enchant Cloak - Superior Defense","ic":"inv_misc_note_01","g":"m","b":16.01,"s":20.39,"p":3.36,"d":33,"t":44,"w":-57},
+{"i":10328,"n":"Scarlet Chestpiece","ic":"inv_chest_chain_07","g":"m","b":49.55,"s":60.44,"p":7.87,"d":11,"t":52,"w":-36},
+{"i":12017,"n":"Prismatic Band","ic":"inv_jewelry_ring_09","g":"m","b":11.35,"s":16.97,"p":4.78,"d":12,"t":52,"w":62}
 ];
 /*DATA-END*/
 var GN={s:'Steady picks',m:'Big margin',v:'High volume'};
